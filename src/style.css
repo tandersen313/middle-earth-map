@@ -209,3 +209,10 @@ body {
 .legend-row.not-yet {
   opacity: 0.45;
 }
+
+/* Small "unofficial fan project" line under the mouse controls */
+#help .disclaimer {
+  margin-top: 3px;
+  font-size: 11px;
+  opacity: 0.75;
+}

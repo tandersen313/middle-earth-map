@@ -2,6 +2,17 @@
 
 A personal 3D map of Tolkien's world, built with Three.js and Vite.
 
+> **Unofficial fan project.** This is a non-commercial hobby project made by a
+> fan. It is not affiliated with, endorsed by, or connected to the Tolkien
+> Estate, the Tolkien Trust, Middle-earth Enterprises, HarperCollins, or any
+> film studio. *The Lord of the Rings*, *The Silmarillion*, and the names of
+> people and places in them belong to their respective owners.
+>
+> All place descriptions and journey notes are original writing, and the
+> terrain is hand-drawn. No text from Tolkien's books and none of his original
+> map artwork is reproduced. Facts are checked against the sources named in
+> each data entry.
+
 ## Running it
 
 ```bash
