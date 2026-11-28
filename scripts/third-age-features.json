@@ -11,7 +11,7 @@
   "defaultLandColour": "#6f9a4c",
 
   "regions": [
-    { "name": "Forodwaith (northern waste)", "colour": "#bfc6bd", "edge": 70, "points": [[-100, -100], [2100, -100], [2100, 100], [1000, 85], [-100, 140]], "source": "LotR Appendix A I (iii) – cold northern lands" },
+    { "name": "Forodwaith (northern waste)", "colour": "#bfc6bd", "edge": 70, "points": [[250, -1000], [2100, -1000], [2100, 100], [1000, 85], [250, 140]], "source": "LotR Appendix A I (iii) – cold northern lands" },
     { "name": "Harad (southern desert)", "colour": "#c8b27a", "edge": 90, "points": [[1290, 1470], [2100, 1360], [2100, 1700], [1290, 1700]], "source": "LotR Appendix A; Atlas of Middle-earth" },
     { "name": "Rhûn (eastern steppe)", "colour": "#9c9a60", "edge": 90, "points": [[1600, 480], [2100, 430], [2100, 960], [1820, 950], [1600, 800]], "source": "LotR Appendix A" },
     { "name": "The Shire", "colour": "#74a84a", "edge": 30, "x": 515, "y": 470, "radiusX": 60, "radiusY": 45, "source": "LotR Prologue – fertile farmland" },
@@ -37,7 +37,7 @@
     "name": "Middle-earth",
     "source": "Atlas of Middle-earth, 'The Third Age' regional maps; LotR Appendix A (Lindon, Gulf of Lune, Bay of Belfalas)",
     "points": [
-      [2100, -100], [2100, 1700], [1390, 1700],
+      [2100, -1000], [2100, 1700], [1390, 1700],
       [1360, 1600], [1300, 1500], [1250, 1440], [1215, 1415],
       [1180, 1395], [1120, 1370], [1050, 1345], [980, 1325], [935, 1305],
       [905, 1325], [880, 1295], [800, 1272], [720, 1266], [660, 1282],
@@ -47,7 +47,7 @@
       [290, 515], [340, 485], [378, 462], [345, 440], [290, 425], [225, 410],
       [180, 400], [168, 320], [162, 220], [190, 130], [250, 70],
       [340, 45], [400, 95], [500, 125], [600, 110], [660, 55], [720, 30],
-      [800, -100]
+      [650, -40], [530, -60], [410, -45], [335, 5], [300, -150], [360, -450], [430, -1000]
     ]
    }
   ],

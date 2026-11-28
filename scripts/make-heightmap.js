@@ -10,12 +10,15 @@
 // Feature files (in scripts/) and what they produce (in public/terrain/):
 //   third-age-features.json  -> third-age-generated.png (+ -colours.png)
 //   second-age-features.json -> second-age-generated.png (+ -colours.png)
+//   first-age-features.json  -> first-age-generated.png (+ -colours.png)
 // A features file can say "extends": "another-file.json" to start from that
 // file's features and only list what's different (the Second Age file
-// extends the Third Age one and adds Númenor).
+// extends the Third Age one and adds Númenor). "replace": ["lands"] means
+// "use my own list instead of adding to the other file's" (the First Age
+// replaces the coastline, because Beleriand hadn't yet sunk).
 //
-// Each map covers the whole world frame in src/mapFrame.js (4400 × 1600
-// miles) at 2 miles per pixel = 2200 × 800 pixels.
+// Each map covers the whole world frame in src/mapFrame.js (4800 × 2500
+// miles) at 2 miles per pixel = 2400 × 1250 pixels.
 //   …-generated.png          Height map. Greyscale: black = deep sea, white = highest peaks.
 //   …-generated-colours.png  Colour map: the ground colour of the land (grass,
 //                            forest, ash, sand…). The 3D terrain uses it for lowland
@@ -38,6 +41,7 @@ import { MAP_MIN_X, MAP_MIN_Y, MAP_WIDTH, MAP_HEIGHT, SEA_LEVEL } from '../src/m
 
 // Which feature files to build, and the file name each one's maps get.
 const MAPS = [
+  { features: 'first-age-features.json', output: 'first-age-generated' },
   { features: 'third-age-features.json', output: 'third-age-generated' },
   { features: 'second-age-features.json', output: 'second-age-generated' },
 ];
@@ -55,7 +59,8 @@ function loadFeatures(fileName) {
   const base = loadFeatures(own.extends);
   const merged = { ...base, ...own };
   for (const key of ['lands', 'ranges', 'hills', 'rivers', 'lakes', 'regions']) {
-    merged[key] = [...(base[key] ?? []), ...(own[key] ?? [])];
+    const replaced = (own.replace ?? []).includes(key);
+    merged[key] = replaced ? own[key] ?? [] : [...(base[key] ?? []), ...(own[key] ?? [])];
   }
   return merged;
 }
@@ -100,6 +105,19 @@ function smoothstep(edge0, edge1, value) {
 
 // --- Geometry helpers -------------------------------------------------------------
 
+// A box around a list of points: { minX, minY, maxX, maxY }. Used to skip
+// far-away features quickly – if a pixel is far from the box, it's at least
+// that far from every point inside it.
+function boxAround(points) {
+  const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
+  return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
+}
+function distanceToBox(x, y, box) {
+  const dx = Math.max(box.minX - x, 0, x - box.maxX);
+  const dy = Math.max(box.minY - y, 0, y - box.maxY);
+  return Math.hypot(dx, dy);
+}
+
 // Shortest distance (miles) from point (x, y) to a line made of several points.
 function distanceToLine(x, y, points) {
   let best = Infinity;
@@ -132,8 +150,11 @@ function heightAt(x, y) {
   let coastDistance = Infinity;
   let onLand = false;
   for (const land of lands) {
-    coastDistance = Math.min(coastDistance, distanceToLine(x, y, land.loop));
-    if (insideShape(x, y, land.points)) onLand = true;
+    // Only measure the coast exactly when it's within 60 miles (that's as far
+    // as the coast affects the height); otherwise the box distance will do.
+    const roughDistance = distanceToBox(x, y, land.box);
+    coastDistance = Math.min(coastDistance, roughDistance > 60 ? roughDistance : distanceToLine(x, y, land.loop));
+    if (roughDistance === 0 && insideShape(x, y, land.points)) onLand = true;
   }
 
   // 1. Sea: gets deeper the further from the shore, down to about 60 miles out.
@@ -160,8 +181,8 @@ function heightAt(x, y) {
   const widthVariation = 0.7 + 0.6 * noise(x / 80 + 700, y / 80);
   let mountains = 0;
   for (const range of features.ranges) {
+    if (distanceToBox(wx, wy, range.box) > range.width * 7) continue; // too far away to matter – skip for speed
     const d = distanceToLine(wx, wy, range.points);
-    if (d > range.width * 7) continue; // too far away to matter – skip for speed
     const width = range.width * widthVariation;
     const crest = Math.exp(-((d / width) ** 2)); // 1 on the line, fading out
     const foothills = 0.25 * Math.exp(-((d / (width * 2.5)) ** 2)); // broad lower skirt
@@ -189,6 +210,7 @@ function heightAt(x, y) {
   //     height, making a valley – or a gorge, where the river cuts through
   //     hills. Bigger rivers get wider valleys.
   for (const river of features.rivers) {
+    if (distanceToBox(x, y, river.box) > river.width * 5) continue; // too far to matter
     const d = distanceToLine(x, y, river.points);
     const channel = SEA_LEVEL - 0.015;
     h = channel + (h - channel) * smoothstep(river.width, river.width * 5, d);
@@ -236,7 +258,12 @@ function colourAt(x, y) {
 function buildMap({ features: fileName, output }) {
   features = loadFeatures(fileName);
   // Each land outline as a closed loop (last point joins back to the first).
-  lands = features.lands.map((land) => ({ ...land, loop: [...land.points, land.points[0]] }));
+  lands = features.lands.map((land) => ({
+    ...land,
+    loop: [...land.points, land.points[0]],
+    box: boxAround(land.points),
+  }));
+  for (const item of [...features.ranges, ...features.rivers]) item.box = boxAround(item.points);
   defaultColour = hexToRgb(features.defaultLandColour);
   regions = features.regions.map((r) => ({ ...r, rgb: hexToRgb(r.colour) }));
 

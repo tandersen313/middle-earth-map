@@ -18,6 +18,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+import { MAP_MIN_X, MAP_MAX_X, MAP_MIN_Y, MAP_MAX_Y, MAP_CENTRE_X, MAP_CENTRE_Y } from './mapFrame.js';
 
 // Sky colour, also used for the distance haze so far-off land fades into it.
 const SKY_COLOUR = 0x9ec5e8;
@@ -68,17 +69,85 @@ export function createScene(container) {
   scene.add(sun);
 
   // --- Mouse controls ---------------------------------------------------------
+  // Set up like an online map:
+  //   drag (left button)            -> move around the map
+  //   Shift+drag, Ctrl+drag,
+  //   or right-drag                 -> tilt and turn the view
+  //   scroll / pinch                -> zoom in or out, towards the mouse pointer
+  // (OrbitControls swaps "move" for "tilt and turn" by itself when Shift,
+  // Ctrl or Cmd is held down during a left-drag.)
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 0, 0); // the point the camera orbits around
+  controls.target.set(0, 0, 0); // the point the camera looks at (and turns around)
+  controls.mouseButtons = {
+    LEFT: THREE.MOUSE.PAN,
+    MIDDLE: THREE.MOUSE.DOLLY,
+    RIGHT: THREE.MOUSE.ROTATE,
+  };
+  // Touch screens: one finger moves, two fingers zoom and turn.
+  controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
+  controls.zoomToCursor = true; // zoom towards whatever is under the mouse
   controls.enableDamping = true; // gentle "glide" after you let go
   controls.dampingFactor = 0.08;
   controls.minDistance = 40; // can't zoom closer than 40 miles
-  controls.maxDistance = 5000; // or further than 5000 miles (enough to see the whole world)
+  controls.maxDistance = 6000; // or further than 6000 miles (enough to see the whole world)
   // Stop the camera from tipping below the horizon and looking up through
   // the ground (PI/2 would be exactly level with the ground).
   controls.maxPolarAngle = Math.PI / 2.15;
-  // Pan sideways across the map rather than up into the sky.
+  // Move across the map's surface rather than up into the sky.
   controls.screenSpacePanning = false;
+
+  // Keep the view over the map, so you can't drift off into empty space and
+  // lose it. (The map's edges in 3D units – the map is centred on 0, 0.)
+  const edges = {
+    minX: MAP_MIN_X - MAP_CENTRE_X, maxX: MAP_MAX_X - MAP_CENTRE_X,
+    minZ: MAP_MIN_Y - MAP_CENTRE_Y, maxZ: MAP_MAX_Y - MAP_CENTRE_Y,
+  };
+  function keepOverMap() {
+    const t = controls.target;
+    const clampedX = THREE.MathUtils.clamp(t.x, edges.minX, edges.maxX);
+    const clampedZ = THREE.MathUtils.clamp(t.z, edges.minZ, edges.maxZ);
+    // Move the camera by the same amount, so the view slides back rather than tilting.
+    camera.position.x += clampedX - t.x;
+    camera.position.z += clampedZ - t.z;
+    t.x = clampedX;
+    t.z = clampedZ;
+  }
+
+  // --- Arrow keys / WASD move the map ---------------------------------------------
+  // Each frame a key is held, slide the view a little in that direction,
+  // relative to the way the camera is facing. The step grows with zoom, so
+  // it feels the same speed whether you're zoomed in or out.
+  const keysDown = new Set();
+  const PAN_KEYS = {
+    ArrowUp: [0, 1], KeyW: [0, 1], ArrowDown: [0, -1], KeyS: [0, -1],
+    ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0],
+  };
+  window.addEventListener('keydown', (event) => {
+    // Leave the keys alone while typing or using the timeline slider.
+    if (event.target.closest?.('input, textarea, select, button')) return;
+    if (PAN_KEYS[event.code]) {
+      keysDown.add(event.code);
+      event.preventDefault();
+    }
+  });
+  window.addEventListener('keyup', (event) => keysDown.delete(event.code));
+  window.addEventListener('blur', () => keysDown.clear());
+
+  function panWithKeys() {
+    if (keysDown.size === 0) return;
+    // "Forward" = the direction the camera faces, flattened onto the ground.
+    const forward = controls.target.clone().sub(camera.position).setY(0).normalize();
+    const right = new THREE.Vector3(-forward.z, 0, forward.x);
+    const speed = camera.position.distanceTo(controls.target) * 0.015;
+    const move = new THREE.Vector3();
+    for (const code of keysDown) {
+      const [sideways, ahead] = PAN_KEYS[code];
+      move.addScaledVector(right, sideways * speed).addScaledVector(forward, ahead * speed);
+    }
+    controls.target.add(move);
+    camera.position.add(move);
+    flyTarget = null; // moving by hand cancels any glide
+  }
 
   // --- Keep everything the right size if the window is resized ----------------
   window.addEventListener('resize', () => {
@@ -98,7 +167,9 @@ export function createScene(container) {
 
   function start() {
     renderer.setAnimationLoop(() => {
+      panWithKeys();
       controls.update(); // needed every frame for the damping glide
+      keepOverMap();
       for (const callback of frameCallbacks) callback();
       renderer.render(scene, camera);
       labelRenderer.render(scene, camera);
@@ -107,18 +178,31 @@ export function createScene(container) {
 
   // --- Gliding the camera to a point -------------------------------------------
   // flyTo(position) slides the view so that position ends up in the centre.
+  // flyTo(position, distance) also zooms so the camera ends up that many
+  // miles away (used by the "Go to" buttons).
   // Each frame we move 8% of the remaining way, which gives a smooth ease-out
-  // glide. The camera keeps its angle and zoom; it just slides.
+  // glide. The camera keeps its viewing angle.
   let flyTarget = null;
-  function flyTo(position) {
+  let flyDistance = null;
+  function flyTo(position, distance = null) {
     flyTarget = position.clone();
+    flyDistance = distance;
   }
   onFrame(() => {
     if (!flyTarget) return;
     const step = flyTarget.clone().sub(controls.target).multiplyScalar(0.08);
     controls.target.add(step);
     camera.position.add(step);
-    if (step.length() < 0.05) flyTarget = null; // close enough – stop
+    // Zoom in or out a bit, keeping the same angle.
+    let zoomLeft = 0;
+    if (flyDistance !== null) {
+      const offset = camera.position.clone().sub(controls.target);
+      const current = offset.length();
+      const next = current + (flyDistance - current) * 0.08;
+      camera.position.copy(controls.target).add(offset.setLength(next));
+      zoomLeft = Math.abs(flyDistance - next);
+    }
+    if (step.length() < 0.05 && zoomLeft < 1) flyTarget = null; // close enough – stop
   });
   // Stop gliding if the user grabs the map themselves.
   controls.addEventListener('start', () => (flyTarget = null));

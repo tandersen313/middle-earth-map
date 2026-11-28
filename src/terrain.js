@@ -23,7 +23,7 @@ import {
 
 // The map's size and edges live in mapFrame.js. The height map image is
 // stretched to fit, so it can be any resolution – just keep the same shape
-// (4400 × 1600 miles, i.e. 11:4).
+// (4800 × 2500 miles, i.e. 48:25).
 export { SEA_LEVEL };
 
 // How tall pure white is, in our world units (miles).
@@ -34,9 +34,10 @@ export const MAX_HEIGHT = 60;
 // (Any brightness below SEA_LEVEL – 10% grey – is underwater.)
 
 // How many grid squares the land is cut into. More = smoother but slower.
-// About 2.5 miles per square, so small rivers show up.
-const GRID_X = Math.round(MAP_WIDTH / 2.5);
-const GRID_Y = Math.round(MAP_HEIGHT / 2.5);
+// About 3 miles per square: fine enough for small rivers to show, while
+// keeping the whole world (over a million points) quick to build.
+const GRID_X = Math.round(MAP_WIDTH / 3);
+const GRID_Y = Math.round(MAP_HEIGHT / 3);
 
 // Colour bands from low to high. Each entry: [height fraction 0..1, colour].
 // Colours in between two bands are blended smoothly.

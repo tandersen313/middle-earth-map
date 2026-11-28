@@ -1,0 +1,1153 @@
+{
+  "_notes": [
+    "First Age features: everything from third-age-features.json (Middle-earth east of the Blue Mountains), plus Beleriand, which sank at the end of the First Age.",
+    "'replace': ['lands'] – the First Age uses its own land outline instead of the Third Age one: there was no Gulf of Lune yet, and Beleriand joined Middle-earth along the Blue Mountains.",
+    "Positions are in miles (x east, y south), same as every other file. They were estimated from the relative layout of the published First Age and Third Age maps and converted to this map's scale – approximate, not traced.",
+    "Beleriand's southern coast isn't described in the books. Here the land continues unbroken south of the Blue Mountains, from Taur-im-Duinath across to Cape Andrast, to the edge of the map (as in the combined published maps); only the Bay of Belfalas and the open sea further west are water.",
+    "The Helcaraxë (the Grinding Ice) is drawn as an ice-covered land strip in the far north-west, leading off the map towards Araman."
+  ],
+  "extends": "third-age-features.json",
+  "replace": [
+    "lands"
+  ],
+  "lands": [
+    {
+      "name": "Middle-earth with Beleriand (First Age)",
+      "points": [
+        [
+          2100,
+          -1000
+        ],
+        [
+          2100,
+          1700
+        ],
+        [
+          1390,
+          1700
+        ],
+        [
+          1360,
+          1600
+        ],
+        [
+          1300,
+          1500
+        ],
+        [
+          1250,
+          1440
+        ],
+        [
+          1215,
+          1415
+        ],
+        [
+          1180,
+          1395
+        ],
+        [
+          1120,
+          1370
+        ],
+        [
+          1050,
+          1345
+        ],
+        [
+          980,
+          1325
+        ],
+        [
+          935,
+          1305
+        ],
+        [
+          905,
+          1325
+        ],
+        [
+          880,
+          1295
+        ],
+        [
+          800,
+          1272
+        ],
+        [
+          720,
+          1266
+        ],
+        [
+          660,
+          1282
+        ],
+        [
+          600,
+          1305
+        ],
+        [
+          560,
+          1700
+        ],
+        [
+          -867,
+          1700
+        ],
+        [
+          -867,
+          1620
+        ],
+        [
+          -836,
+          1474
+        ],
+        [
+          -882,
+          1293
+        ],
+        [
+          -898,
+          1185
+        ],
+        [
+          -944,
+          1148
+        ],
+        [
+          -1084,
+          1157
+        ],
+        [
+          -1208,
+          1167
+        ],
+        [
+          -1348,
+          1176
+        ],
+        [
+          -1394,
+          1076
+        ],
+        [
+          -1363,
+          968
+        ],
+        [
+          -1348,
+          859
+        ],
+        [
+          -1394,
+          751
+        ],
+        [
+          -1549,
+          733
+        ],
+        [
+          -1704,
+          760
+        ],
+        [
+          -1758,
+          751
+        ],
+        [
+          -1782,
+          642
+        ],
+        [
+          -1797,
+          534
+        ],
+        [
+          -1782,
+          426
+        ],
+        [
+          -1797,
+          335
+        ],
+        [
+          -1844,
+          245
+        ],
+        [
+          -1874,
+          191
+        ],
+        [
+          -1867,
+          137
+        ],
+        [
+          -1890,
+          64
+        ],
+        [
+          -1828,
+          -26
+        ],
+        [
+          -1735,
+          -98
+        ],
+        [
+          -1658,
+          -162
+        ],
+        [
+          -1502,
+          -183
+        ],
+        [
+          -1658,
+          -203
+        ],
+        [
+          -1720,
+          -225
+        ],
+        [
+          -1828,
+          -315
+        ],
+        [
+          -1921,
+          -406
+        ],
+        [
+          -1952,
+          -514
+        ],
+        [
+          -2000,
+          -650
+        ],
+        [
+          -2900,
+          -700
+        ],
+        [
+          -2900,
+          -1000
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'; LotR Appendix A (Lindon as the remnant of Beleriand). Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Isle of Balar",
+      "points": [
+        [
+          -1231,
+          1492
+        ],
+        [
+          -1241,
+          1523
+        ],
+        [
+          -1266,
+          1547
+        ],
+        [
+          -1301,
+          1555
+        ],
+        [
+          -1336,
+          1547
+        ],
+        [
+          -1361,
+          1523
+        ],
+        [
+          -1371,
+          1492
+        ],
+        [
+          -1361,
+          1460
+        ],
+        [
+          -1336,
+          1437
+        ],
+        [
+          -1301,
+          1429
+        ],
+        [
+          -1266,
+          1437
+        ],
+        [
+          -1241,
+          1460
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' and 'Of the Fifth Battle'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    }
+  ],
+  "ranges": [
+    {
+      "name": "Blue Mountains (Ered Luin), unbroken",
+      "height": 0.6,
+      "width": 30,
+      "points": [
+        [
+          218,
+          -297
+        ],
+        [
+          214,
+          -100
+        ],
+        [
+          215,
+          95
+        ],
+        [
+          235,
+          180
+        ],
+        [
+          260,
+          260
+        ],
+        [
+          285,
+          340
+        ],
+        [
+          300,
+          405
+        ],
+        [
+          312,
+          470
+        ],
+        [
+          325,
+          530
+        ],
+        [
+          338,
+          600
+        ],
+        [
+          335,
+          680
+        ],
+        [
+          318,
+          740
+        ],
+        [
+          290,
+          860
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – the eastern wall of Beleriand, not yet split by the Gulf of Lune. Follows the Third Age Blue Mountains, extended north and south, with the gap where the Gulf of Lune later broke through closed."
+    },
+    {
+      "name": "Iron Mountains (Ered Engrin)",
+      "height": 0.7,
+      "width": 25,
+      "points": [
+        [
+          -1782,
+          -785
+        ],
+        [
+          -1239,
+          -731
+        ],
+        [
+          -774,
+          -767
+        ],
+        [
+          -309,
+          -749
+        ],
+        [
+          234,
+          -713
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – Morgoth's northern mountain wall. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Mountains of Shadow (Ered Wethrin)",
+      "height": 0.6,
+      "width": 22,
+      "points": [
+        [
+          -1146,
+          -478
+        ],
+        [
+          -1130,
+          -297
+        ],
+        [
+          -1100,
+          -135
+        ],
+        [
+          -1177,
+          -62
+        ],
+        [
+          -1316,
+          -8
+        ],
+        [
+          -1472,
+          28
+        ],
+        [
+          -1611,
+          64
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – the walls of Hithlum. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Ered Lómin (Echoing Mountains)",
+      "height": 0.5,
+      "width": 18,
+      "points": [
+        [
+          -1782,
+          -478
+        ],
+        [
+          -1735,
+          -351
+        ],
+        [
+          -1658,
+          -207
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Mountains of Mithrim",
+      "height": 0.45,
+      "width": 16,
+      "points": [
+        [
+          -1363,
+          -297
+        ],
+        [
+          -1332,
+          -153
+        ],
+        [
+          -1286,
+          -62
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – dividing Mithrim from Dor-lómin. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Echoriath (Encircling Mountains) around Gondolin",
+      "height": 0.55,
+      "width": 14,
+      "points": [
+        [
+          -890,
+          -62
+        ],
+        [
+          -898,
+          -35
+        ],
+        [
+          -917,
+          -15
+        ],
+        [
+          -944,
+          -8
+        ],
+        [
+          -972,
+          -15
+        ],
+        [
+          -991,
+          -35
+        ],
+        [
+          -999,
+          -62
+        ],
+        [
+          -991,
+          -89
+        ],
+        [
+          -972,
+          -109
+        ],
+        [
+          -944,
+          -116
+        ],
+        [
+          -917,
+          -109
+        ],
+        [
+          -898,
+          -89
+        ],
+        [
+          -890,
+          -62
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Tuor and the Fall of Gondolin' – a ring of mountains hiding the plain of Tumladen. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Ered Gorgoroth (Mountains of Terror)",
+      "height": 0.5,
+      "width": 18,
+      "points": [
+        [
+          -929,
+          10
+        ],
+        [
+          -774,
+          28
+        ],
+        [
+          -619,
+          10
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – the southern cliffs of Dorthonion. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Andram (the Long Wall)",
+      "height": 0.15,
+      "width": 10,
+      "points": [
+        [
+          -944,
+          615
+        ],
+        [
+          -696,
+          661
+        ],
+        [
+          -464,
+          715
+        ],
+        [
+          -340,
+          751
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – a long escarpment dividing north and south Beleriand. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    }
+  ],
+  "hills": [
+    {
+      "name": "Thangorodrim (above Angband)",
+      "x": -774,
+      "y": -640,
+      "radius": 35,
+      "height": 0.8,
+      "source": "The Silmarillion, 'Of the Return of the Noldor'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Dorthonion (Taur-nu-Fuin highlands)",
+      "x": -774,
+      "y": -135,
+      "radius": 140,
+      "height": 0.22,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – a great pine-clad highland. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Mount Taras",
+      "x": -1859,
+      "y": 182,
+      "radius": 15,
+      "height": 0.45,
+      "source": "The Silmarillion, 'Of Tuor and the Fall of Gondolin'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Amon Rûdh",
+      "x": -960,
+      "y": 371,
+      "radius": 10,
+      "height": 0.2,
+      "source": "The Silmarillion, 'Of Túrin Turambar'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Amon Ereb",
+      "x": -170,
+      "y": 805,
+      "radius": 12,
+      "height": 0.2,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Hill of Himring",
+      "x": -232,
+      "y": -116,
+      "radius": 14,
+      "height": 0.3,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    }
+  ],
+  "rivers": [
+    {
+      "name": "Sirion",
+      "width": 2.5,
+      "points": [
+        [
+          -1006,
+          -270
+        ],
+        [
+          -991,
+          -153
+        ],
+        [
+          -983,
+          -80
+        ],
+        [
+          -944,
+          28
+        ],
+        [
+          -906,
+          173
+        ],
+        [
+          -890,
+          299
+        ],
+        [
+          -875,
+          426
+        ],
+        [
+          -906,
+          552
+        ],
+        [
+          -944,
+          615
+        ],
+        [
+          -944,
+          679
+        ],
+        [
+          -952,
+          751
+        ],
+        [
+          -944,
+          859
+        ],
+        [
+          -937,
+          1022
+        ],
+        [
+          -944,
+          1148
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – the great river of Beleriand, from Eithel Sirion to the Bay of Balar. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Narog",
+      "width": 1.5,
+      "points": [
+        [
+          -1278,
+          28
+        ],
+        [
+          -1273,
+          173
+        ],
+        [
+          -1254,
+          335
+        ],
+        [
+          -1208,
+          507
+        ],
+        [
+          -1146,
+          661
+        ],
+        [
+          -1100,
+          787
+        ],
+        [
+          -991,
+          859
+        ],
+        [
+          -948,
+          886
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – from Ivrin past Nargothrond to the Sirion. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Teiglin",
+      "width": 1.5,
+      "points": [
+        [
+          -1146,
+          28
+        ],
+        [
+          -1123,
+          173
+        ],
+        [
+          -1068,
+          281
+        ],
+        [
+          -929,
+          317
+        ],
+        [
+          -895,
+          335
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Esgalduin",
+      "width": 1.5,
+      "points": [
+        [
+          -758,
+          28
+        ],
+        [
+          -728,
+          118
+        ],
+        [
+          -681,
+          227
+        ],
+        [
+          -774,
+          335
+        ],
+        [
+          -878,
+          371
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – the river of Doriath, past Menegroth. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Aros",
+      "width": 1.5,
+      "points": [
+        [
+          -480,
+          -8
+        ],
+        [
+          -464,
+          173
+        ],
+        [
+          -526,
+          390
+        ],
+        [
+          -681,
+          498
+        ],
+        [
+          -898,
+          552
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Celon",
+      "width": 1.5,
+      "points": [
+        [
+          -480,
+          64
+        ],
+        [
+          -386,
+          245
+        ],
+        [
+          -433,
+          390
+        ],
+        [
+          -503,
+          417
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Gelion",
+      "width": 2.0,
+      "points": [
+        [
+          202,
+          10
+        ],
+        [
+          48,
+          28
+        ],
+        [
+          -30,
+          173
+        ],
+        [
+          1,
+          353
+        ],
+        [
+          16,
+          570
+        ],
+        [
+          1,
+          751
+        ],
+        [
+          -84,
+          932
+        ],
+        [
+          -131,
+          1112
+        ],
+        [
+          -146,
+          1293
+        ],
+        [
+          -138,
+          1438
+        ],
+        [
+          -177,
+          1620
+        ],
+        [
+          -185,
+          1727
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – the great river of East Beleriand. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Little Gelion",
+      "width": 1.5,
+      "points": [
+        [
+          -154,
+          28
+        ],
+        [
+          -92,
+          118
+        ],
+        [
+          -30,
+          191
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Ascar",
+      "width": 1.2,
+      "points": [
+        [
+          202,
+          498
+        ],
+        [
+          125,
+          534
+        ],
+        [
+          20,
+          570
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – first of the six rivers of Ossiriand. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Thalos",
+      "width": 1.2,
+      "points": [
+        [
+          187,
+          679
+        ],
+        [
+          1,
+          751
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Legolin",
+      "width": 1.2,
+      "points": [
+        [
+          172,
+          841
+        ],
+        [
+          -76,
+          914
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Brilthor",
+      "width": 1.2,
+      "points": [
+        [
+          156,
+          986
+        ],
+        [
+          -120,
+          1076
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Duilwen",
+      "width": 1.2,
+      "points": [
+        [
+          172,
+          1130
+        ],
+        [
+          -142,
+          1221
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Adurant",
+      "width": 1.2,
+      "points": [
+        [
+          218,
+          1311
+        ],
+        [
+          -143,
+          1401
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – last of the six rivers of Ossiriand. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    }
+  ],
+  "lakes": [
+    {
+      "name": "Lake Mithrim",
+      "x": -1270,
+      "y": -270,
+      "radiusX": 34,
+      "radiusY": 27,
+      "source": "The Silmarillion, 'Of the Return of the Noldor'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Lake Helevorn",
+      "x": 187,
+      "y": 28,
+      "radiusX": 14,
+      "radiusY": 13,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Eithel Ivrin",
+      "x": -1278,
+      "y": 28,
+      "radiusX": 9,
+      "radiusY": 9,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – source of the Narog. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    }
+  ],
+  "regions": [
+    {
+      "name": "Helcaraxë (the Grinding Ice)",
+      "colour": "#e6ecee",
+      "edge": 80,
+      "points": [
+        [
+          -2900,
+          -1000
+        ],
+        [
+          -1900,
+          -1000
+        ],
+        [
+          -1950,
+          -600
+        ],
+        [
+          -2900,
+          -650
+        ]
+      ],
+      "source": "The Silmarillion, 'Of the Flight of the Noldor'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Lothlann (grassland)",
+      "colour": "#a3ac5c",
+      "edge": 60,
+      "x": 1,
+      "y": -189,
+      "radiusX": 279,
+      "radiusY": 108,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Hithlum (cool, misty land)",
+      "colour": "#7f9a6e",
+      "edge": 50,
+      "x": -1472,
+      "y": -315,
+      "radiusX": 232,
+      "radiusY": 145,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Anfauglith (Ard-galen, burned to dust)",
+      "colour": "#7d6f5a",
+      "edge": 50,
+      "x": -774,
+      "y": -406,
+      "radiusX": 434,
+      "radiusY": 90,
+      "source": "The Silmarillion, 'Of the Ruin of Beleriand' – the green plain of Ard-galen, burned in the Dagor Bragollach. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Angband and Thangorodrim",
+      "colour": "#2f2a28",
+      "edge": 40,
+      "x": -774,
+      "y": -659,
+      "radiusX": 108,
+      "radiusY": 72,
+      "source": "The Silmarillion, 'Of the Return of the Noldor'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Dorthonion (Taur-nu-Fuin)",
+      "colour": "#1f3320",
+      "edge": 40,
+      "x": -774,
+      "y": -135,
+      "radiusX": 202,
+      "radiusY": 108,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – pine forest, later the Forest under Nightshade. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Doriath (Neldoreth and Region)",
+      "colour": "#2c4a26",
+      "edge": 40,
+      "x": -666,
+      "y": 245,
+      "radiusX": 217,
+      "radiusY": 163,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms' – Thingol's forest kingdom. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Forest of Brethil",
+      "colour": "#34552c",
+      "edge": 25,
+      "x": -944,
+      "y": 245,
+      "radiusX": 62,
+      "radiusY": 99,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Nan Elmoth",
+      "colour": "#1f3320",
+      "edge": 20,
+      "x": -332,
+      "y": 281,
+      "radiusX": 54,
+      "radiusY": 54,
+      "source": "The Silmarillion, 'Of Eöl and Maeglin'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Aelin-uial (Meres of Twilight)",
+      "colour": "#5d6340",
+      "edge": 15,
+      "x": -921,
+      "y": 552,
+      "radiusX": 39,
+      "radiusY": 33,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Taur-im-Duinath (forest between the rivers)",
+      "colour": "#2e4d28",
+      "edge": 60,
+      "x": -542,
+      "y": 1293,
+      "radiusX": 356,
+      "radiusY": 361,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    },
+    {
+      "name": "Ossiriand (Land of Seven Rivers)",
+      "colour": "#4f8a3a",
+      "edge": 50,
+      "x": 63,
+      "y": 751,
+      "radiusX": 124,
+      "radiusY": 542,
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
+    }
+  ]
+}

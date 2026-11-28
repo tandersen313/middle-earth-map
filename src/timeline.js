@@ -38,7 +38,8 @@ export function createTimeline({ ages, startAt, slowSpans = [], onChange }) {
 
   document.getElementById('timeline-start').textContent = formatYear(first.startTime);
   document.getElementById('timeline-end').textContent = formatYear(last.endTime);
-  drawAgeStrip(ages);
+  // Clicking an Age in the strip under the slider jumps to the middle of it.
+  drawAgeStrip(ages, (age) => jumpTo((age.startTime + age.endTime) / 2));
 
   // Is this time inside one of the slow spans (a journey underway)?
   const inSlowSpan = (time) => slowSpans.some((s) => time >= s.start && time <= s.end);
@@ -138,13 +139,20 @@ export function createTimeline({ ages, startAt, slowSpans = [], onChange }) {
     stopAt = until;
   }
 
-  return { playFrom };
+  // Jump straight to a time without playing (the "Go to" buttons and the Age
+  // strip use this).
+  function jumpTo(time) {
+    stop();
+    setTime(time);
+  }
+
+  return { playFrom, jumpTo, currentTime };
 }
 
 // The strip under the slider: one coloured block per Age, as wide as the Age
-// is long. Ages too narrow for their name (the Fourth Age) show just its
-// abbreviation in a tooltip.
-function drawAgeStrip(ages) {
+// is long. Ages too narrow for their name (the Fourth Age) show it only in a
+// tooltip. Clicking a block calls onPick(age).
+function drawAgeStrip(ages, onPick) {
   const strip = document.getElementById('timeline-ages');
   strip.replaceChildren();
   const total = ages[ages.length - 1].endTime - ages[0].startTime;
@@ -153,7 +161,8 @@ function drawAgeStrip(ages) {
     block.className = 'timeline-age';
     const share = (age.endTime - age.startTime) / total;
     block.style.flexGrow = share;
-    block.title = age.name;
+    block.title = `${age.name} – click to jump there`;
+    block.addEventListener('click', () => onPick(age));
     // Only write the name if there's room for it (about 6% of the strip).
     if (share > 0.06) block.textContent = age.name;
     strip.append(block);

@@ -24,24 +24,42 @@ npm run dev          # starts the local server; open the link it prints
 
 Stop the server with `Ctrl+C`.
 
+## Moving around the map
+
+| Do this | To |
+|---|---|
+| Drag | Move around the map |
+| Shift+drag, or right-drag | Tilt and turn the view |
+| Scroll / pinch | Zoom in or out, towards the mouse pointer |
+| Arrow keys or W A S D | Move around the map |
+| **Go to** buttons (top-left) | Fly to the whole world, Middle-earth, Beleriand or Númenor. Beleriand and Númenor also move the timeline to an Age when they existed |
+| Click an Age in the strip under the slider | Jump the timeline into that Age |
+
+Control settings are in `src/scene.js`. The Go to list is `VIEWS` at the top of
+`src/main.js`.
+
 ## Height maps
 
 The terrain comes from a greyscale image in `public/terrain/`:
 
 - **Black = lowest, white = highest.** Anything darker than about 10% grey is sea.
-- Keep an **11:4 shape** (e.g. 2200×800). The image is stretched over the whole
-  4400 × 1600 mile world (see Map coordinates), so any resolution works.
+- Keep a **48:25 shape** (e.g. 2400×1250). The image is stretched over the whole
+  4800 × 2500 mile world (see Map coordinates), so any resolution works.
 
 The maps are **generated** from feature lists in `scripts/`: land outlines,
 mountain ranges, hills, rivers and lakes, all as rough positions in miles.
 
 | Features file | Map it makes | Shown |
 |---|---|---|
+| `first-age-features.json` | `first-age-generated.png` | FA 1 – FA 590 (Beleriand, before it sank) |
 | `third-age-features.json` | `third-age-generated.png` | From SA 3320 (after the Downfall of Númenor) |
 | `second-age-features.json` | `second-age-generated.png` | SA 1 – SA 3319 |
 
-The Second Age file **extends** the Third Age one: it starts from all the Third
-Age features and only adds what's different (Númenor). To reshape the land,
+The Second and First Age files **extend** the Third Age one: they start from all
+the Third Age features and only add what's different. The Second Age adds
+Númenor. The First Age adds Beleriand and uses `"replace": ["lands"]` to swap in
+its own coastline, because there was no Gulf of Lune yet and Beleriand was joined
+to Middle-earth along the Blue Mountains. To reshape the land,
 edit a features file and run:
 
 ```bash
@@ -55,7 +73,7 @@ giving the ground colour of the land: ash for Mordor, dark green for Mirkwood,
 gold for Lórien, and so on. The regions are in the `regions` list in the
 features file. The 3D terrain uses the colour map fully on lowland, partly on
 mountainsides, and not at all on snowy peaks or beaches. You can also paint
-your own colour map in GIMP (same 11:4 shape) and name it in `eras.json` under
+your own colour map in GIMP (same 48:25 shape) and name it in `eras.json` under
 `"colours"`.
 
 **To use a height map you draw yourself**, save it as `public/terrain/third-age.png`
@@ -67,10 +85,11 @@ it can't overwrite your drawing.
 
 Places are positioned in **miles**: `x` = miles east, `y` = miles south.
 
-The world map runs from **x −2400 to 2000** and **y 0 to 1600**
+The world map runs from **x −2800 to 2000** and **y −900 to 1600**
 (`src/mapFrame.js`). `x = 0` is just west of Lindon, so Middle-earth is at
-positive x, and the Great Sea and Númenor are at negative x. Later, Beleriand and
-Valinor will go there too.
+positive x. Beleriand, the Great Sea and Númenor are at negative x, and Angband,
+the Iron Mountains and the Helcaraxë are at negative y. Valinor will go further
+west later.
 
 ## Editing places (`public/data/places.json`)
 
@@ -128,8 +147,8 @@ Lórien in Frodo's journey).
 
 `eras.json` lists each Age, in order, with its `startYear` and `endYear`, and a
 **`maps`** list saying which map to show **from** which date: no map yet from
-FA 1, the Second Age map with Númenor from SA 1, and the Third Age map from
-SA 3320, after the Downfall. When the slider crosses one of those dates the map
+the First Age map with Beleriand from FA 1, the Second Age map with Númenor from
+SA 1, and the Third Age map from SA 3320, after the Downfall. When the slider crosses one of those dates the map
 is swapped in, and the pins and paths are re-seated on the new land. A map with
 `"terrain": null` hasn't been made yet: the Third Age land is shown instead, with
 a notice saying so. `START_DATE` at the top of `src/main.js` sets where the

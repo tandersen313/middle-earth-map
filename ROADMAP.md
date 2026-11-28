@@ -19,6 +19,12 @@ points to check against the sources while building each item, not settled facts.
   2000 miles), with Númenor in the Great Sea from SA 1 until its Downfall in
   SA 3319, plus Second Age places (Grey Havens, Ost-in-Edhil, Armenelos,
   Rómenna, Andúnië, the Meneltarma).
+- **First Age map:** Beleriand joined to Middle-earth along the unbroken Blue
+  Mountains, with the Iron Mountains and Thangorodrim, Hithlum, Dorthonion,
+  Doriath, the Sirion and Gelion river systems, the Falas, Balar and the
+  Helcaraxë; the world frame grew north (to y −900) and Númenor moved west
+  beyond Beleriand's old coast. First Age places: Angband, Menegroth,
+  Nargothrond, Gondolin, Brithombar, Eglarest, Himring.
 
 ## Next
 
@@ -88,6 +94,20 @@ fact.
   for First Age dates), pick one version and say which in the source note.
 - Descriptions stay in original wording. No text from the books, and none of
   Tolkien's map artwork.
+
+### 6. Street view for prominent landmarks
+
+Zoom right down into a close-up, ground-level "street view" of prominent
+landmarks, such as Minas Tirith, Edoras, Rivendell, the Hornburg, Barad-dûr and
+Armenelos.
+
+- A smooth zoom from the map down to eye level when a landmark is chosen.
+- A simple 3D model or scene for each landmark, built from its descriptions in
+  the books (e.g. Minas Tirith's seven walled tiers and the white tower;
+  Meduseld's golden roof on its green hill). Original models, not copies of
+  film designs or artwork.
+- Walk or look around at ground level, then return to the map view.
+- Each landmark scene keeps source notes for the details it shows.
 
 ## Later
 

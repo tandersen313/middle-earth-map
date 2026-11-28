@@ -5,3 +5,4 @@ dist/
 # Reference images (e.g. maps used for comparison) – never commit these
 reference/
 *.avif
+*.webp

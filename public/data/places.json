@@ -130,7 +130,7 @@
     {
       "id": "meneltarma",
       "name": "Meneltarma",
-      "x": -560,
+      "x": -2400,
       "y": 1000,
       "start": "SA 1",
       "end": "SA 3319",
@@ -140,7 +140,7 @@
     {
       "id": "armenelos",
       "name": "Armenelos",
-      "x": -521,
+      "x": -2361,
       "y": 993,
       "start": "SA 32",
       "end": "SA 3319",
@@ -150,7 +150,7 @@
     {
       "id": "romenna",
       "name": "Rómenna",
-      "x": -459,
+      "x": -2299,
       "y": 1027,
       "start": "SA 32",
       "end": "SA 3319",
@@ -160,12 +160,82 @@
     {
       "id": "andunie",
       "name": "Andúnië",
-      "x": -696,
+      "x": -2536,
       "y": 937,
       "start": "SA 32",
       "end": "SA 3319",
       "description": "A harbour town on a bay in the north-west of Númenor, looking towards the Undying Lands. Its Lords, kin of the Kings, stayed loyal to the Elves; Elendil, who escaped the Downfall, came from this line.",
       "source": "Unfinished Tales, 'A Description of the Island of Númenor'; The Silmarillion, 'Akallabêth'. Founding date isn't given; shown from the Edain's arrival (SA 32)"
+    },
+    {
+      "id": "angband",
+      "name": "Angband",
+      "x": -774,
+      "y": -622,
+      "start": null,
+      "end": "FA 587",
+      "description": "Morgoth's great fortress in the far north, dug deep beneath the Iron Mountains, with the three smoking peaks of Thangorodrim piled above its gates. It was finally broken open and destroyed by the host of the Valar in the War of Wrath.",
+      "source": "The Silmarillion, 'Of the Return of the Noldor' and 'Of the Voyage of Eärendil and the War of Wrath'; Tolkien Gateway: Angband, War of Wrath (ends FA 587). Built before the first sunrise. Position approximate (estimated from the published First Age maps)."
+    },
+    {
+      "id": "menegroth",
+      "name": "Menegroth",
+      "x": -681,
+      "y": 227,
+      "start": null,
+      "end": "FA 506",
+      "description": "The Thousand Caves: King Thingol's hidden halls beside the river Esgalduin, at the heart of the forest kingdom of Doriath, carved with the help of the Dwarves. It was sacked twice, the second time by the sons of Fëanor seeking the Silmaril.",
+      "source": "The Silmarillion, 'Of Thingol and Melian', 'Of the Ruin of Doriath'; Tolkien Gateway: Menegroth (sacked first by the Dwarves, then by the sons of Fëanor in FA 506). Built before the first sunrise. Position approximate (estimated from the published First Age maps)."
+    },
+    {
+      "id": "nargothrond",
+      "name": "Nargothrond",
+      "x": -1208,
+      "y": 507,
+      "start": "FA 102",
+      "end": "FA 496",
+      "description": "Finrod Felagund's underground stronghold, delved into the high banks of the river Narog. It stayed hidden and strong for centuries, until a bridge built before its doors let the dragon Glaurung and an army of Orcs in.",
+      "source": "The Silmarillion, 'Of the Noldor in Beleriand', 'Of Túrin Turambar'; Tolkien Gateway: Nargothrond (begun c. FA 52, completed c. FA 102, sacked FA 496). Position approximate (estimated from the published First Age maps)."
+    },
+    {
+      "id": "gondolin",
+      "name": "Gondolin",
+      "x": -944,
+      "y": -62,
+      "start": "FA 116",
+      "end": "FA 510",
+      "description": "Turgon's hidden city on a hill in the plain of Tumladen, ringed by the Encircling Mountains and reachable only by a secret way. It stayed hidden longest of all the Elven realms, until it was betrayed and fell to Morgoth's dragons and Balrogs.",
+      "source": "The Silmarillion, 'Of the Noldor in Beleriand', 'Of Tuor and the Fall of Gondolin'; Tolkien Gateway: Gondolin (built from FA 52, Turgon's people moved in c. FA 116, fell FA 510). Position approximate (estimated from the published First Age maps)."
+    },
+    {
+      "id": "brithombar",
+      "name": "Brithombar",
+      "x": -1725,
+      "y": 550,
+      "start": null,
+      "end": "FA 473",
+      "description": "One of the two walled havens of the Falas on Beleriand's west coast, where Círdan's shipwrights lived. Morgoth's armies besieged and destroyed it the year after the great defeat of the Elves and Men.",
+      "source": "The Silmarillion, 'Of Beleriand and its Realms', 'Of the Fifth Battle'; Tolkien Gateway: Falas (havens destroyed FA 473). Founded before the first sunrise. Position approximate (estimated from the published First Age maps)."
+    },
+    {
+      "id": "eglarest",
+      "name": "Eglarest",
+      "x": -1750,
+      "y": 700,
+      "start": null,
+      "end": "FA 473",
+      "description": "The southern haven of the Falas, at the mouth of the river Nenning. When it fell, Círdan and the survivors escaped by sea to the Isle of Balar.",
+      "source": "The Silmarillion, 'Of Beleriand and its Realms', 'Of the Fifth Battle'; Tolkien Gateway: Falas (havens destroyed FA 473). Founded before the first sunrise. Position approximate (estimated from the published First Age maps)."
+    },
+    {
+      "id": "himring",
+      "name": "Himring",
+      "x": -232,
+      "y": -117,
+      "start": "FA 1",
+      "end": "FA 472",
+      "description": "A tall, bare hill in the east of Beleriand, crowned by the fortress of Maedhros, eldest son of Fëanor. From it he guarded the northern plain against Angband for centuries, until his people were broken in the Battle of Unnumbered Tears.",
+      "source": "The Silmarillion, 'Of Beleriand and its Realms', 'Of the Fifth Battle'; Tolkien Gateway: Himring (lost after FA 472). The fortress's exact founding year isn't given; shown from the first sunrise. Position approximate (estimated from the published First Age maps)."
     }
   ]
 }

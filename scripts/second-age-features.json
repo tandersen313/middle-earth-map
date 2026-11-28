@@ -2,7 +2,7 @@
   "_notes": [
     "Second Age features: everything from third-age-features.json, plus Númenor.",
     "Same rules as the Third Age file: positions in miles (x east, y south), heights 0..1, sources on every entry.",
-    "Númenor's SHAPE follows Unfinished Tales: a central region about 250 miles across with five promontories about 100 miles long, like a five-pointed star. Its POSITION is approximate – no exact distance from Middle-earth is given; it's placed in the Great Sea about 550 miles west of Lindon, at roughly the latitude of Gondor.",
+    "Númenor's SHAPE follows Unfinished Tales: a central region about 250 miles across with five promontories about 100 miles long, like a five-pointed star. Its POSITION is approximate – no exact distance from Middle-earth is given. It's placed in the Great Sea west of where Beleriand had been (Beleriand sank at the end of the First Age), about 500 miles beyond its old western coast, at roughly the latitude of Gondor.",
     "Outline points were generated from that description (centre, promontory directions and lengths), not traced from any map."
   ],
   "extends": "third-age-features.json",
@@ -12,143 +12,143 @@
       "source": "Unfinished Tales, 'A Description of the Island of Númenor' (shape and size); The Silmarillion, 'Akallabêth' (raised from the sea for the Edain at the start of the Second Age)",
       "points": [
         [
-          -449,
+          -2289,
           1064
         ],
         [
-          -420,
+          -2260,
           1121
         ],
         [
-          -409,
+          -2249,
           1162
         ],
         [
-          -421,
+          -2261,
           1178
         ],
         [
-          -465,
+          -2305,
           1159
         ],
         [
-          -516,
+          -2356,
           1120
         ],
         [
-          -560,
+          -2400,
           1112
         ],
         [
-          -604,
+          -2444,
           1120
         ],
         [
-          -655,
+          -2495,
           1159
         ],
         [
-          -694,
+          -2534,
           1177
         ],
         [
-          -711,
+          -2551,
           1168
         ],
         [
-          -700,
+          -2540,
           1121
         ],
         [
-          -671,
+          -2511,
           1064
         ],
         [
-          -667,
+          -2507,
           1034
         ],
         [
-          -688,
+          -2528,
           1011
         ],
         [
-          -744,
+          -2584,
           981
         ],
         [
-          -777,
+          -2617,
           954
         ],
         [
-          -776,
+          -2616,
           934
         ],
         [
-          -729,
+          -2569,
           925
         ],
         [
-          -665,
+          -2505,
           927
         ],
         [
-          -628,
+          -2468,
           911
         ],
         [
-          -604,
+          -2444,
           880
         ],
         [
-          -589,
+          -2429,
           817
         ],
         [
-          -572,
+          -2412,
           778
         ],
         [
-          -552,
+          -2392,
           774
         ],
         [
-          -531,
+          -2371,
           817
         ],
         [
-          -516,
+          -2356,
           880
         ],
         [
-          -496,
+          -2336,
           908
         ],
         [
-          -462,
+          -2302,
           918
         ],
         [
-          -398,
+          -2238,
           910
         ],
         [
-          -356,
+          -2196,
           913
         ],
         [
-          -345,
+          -2185,
           930
         ],
         [
-          -378,
+          -2218,
           965
         ],
         [
-          -432,
+          -2272,
           1000
         ],
         [
-          -452,
+          -2292,
           1029
         ]
       ]
@@ -162,15 +162,15 @@
       "source": "Unfinished Tales, 'A Description of the Island of Númenor' – the rocky, heathery northern promontory",
       "points": [
         [
-          -560,
+          -2400,
           930
         ],
         [
-          -560,
+          -2400,
           870
         ],
         [
-          -563,
+          -2403,
           805
         ]
       ]
@@ -179,7 +179,7 @@
   "hills": [
     {
       "name": "Meneltarma",
-      "x": -560,
+      "x": -2400,
       "y": 1000,
       "radius": 26,
       "height": 0.6,
@@ -187,7 +187,7 @@
     },
     {
       "name": "Hills of the Andustar",
-      "x": -724,
+      "x": -2564,
       "y": 956,
       "radius": 40,
       "height": 0.12,
@@ -201,15 +201,15 @@
       "source": "Unfinished Tales, 'A Description of the Island of Númenor' – the chief river of Númenor, flowing south from the Meneltarma",
       "points": [
         [
-          -563,
+          -2403,
           1030
         ],
         [
-          -571,
+          -2411,
           1079
         ],
         [
-          -564,
+          -2404,
           1115
         ]
       ]
@@ -220,7 +220,7 @@
       "name": "Mittalmar (central pastures)",
       "colour": "#8fb35a",
       "edge": 30,
-      "x": -560,
+      "x": -2400,
       "y": 1000,
       "radiusX": 115,
       "radiusY": 115,
@@ -230,7 +230,7 @@
       "name": "Forostar (rocky heath)",
       "colour": "#8a8a62",
       "edge": 30,
-      "x": -560,
+      "x": -2400,
       "y": 830,
       "radiusX": 45,
       "radiusY": 65,
@@ -240,7 +240,7 @@
       "name": "Hyarrostar (forests)",
       "colour": "#3a6a30",
       "edge": 25,
-      "x": -451,
+      "x": -2291,
       "y": 1130,
       "radiusX": 60,
       "radiusY": 55,
@@ -250,7 +250,7 @@
       "name": "Hyarnustar (vineyards and farms)",
       "colour": "#9aa84e",
       "edge": 25,
-      "x": -669,
+      "x": -2509,
       "y": 1130,
       "radiusX": 60,
       "radiusY": 55,
@@ -260,7 +260,7 @@
       "name": "Nísimaldar (fragrant woods around Eldalondë)",
       "colour": "#4e7a3a",
       "edge": 25,
-      "x": -681,
+      "x": -2521,
       "y": 930,
       "radiusX": 40,
       "radiusY": 40,

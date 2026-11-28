@@ -40,6 +40,20 @@ const FALLBACK_MAP = 'third-age';
 // Where the camera starts looking: the middle of Middle-earth (map miles).
 const START_VIEW = { x: 1000, y: 800 };
 
+// The "Go to" buttons: where each one flies to (map miles) and how far away
+// the camera ends up (miles – bigger = more zoomed out).
+// `existed` (optional): the period the land was there. If the timeline is
+// outside it, the button also moves the timeline to `showAt`, so you don't
+// fly to Beleriand and find only sea.
+const VIEWS = [
+  { label: 'Whole world', x: -400, y: 350, distance: 4800 },
+  { label: 'Middle-earth', x: 1000, y: 800, distance: 1900 },
+  { label: 'Beleriand', x: -900, y: 300, distance: 1700,
+    existed: { from: 'FA 1', until: 'SA 1' }, showAt: 'FA 400' },
+  { label: 'Númenor', x: -2400, y: 1000, distance: 800,
+    existed: { from: 'SA 1', until: 'SA 3320' }, showAt: 'SA 2000' },
+];
+
 const statusBox = document.getElementById('status');
 const noticeBox = document.getElementById('terrain-notice');
 
@@ -48,6 +62,8 @@ async function init() {
     document.getElementById('app'),
   );
   jumpTo(mapToWorld(START_VIEW.x, START_VIEW.y));
+
+
   const clicks = createClickHandler(renderer, camera);
 
   const { eras, maps } = await loadJson(ERAS_FILE);
@@ -140,6 +156,23 @@ async function init() {
       showTerrainFor(time).catch(showError);
     },
   });
+
+  // --- "Go to" buttons ------------------------------------------------------------------
+  // One button per view. If the land didn't exist at the current date, move
+  // the timeline to a time when it did, then fly there.
+  for (const view of VIEWS) {
+    const button = document.createElement('button');
+    button.textContent = view.label;
+    button.addEventListener('click', () => {
+      if (view.existed) {
+        const now = timeline.currentTime();
+        const there = now >= parseDate(view.existed.from) && now < parseDate(view.existed.until);
+        if (!there) timeline.jumpTo(parseDate(view.showAt));
+      }
+      flyTo(mapToWorld(view.x, view.y), view.distance);
+    });
+    document.getElementById('goto').append(button);
+  }
 
   start();
   statusBox.classList.add('hidden'); // hide "Loading terrain…"

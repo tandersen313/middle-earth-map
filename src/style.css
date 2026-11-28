@@ -277,6 +277,7 @@ body {
 }
 
 .timeline-age {
+  cursor: pointer; /* click an Age to jump to it */
   flex-basis: 0; /* widths come only from flex-grow = each Age's length */
   min-width: 2px;
   text-align: center;
@@ -309,4 +310,37 @@ body {
 
 #terrain-notice.hidden {
   display: none;
+}
+
+/* --- "Go to" buttons (top-left, under the help box) ------------------------- */
+#goto {
+  position: fixed;
+  left: 12px;
+  top: 78px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #f0e6d0;
+}
+
+#goto span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+#goto button {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(250, 244, 228, 0.92);
+  color: #2b2218;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#goto button:hover {
+  background: #fff;
 }

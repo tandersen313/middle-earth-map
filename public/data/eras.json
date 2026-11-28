@@ -47,9 +47,9 @@
       "id": "first-age",
       "name": "the First Age",
       "from": "FA 1",
-      "terrain": null,
-      "colours": null,
-      "source": "Not made yet: Beleriand before the War of Wrath (see ROADMAP.md)"
+      "terrain": "first-age-generated.png",
+      "colours": "first-age-generated-colours.png",
+      "source": "The Silmarillion, 'Of Beleriand and its Realms'. Beleriand, joined to Middle-earth along the Blue Mountains, until it sank in the War of Wrath at the end of the First Age. Generated from scripts/first-age-features.json"
     },
     {
       "id": "second-age",
