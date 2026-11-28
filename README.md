@@ -70,8 +70,7 @@ Each place has:
 | `id` | Short unique name, lowercase with dashes (used by journeys later) |
 | `name` | Name shown on the map |
 | `x`, `y` | Position in miles (see above) |
-| `era` | Which age it belongs to |
-| `startYear`, `endYear` | Third Age years; `null` = before the Third Age / still there after it |
+| `start`, `end` | Dates naming their Age, e.g. `"SA 1697"` or `"TA 2569"`; `null` = already there before the timeline / still there at the end |
 | `description` | Short description in your own words |
 | `source` | Where the facts can be checked (book + chapter, or wiki page) |
 
@@ -86,7 +85,7 @@ and a list of `stops`. Each stop has:
 | Field | Meaning |
 |---|---|
 | `placeId` **or** `name` + `x` + `y` | A place from places.json, or a one-off position in miles |
-| `date` | `"year-month-day"` in Third Age years, e.g. `"3018-09-23"` |
+| `date` | The Age, then year-month-day, e.g. `"TA 3018-09-23"` |
 | `note` | What happened there, in your own words |
 | `source` | Optional; otherwise the journey's `source` is shown |
 | `via` | Optional list of `[x, y]` points the route passes through on the way **to** this stop (a river, a pass) without being stops themselves |
@@ -95,11 +94,18 @@ Without `via`, the path goes in a straight line from stop to stop.
 
 ## Timeline and eras (`public/data/eras.json`)
 
-The slider at the bottom runs through the Third Age (TA 1–3021). Places show
-only between their `startYear` and `endYear`. Click the slider and use the
+The slider at the bottom runs through **all the Ages**, laid end to end: the
+First Age (FA 1–590, the Years of the Sun), Second Age (SA 1–3441), Third Age
+(TA 1–3021) and Fourth Age (up to FoA 120). The strip under the slider shows
+where each Age begins and ends.
+
+**Dates** everywhere name their Age: `"FA 456"`, `"SA 1697"`, `"TA 3018-09-23"`.
+`src/dates.js` turns them into positions on the timeline.
+
+Places show only between their `start` and `end`. Click the slider and use the
 arrow keys to step one year at a time, or Shift+arrow to jump 100 years.
 
-**Playing:** the ▶ on the timeline plays through the age at about 150 years a
+**Playing:** the ▶ on the timeline plays through the Ages at about 200 years a
 second, slowing to 20 days a second whenever a journey is underway, so you can
 watch the path draw itself behind the traveller. The ▶ next to a journey in
 the Journeys key plays just that journey. Speeds are `FAST_SPEED` and
@@ -109,9 +115,16 @@ Between two stops a traveller moves at a steady pace, so for a long stay add a
 second stop at the same place dated when they left (as with Rivendell and
 Lórien in Frodo's journey).
 
-`eras.json` lists each age with its `startYear`, `endYear` and the `terrain`
-height map file it uses. `CURRENT_ERA` and `START_YEAR` at the top of
-`src/main.js` choose which era is shown and where the slider starts.
+`eras.json` lists each Age, in order, with its `startYear`, `endYear` and the
+`terrain` and `colours` map files it uses. When the slider crosses into a
+different Age, that Age's map is swapped in and the pins and paths are re-seated
+on the new land. An Age with `"terrain": null` has no map yet: it shows the
+Third Age land, with a notice saying so. `START_DATE` at the top of
+`src/main.js` sets where the slider starts.
+
+`eras.json` also has a `layers` list for lands that aren't Ages but only exist
+for part of the timeline. Valinor is there, removed at SA 3319, ready for a
+later step.
 
 ## Project layout
 
@@ -126,7 +139,7 @@ height map file it uses. `CURRENT_ERA` and `START_YEAR` at the top of
 | `src/clicks.js` | Works out what 3D object you clicked |
 | `src/infoPanel.js` | The info panel on the right |
 | `src/timeline.js` | The time slider and Play button; decides what exists when |
-| `src/dates.js` | Converts dates like `3018-09-23` to timeline positions and back |
+| `src/dates.js` | Converts dates like `TA 3018-09-23` to timeline positions and back |
 | `public/terrain/` | Height map images |
 | `public/data/` | JSON data files (places, journeys, eras) |
 | `scripts/` | Height map generator and its feature list |

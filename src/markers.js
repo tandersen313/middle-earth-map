@@ -8,7 +8,8 @@
 // Clicking either one opens the info panel (infoPanel.js) and glides the
 // camera over to that place. Clicking empty ground closes the panel.
 //
-// setYear(year) shows only the places that exist in that year (timeline).
+// setTime(time) shows only the places that exist at that time (timeline).
+// setTerrain(terrain) stands the pins on a new terrain when the Age changes.
 //
 // Pins keep roughly the same size on screen however far you zoom, by being
 // rescaled every frame according to their distance from the camera.
@@ -18,7 +19,8 @@ import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { mapToWorld } from './terrain.js';
 import { showInfo, hideInfo } from './infoPanel.js';
-import { existsInYear } from './timeline.js';
+import { existsAt } from './timeline.js';
+import { parseDate } from './dates.js';
 
 // Pin size relative to camera distance. Bigger number = bigger pins.
 const PIN_SCALE = 0.025;
@@ -42,6 +44,9 @@ export function createMarkers({ places, terrain, scene, camera, clicks, onFrame,
 
   // --- Build a pin + label for each place --------------------------------------
   for (const place of places) {
+    // Turn the "start"/"end" dates into timeline numbers once, up front.
+    const startTime = parseDate(place.start);
+    const endTime = parseDate(place.end);
     const groundHeight = terrain.getHeightAt(place.x, place.y);
 
     // The pin is a "group" so stalk, head and label move and scale together.
@@ -65,7 +70,7 @@ export function createMarkers({ places, terrain, scene, camera, clicks, onFrame,
 
     scene.add(pin);
 
-    const marker = { place, pin, head, labelDiv };
+    const marker = { place, pin, head, labelDiv, startTime, endTime };
     labelDiv.addEventListener('click', () => select(marker)); // clicking the label
     clicks.register(pin, () => select(marker)); // clicking the 3D pin
     markers.push(marker);
@@ -111,10 +116,10 @@ export function createMarkers({ places, terrain, scene, camera, clicks, onFrame,
   // --- Timeline: show only places that exist in the chosen year ------------------
   // Hiding a pin also hides its label, and clicks.js ignores hidden pins.
   // Returns how many places are showing, for the "x of y places" counter.
-  function setYear(year) {
+  function setTime(time) {
     let shown = 0;
     for (const marker of markers) {
-      marker.pin.visible = existsInYear(marker.place, year);
+      marker.pin.visible = existsAt(marker, time);
       if (marker.pin.visible) shown++;
     }
     // If the place whose info is open just vanished, close the panel too.
@@ -122,14 +127,21 @@ export function createMarkers({ places, terrain, scene, camera, clicks, onFrame,
     return shown;
   }
 
-  return { markers, select, setYear };
+  // --- New terrain (a different Age): stand every pin on the new ground -----------
+  function setTerrain(newTerrain) {
+    for (const { place, pin } of markers) {
+      pin.position.y = newTerrain.getHeightAt(place.x, place.y);
+    }
+  }
+
+  return { markers, select, setTime, setTerrain };
 }
 
-// Turn startYear / endYear into a readable line, e.g. "From TA 1601".
-// null start = existed before the Third Age; null end = still there after it.
-function formatYears({ startYear, endYear }) {
-  if (startYear === null && endYear === null) return 'Throughout the Third Age';
-  if (endYear === null) return `From TA ${startYear}`;
-  if (startYear === null) return `Until TA ${endYear}`;
-  return `TA ${startYear} – TA ${endYear}`;
+// Turn "start" / "end" into a readable line, e.g. "From SA 1697".
+// null start = already there before the timeline; null end = still there after it.
+function formatYears({ start, end }) {
+  if (start === null && end === null) return 'Present throughout the timeline';
+  if (end === null) return `From ${start}`;
+  if (start === null) return `Until ${end}`;
+  return `${start} – ${end}`;
 }

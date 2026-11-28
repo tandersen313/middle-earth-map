@@ -1,9 +1,13 @@
 // ---------------------------------------------------------------------------
 // timeline.js – the time slider and Play button along the bottom.
 //
-// "Time" is a decimal year (see dates.js): 3018.73 is late September 3018.
+// The slider runs through ALL the Ages, one after another. "Time" is the
+// single increasing number described in dates.js. Under the slider, a strip
+// shows where each Age begins and ends.
+//
 // Whenever time changes – by dragging, arrow keys or playing – the timeline
-// calls onChange(time), and main.js passes it on to the markers and journeys.
+// calls onChange(time), and main.js passes it on to the markers, journeys
+// and terrain.
 //
 // PLAYING: time moves forward on its own. Normally it moves fast (whole
 // centuries per second), but inside a "slow span" – a period when a journey
@@ -13,49 +17,55 @@
 // The HTML for the slider is in index.html (the #timeline box).
 // ---------------------------------------------------------------------------
 
-import { formatTime } from './dates.js';
+import { eraAt, formatTime, formatYear } from './dates.js';
 
-const FAST_SPEED = 150; // years per second, when nothing is happening
+const FAST_SPEED = 200; // years per second, when nothing is happening
 const SLOW_SPEED = 20 / 365; // years per second during a journey (20 days/sec)
 
-export function createTimeline({ era, startAt, slowSpans = [], onChange }) {
+// ages: the eras from setEras() in dates.js (they know their place in time).
+export function createTimeline({ ages, startAt, slowSpans = [], onChange }) {
   const slider = document.getElementById('timeline-slider');
   const yearLabel = document.getElementById('timeline-year');
+  const eraLabel = document.getElementById('timeline-era');
   const playButton = document.getElementById('timeline-play');
 
-  // Slider range from eras.json. step "any" lets it hold fractions of a year.
-  // (+1 on the end so the slider can reach the very end of the last year.)
-  slider.min = era.startYear;
-  slider.max = era.endYear + 1;
+  // The slider covers every Age. step "any" lets it hold fractions of a year.
+  const first = ages[0], last = ages[ages.length - 1];
+  slider.min = first.startTime;
+  slider.max = last.endTime;
   slider.step = 'any';
-  slider.value = startAt ?? era.endYear;
+  slider.value = startAt ?? first.startTime;
 
-  document.getElementById('timeline-era').textContent = era.name;
-  document.getElementById('timeline-start').textContent = `${era.abbreviation} ${era.startYear}`;
-  document.getElementById('timeline-end').textContent = `${era.abbreviation} ${era.endYear}`;
+  document.getElementById('timeline-start').textContent = formatYear(first.startTime);
+  document.getElementById('timeline-end').textContent = formatYear(last.endTime);
+  drawAgeStrip(ages);
 
   // Is this time inside one of the slow spans (a journey underway)?
   const inSlowSpan = (time) => slowSpans.some((s) => time >= s.start && time <= s.end);
 
-  // Set the time, update the label, and tell the rest of the app.
+  // The exact current time. We keep it here rather than reading it back from
+  // the slider, because the slider stores its value as text rounded to about
+  // 15 digits – just enough to land a hair before a journey's start date and
+  // get playback stuck there.
+  let current = Number(slider.value);
+
+  // Set the time, update the labels, and tell the rest of the app.
   function setTime(time) {
     time = Math.min(Number(slider.max), Math.max(Number(slider.min), time));
+    current = time;
     slider.value = time;
+    eraLabel.textContent = eraAt(time).name;
     // During a journey show the full date; otherwise just the year.
-    // (The slider runs to the very end of the last year, which as a number is
-    // the start of the next one – so don't let the label show that year.)
-    yearLabel.textContent = inSlowSpan(time)
-      ? formatTime(time, era.abbreviation)
-      : `${era.abbreviation} ${Math.min(Math.floor(time), era.endYear)}`;
+    yearLabel.textContent = inSlowSpan(time) ? formatTime(time) : formatYear(time);
     onChange(time);
   }
-  const currentTime = () => Number(slider.value);
+  const currentTime = () => current;
 
   // --- Dragging and keyboard -----------------------------------------------------
   // "input" fires continuously while dragging, so the map updates live.
   slider.addEventListener('input', () => {
     stop(); // grabbing the slider stops playback
-    setTime(currentTime());
+    setTime(Number(slider.value)); // here the slider IS the source of the new time
   });
 
   // Once the slider has been clicked: arrow keys step 1 year, Shift+arrow 100.
@@ -98,7 +108,7 @@ export function createTimeline({ era, startAt, slowSpans = [], onChange }) {
     const time = currentTime();
     let next = time + (inSlowSpan(time) ? SLOW_SPEED : FAST_SPEED) * seconds;
 
-    // At fast speed one frame can jump over 2 years – right past a 6-month
+    // At fast speed one frame can jump over 3 years – right past a 6-month
     // journey. So if this step would cross the start of a slow span, stop
     // exactly at its start; the next frames then run at slow speed.
     for (const span of slowSpans) {
@@ -111,7 +121,7 @@ export function createTimeline({ era, startAt, slowSpans = [], onChange }) {
       return;
     }
     setTime(next);
-    if (next >= Number(slider.max)) stop(); // reached the end of the era
+    if (next >= Number(slider.max)) stop(); // reached the end of the timeline
     else requestAnimationFrame(tick);
   }
 
@@ -131,12 +141,32 @@ export function createTimeline({ era, startAt, slowSpans = [], onChange }) {
   return { playFrom };
 }
 
-// True if something with startYear/endYear exists at the given time.
-// null startYear = was already there before the era began.
-// null endYear   = still there when the era ends.
-// Works with decimal years too: endYear 1409 means "until the end of 1409".
-export function existsInYear({ startYear, endYear }, time) {
-  const started = startYear === null || startYear <= time;
-  const notEnded = endYear === null || time < endYear + 1;
+// The strip under the slider: one coloured block per Age, as wide as the Age
+// is long. Ages too narrow for their name (the Fourth Age) show just its
+// abbreviation in a tooltip.
+function drawAgeStrip(ages) {
+  const strip = document.getElementById('timeline-ages');
+  strip.replaceChildren();
+  const total = ages[ages.length - 1].endTime - ages[0].startTime;
+  for (const age of ages) {
+    const block = document.createElement('div');
+    block.className = 'timeline-age';
+    const share = (age.endTime - age.startTime) / total;
+    block.style.flexGrow = share;
+    block.title = age.name;
+    // Only write the name if there's room for it (about 6% of the strip).
+    if (share > 0.06) block.textContent = age.name;
+    strip.append(block);
+  }
+}
+
+// True if something exists at the given time. startTime/endTime are numbers
+// from parseDate() in dates.js:
+//   startTime null = already there before the timeline begins
+//   endTime null   = still there at the end of the timeline
+// endTime is the START of the last year, so add 1 to include that whole year.
+export function existsAt({ startTime, endTime }, time) {
+  const started = startTime === null || startTime <= time;
+  const notEnded = endTime === null || time < endTime + 1;
   return started && notEnded;
 }

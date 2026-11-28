@@ -17,6 +17,9 @@
 //   • while it's underway: the line is drawn only as far as the traveller has
 //     got, the traveller sits at the front, and only stops reached so far show
 //   • after it ends: the whole path and every stop
+//
+// setTerrain(terrain) re-lays every path over a new terrain when the Age
+// changes.
 // ---------------------------------------------------------------------------
 
 import * as THREE from 'three';
@@ -26,7 +29,7 @@ import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { mapToWorld, MAX_HEIGHT, SEA_LEVEL } from './terrain.js';
 import { showInfo } from './infoPanel.js';
-import { dateToTime, formatDate } from './dates.js';
+import { parseDate, formatDate, formatYear } from './dates.js';
 
 const LINE_WIDTH = 4; // in screen pixels
 const SAMPLE_EVERY = 4; // miles between height samples along the path
@@ -43,10 +46,12 @@ export function createJourneys({ journeys, places, terrain, scene, camera, click
   const stopsByPlace = new Map(); // placeId -> [{ journey, stop }]
   const layers = []; // everything needed to animate each journey
   let currentTime = Infinity; // until the timeline says otherwise, show everything
+  let currentTerrain = terrain; // replaced by setTerrain() when the Age changes
 
   // Ground height at a map position, but never below the sea surface, so the
   // path skims across water instead of diving to the sea floor.
-  const surfaceHeight = (x, y) => Math.max(terrain.getHeightAt(x, y), SEA_LEVEL * MAX_HEIGHT);
+  const surfaceHeight = (x, y) =>
+    Math.max(currentTerrain.getHeightAt(x, y), SEA_LEVEL * MAX_HEIGHT);
 
   for (const journey of journeys) {
     const group = new THREE.Group(); // everything for this journey, for show/hide
@@ -65,56 +70,21 @@ export function createJourneys({ journeys, places, terrain, scene, camera, click
         }
         resolved = { ...stop, name: place.name, x: place.x, y: place.y };
       }
-      return { ...resolved, time: dateToTime(stop.date) };
+      return { ...resolved, time: parseDate(stop.date) };
     });
 
-    // --- 2. The path ------------------------------------------------------------------
-    // `points` holds every sampled point along the whole route, in order.
-    // `stopPointIndex[i]` remembers which of those points is stop i, so we can
-    // later work out how far along the route the traveller is on any date.
-    //
-    // A stop can have "via": [[x, y], …] – points the route passes through on
-    // the way TO that stop (a mountain pass, a river…) without being stops.
-    // Because points are spaced evenly by distance, the traveller still moves
-    // at a steady pace along the bendy route.
-    const points = []; // THREE.Vector3s
-    const stopPointIndex = [];
-    const addPoint = (x, y) => points.push(mapToWorld(x, y, surfaceHeight(x, y) + LIFT));
-    for (let i = 0; i < stops.length - 1; i++) {
-      stopPointIndex.push(points.length);
-      const via = (stops[i + 1].via ?? []).map(([x, y]) => ({ x, y }));
-      const corners = [stops[i], ...via, stops[i + 1]];
-      for (let c = 0; c < corners.length - 1; c++) {
-        const a = corners[c], b = corners[c + 1];
-        const pieces = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / SAMPLE_EVERY));
-        // Add the start of each piece but not the end – the end is the start
-        // of the next piece (or leg), so it would otherwise appear twice.
-        for (let s = 0; s < pieces; s++) {
-          const t = s / pieces; // 0 at a, nearly 1 at b
-          addPoint(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
-        }
-      }
-    }
-    // Finally the last stop itself, which ends the route.
-    const lastStop = stops[stops.length - 1];
-    addPoint(lastStop.x, lastStop.y);
-    stopPointIndex.push(points.length - 1);
-
+    // --- 2. The path line (its shape is worked out in buildRoute() below) -----------------
     // Line2 draws lines thicker than 1 pixel (ordinary WebGL lines can't).
-    // It draws the line as separate segments (point 0→1, 1→2, …), and we can
-    // tell it to draw only the first N of them – that's how the path "grows".
-    const geometry = new LineGeometry();
-    geometry.setPositions(points.flatMap((p) => [p.x, p.y, p.z]));
     const material = new LineMaterial({ color: colour, linewidth: LINE_WIDTH });
     lineMaterials.push(material);
-    group.add(new Line2(geometry, material));
+    const line = new Line2(new LineGeometry(), material);
+    group.add(line);
 
     // --- 3. The stops ----------------------------------------------------------------
     const ballMaterial = new THREE.MeshStandardMaterial({ color: colour, emissive: colour, emissiveIntensity: 0.3 });
     const stopBalls = [];
     for (const stop of stops) {
-      const ball = new THREE.Mesh(ballGeometry, ballMaterial);
-      ball.position.copy(mapToWorld(stop.x, stop.y, surfaceHeight(stop.x, stop.y) + LIFT));
+      const ball = new THREE.Mesh(ballGeometry, ballMaterial); // positioned by buildRoute()
       group.add(ball);
       stopBalls.push(ball);
       scaledBalls.push({ ball, scale: STOP_SCALE });
@@ -157,10 +127,12 @@ export function createJourneys({ journeys, places, terrain, scene, camera, click
     // --- 5. Legend row ----------------------------------------------------------------
     const { row, checkbox, playButton } = addLegendRow(journey);
     const layer = {
-      group, geometry, points, stops, stopPointIndex, stopBalls, traveller, row, checkbox,
+      group, line, stops, stopBalls, traveller, row, checkbox,
+      points: [], stopPointIndex: [], // filled in by buildRoute()
       startTime: stops[0].time,
       endTime: stops[stops.length - 1].time,
     };
+    buildRoute(layer);
     checkbox.addEventListener('change', () => update(layer));
     // ▶ starts a moment before the first stop, so you see the journey begin.
     playButton.addEventListener('click', () => {
@@ -170,13 +142,76 @@ export function createJourneys({ journeys, places, terrain, scene, camera, click
     layers.push(layer);
   }
 
+  // --- Lay a journey's route over the current terrain --------------------------------------
+  // `points` holds every sampled point along the whole route, in order.
+  // `stopPointIndex[i]` remembers which of those points is stop i, so we can
+  // later work out how far along the route the traveller is on any date.
+  //
+  // A stop can have "via": [[x, y], …] – points the route passes through on
+  // the way TO that stop (a mountain pass, a river…) without being stops.
+  // Because points are spaced evenly by distance, the traveller still moves
+  // at a steady pace along the bendy route.
+  //
+  // This runs once at the start, and again whenever the terrain changes, so
+  // the path always hugs whatever land is showing.
+  function buildRoute(layer) {
+    const { stops } = layer;
+    const points = [];
+    const stopPointIndex = [];
+    const addPoint = (x, y) => points.push(mapToWorld(x, y, surfaceHeight(x, y) + LIFT));
+    for (let i = 0; i < stops.length - 1; i++) {
+      stopPointIndex.push(points.length);
+      const via = (stops[i + 1].via ?? []).map(([x, y]) => ({ x, y }));
+      const corners = [stops[i], ...via, stops[i + 1]];
+      for (let c = 0; c < corners.length - 1; c++) {
+        const a = corners[c], b = corners[c + 1];
+        const pieces = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / SAMPLE_EVERY));
+        // Add the start of each piece but not the end – the end is the start
+        // of the next piece (or leg), so it would otherwise appear twice.
+        for (let s = 0; s < pieces; s++) {
+          const t = s / pieces; // 0 at a, nearly 1 at b
+          addPoint(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
+        }
+      }
+    }
+    // Finally the last stop itself, which ends the route.
+    const lastStop = stops[stops.length - 1];
+    addPoint(lastStop.x, lastStop.y);
+    stopPointIndex.push(points.length - 1);
+
+    // Give the line its new shape. Line2 draws the line as separate segments
+    // (point 0→1, 1→2, …), and we can tell it to draw only the first N of
+    // them – that's how the path "grows" (see update()).
+    const geometry = new LineGeometry();
+    geometry.setPositions(points.flatMap((p) => [p.x, p.y, p.z]));
+    layer.line.geometry.dispose(); // free the old shape's memory
+    layer.line.geometry = geometry;
+    layer.geometry = geometry;
+    layer.points = points;
+    layer.stopPointIndex = stopPointIndex;
+
+    // Stand each stop ball on the ground.
+    stops.forEach((stop, i) => {
+      layer.stopBalls[i].position.copy(mapToWorld(stop.x, stop.y, surfaceHeight(stop.x, stop.y) + LIFT));
+    });
+  }
+
+  // Called by main.js when the Age changes and a different terrain is shown.
+  function setTerrain(newTerrain) {
+    currentTerrain = newTerrain;
+    for (const layer of layers) {
+      buildRoute(layer);
+      update(layer);
+    }
+  }
+
   // --- Show a journey as it was at `currentTime` -------------------------------------------
   function update(layer) {
     const started = currentTime >= layer.startTime;
     layer.group.visible = layer.checkbox.checked && started;
     // Fade the journey's row in the key while it hasn't started yet.
     layer.row.classList.toggle('not-yet', !started);
-    layer.row.title = started ? '' : `Starts in ${Math.floor(layer.startTime)} – press ▶ to play it`;
+    layer.row.title = started ? '' : `Starts in ${formatYear(layer.startTime)} – press ▶ to play it`;
     if (!layer.group.visible) return;
 
     const finished = currentTime >= layer.endTime;
@@ -241,7 +276,7 @@ export function createJourneys({ journeys, places, terrain, scene, camera, click
   // The timeline slows down during these periods, so journeys can be watched.
   const spans = layers.map((l) => ({ start: l.startTime, end: l.endTime }));
 
-  return { getExtraInfo, setTime, spans };
+  return { getExtraInfo, setTime, setTerrain, spans };
 }
 
 // Adds a row to the Journeys key: [tick box] [colour] [title] [▶]

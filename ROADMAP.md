@@ -12,6 +12,9 @@ points to check against the sources while building each item, not settled facts.
 - Journey animation: paths draw themselves as the timeline plays.
 - More rivers (Brandywine, Bruinen, Hoarwell/Greyflood, Isen) and route
   waypoints (`via`) for journeys.
+- **Multi-Age groundwork:** dates name their Age (`FA`, `SA`, `TA`, `FoA`), one
+  timeline slider runs through all the Ages, and each Age's terrain is swapped
+  in when the slider crosses into it (First and Second Age maps still to make).
 
 ## Next
 

@@ -1,7 +1,7 @@
 {
   "_notes": [
     "Each stop uses EITHER a placeId from places.json OR its own name + x + y (miles, same as places.json).",
-    "Dates are Third Age year-month-day, as given in Appendix B (The Tale of Years). Appendix B gives Shire Reckoning dates using our month names.",
+    "Dates name their Age, then year-month-day, e.g. \"TA 3018-09-23\", as given in Appendix B (The Tale of Years). Appendix B gives Shire Reckoning dates using our month names.",
     "Stop positions without a placeId are rough estimates placed to match the generated height map (scripts/third-age-features.json). Move them if you change the terrain.",
     "Notes are original wording. A stop's own 'source' is used if present, otherwise the journey's 'source'.",
     "A stop's optional 'via' list gives points the route passes through on the way TO that stop (e.g. down a river or over a pass) without being stops themselves.",
@@ -17,7 +17,7 @@
       "stops": [
         {
           "placeId": "hobbiton",
-          "date": "3018-09-23",
+          "date": "TA 3018-09-23",
           "note": "Leaves Bag End in the evening with Sam and Pippin, on the same night a Black Rider comes looking for him.",
           "source": "Appendix B (3018, Sept 23); FotR Book I, ch. 3 'Three is Company'"
         },
@@ -25,7 +25,7 @@
           "name": "Crickhollow",
           "x": 585,
           "y": 478,
-          "date": "3018-09-25",
+          "date": "TA 3018-09-25",
           "note": "Crosses the Brandywine by the Bucklebury Ferry and reaches the house at Crickhollow, where Merry is waiting and the hobbits reveal they know his secret.",
           "source": "FotR Book I, ch. 4 'A Short Cut to Mushrooms' and ch. 5 'A Conspiracy Unmasked'"
         },
@@ -33,19 +33,19 @@
           "name": "Tom Bombadil's house",
           "x": 605,
           "y": 487,
-          "date": "3018-09-26",
+          "date": "TA 3018-09-26",
           "note": "Enters the Old Forest, is trapped by Old Man Willow and rescued by Tom Bombadil, who takes the hobbits in for two nights.",
           "source": "Appendix B (3018, Sept 26); FotR Book I, ch. 6 'The Old Forest' and ch. 7 'In the House of Tom Bombadil'"
         },
         {
           "placeId": "bree",
-          "date": "3018-09-29",
+          "date": "TA 3018-09-29",
           "note": "Arrives at night after escaping the Barrow-downs, and meets Strider at the Prancing Pony. The party leaves on the 30th.",
           "source": "Appendix B (3018, Sept 28–30); FotR Book I, ch. 9 'At the Sign of the Prancing Pony'"
         },
         {
           "placeId": "weathertop",
-          "date": "3018-10-06",
+          "date": "TA 3018-10-06",
           "note": "The camp in a dell below the hill is attacked at night and Frodo is stabbed with a Morgul-blade.",
           "source": "Appendix B (3018, Oct 6); FotR Book I, ch. 11 'A Knife in the Dark'"
         },
@@ -53,38 +53,38 @@
           "name": "Ford of Bruinen",
           "x": 928,
           "y": 455,
-          "date": "3018-10-20",
+          "date": "TA 3018-10-20",
           "note": "Carried across the river by Glorfindel's horse, with the Nine close behind. A flood sweeps the Riders away.",
           "source": "Appendix B (3018, Oct 20); FotR Book I, ch. 12 'Flight to the Ford'"
         },
         {
           "placeId": "rivendell",
-          "date": "3018-10-24",
+          "date": "TA 3018-10-24",
           "note": "Wakes in Elrond's house after his wound is healed. The Council of Elrond meets the next day and decides the Ring must go to Mordor.",
           "source": "Appendix B (3018, Oct 24–25); FotR Book II, ch. 1 'Many Meetings' and ch. 2 'The Council of Elrond'"
         },
         {
           "placeId": "rivendell",
-          "date": "3018-12-25",
+          "date": "TA 3018-12-25",
           "note": "After two months of scouting and preparation, the Company of the Ring sets out at dusk.",
           "source": "Appendix B (3018, Dec 25); FotR Book II, ch. 3 'The Ring Goes South'"
         },
         {
           "placeId": "moria",
           "via": [[940, 560], [945, 650], [972, 688], [958, 700]],
-          "date": "3019-01-13",
+          "date": "TA 3019-01-13",
           "note": "Turned back from Caradhras by snow, the Company reaches the West-gate at nightfall. Two days later Gandalf falls at the Bridge of Khazad-dûm.",
           "source": "Appendix B (3019, Jan 13 and 15); FotR Book II, ch. 4–5. Route via the failed attempt on Caradhras: Appendix B (3019, Jan 11–12); FotR Book II, ch. 3"
         },
         {
           "placeId": "lothlorien",
-          "date": "3019-01-17",
+          "date": "TA 3019-01-17",
           "note": "The Company reaches Caras Galadhon in the evening, and rests there for about a month.",
           "source": "Appendix B (3019, Jan 17); FotR Book II, ch. 6 'Lothlórien' and ch. 7 'The Mirror of Galadriel'"
         },
         {
           "placeId": "lothlorien",
-          "date": "3019-02-16",
+          "date": "TA 3019-02-16",
           "note": "The Company leaves Lórien in Elven boats, with gifts from Galadriel, and heads down the Anduin.",
           "source": "Appendix B (3019, Feb 16); FotR Book II, ch. 8 'Farewell to Lórien'"
         },
@@ -93,7 +93,7 @@
           "via": [[1098, 768], [1118, 830], [1158, 870], [1177, 905]],
           "x": 1168,
           "y": 948,
-          "date": "3019-02-26",
+          "date": "TA 3019-02-26",
           "note": "The Fellowship breaks apart above the falls of Rauros. Frodo slips away across the river with only Sam.",
           "source": "Appendix B (3019, Feb 26); FotR Book II, ch. 10 'The Breaking of the Fellowship'. Route by boat down the Anduin: FotR Book II, ch. 9 'The Great River'"
         },
@@ -101,7 +101,7 @@
           "name": "Dead Marshes",
           "x": 1268,
           "y": 972,
-          "date": "3019-03-01",
+          "date": "TA 3019-03-01",
           "note": "Led by Gollum, begins crossing the marshes at dawn, past the pale faces of the dead in the pools.",
           "source": "Appendix B (3019, Mar 1); TTT Book IV, ch. 2 'The Passage of the Marshes'"
         },
@@ -109,7 +109,7 @@
           "name": "The Black Gate",
           "x": 1358,
           "y": 993,
-          "date": "3019-03-05",
+          "date": "TA 3019-03-05",
           "note": "Hides within sight of the Morannon, finds it impossible to get through, and sets off south at dusk on Gollum's advice.",
           "source": "Appendix B (3019, Mar 5); TTT Book IV, ch. 3 'The Black Gate is Closed'"
         },
@@ -118,7 +118,7 @@
           "via": [[1328, 1005], [1318, 1035]],
           "x": 1315,
           "y": 1068,
-          "date": "3019-03-07",
+          "date": "TA 3019-03-07",
           "note": "Captured by Faramir's rangers in Ithilien and taken to their hidden refuge behind a waterfall.",
           "source": "Appendix B (3019, Mar 7); TTT Book IV, ch. 5 'The Window on the West'. Route south through Ithilien: TTT Book IV, ch. 4 'Of Herbs and Stewed Rabbit'"
         },
@@ -126,7 +126,7 @@
           "name": "The Cross-roads",
           "x": 1318,
           "y": 1118,
-          "date": "3019-03-10",
+          "date": "TA 3019-03-10",
           "note": "Passes the Cross-roads on the Dawnless Day and watches the Morgul army march out towards Gondor.",
           "source": "Appendix B (3019, Mar 10); TTT Book IV, ch. 7–8"
         },
@@ -134,14 +134,14 @@
           "name": "Cirith Ungol",
           "x": 1343,
           "y": 1125,
-          "date": "3019-03-13",
+          "date": "TA 3019-03-13",
           "note": "Stung by Shelob in the pass and carried off by Orcs to their tower. Sam rescues him the next day.",
           "source": "Appendix B (3019, Mar 13–14); TTT Book IV, ch. 9–10; RotK Book VI, ch. 1"
         },
         {
           "placeId": "mount-doom",
           "via": [[1368, 1100], [1380, 1050], [1398, 1012], [1412, 1045]],
-          "date": "3019-03-25",
+          "date": "TA 3019-03-25",
           "note": "Reaches the Cracks of Doom but cannot let the Ring go. Gollum seizes it and falls into the fire, and the Ring is destroyed.",
           "source": "Appendix B (3019, Mar 25); RotK Book VI, ch. 3 'Mount Doom'. Route north along the Morgai to the Isenmouthe, then to the mountain: Appendix B (3019, Mar 15–22); RotK Book VI, ch. 2 'The Land of Shadow'"
         }

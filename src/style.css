@@ -263,3 +263,50 @@ body {
   white-space: nowrap;
   pointer-events: none;
 }
+
+/* Strip under the slider showing where each Age begins and ends */
+#timeline-ages {
+  display: flex;
+  height: 14px;
+  margin: 2px 0 2px;
+  border-radius: 3px;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 14px;
+  color: #faf4e4;
+}
+
+.timeline-age {
+  flex-basis: 0; /* widths come only from flex-grow = each Age's length */
+  min-width: 2px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Alternate two shades so neighbouring Ages are easy to tell apart */
+.timeline-age:nth-child(odd) {
+  background: #8a6a3a;
+}
+
+.timeline-age:nth-child(even) {
+  background: #5c4320;
+}
+
+/* "No First Age map yet" notice, just above the timeline */
+#terrain-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 135px;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: rgba(60, 40, 15, 0.85);
+  color: #faf4e4;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+#terrain-notice.hidden {
+  display: none;
+}

@@ -1,9 +1,11 @@
 {
   "_notes": [
-    "Years count from 1 within each age (TA 3018 = year 3018 of the Third Age). endYear null = no fixed end.",
-    "colours = optional colour map (ground colours) in public/terrain/ for that era.",
-    "terrain = height map in public/terrain/ to load for that era. Only the Third Age map (third-age-generated.png) exists so far; the others are for later milestones.",
-    "Valinor isn't an age: it's the land in the far west, reachable by ordinary ships until it was removed from the world at the downfall of Númenor (SA 3319). It's listed here so it can get its own terrain layer later."
+    "The Ages in order. The timeline lays them end to end, so the order matters.",
+    "Years count from 1 within each Age (TA 3018 = year 3018 of the Third Age). Dates elsewhere are written with the abbreviation, e.g. \"SA 1697\" or \"TA 3018-09-23\".",
+    "endYear null = the Age has no fixed end; timelineEndYear says how far the slider goes into it.",
+    "The First Age here counts the Years of the Sun, from the first sunrise (FA 1). Events before that (the Years of the Trees) aren't on the timeline yet.",
+    "terrain / colours = height map and optional colour map in public/terrain/ for that Age. null = no map made yet; the Third Age map is shown instead, with a notice.",
+    "layers = lands that aren't Ages, shown only for part of the timeline (used in a later step)."
   ],
   "eras": [
     {
@@ -12,8 +14,9 @@
       "abbreviation": "FA",
       "startYear": 1,
       "endYear": 590,
-      "terrain": "first-age.png",
-      "source": "Tolkien Gateway: First Age; The Silmarillion, 'Of the Voyage of Eärendil and the War of Wrath'"
+      "terrain": null,
+      "colours": null,
+      "source": "The Silmarillion, 'Of the Voyage of Eärendil and the War of Wrath'; Tolkien Gateway: First Age (Years of the Sun, ending FA 590)"
     },
     {
       "id": "second-age",
@@ -21,8 +24,9 @@
       "abbreviation": "SA",
       "startYear": 1,
       "endYear": 3441,
-      "terrain": "second-age.png",
-      "source": "LotR Appendix B, The Second Age"
+      "terrain": null,
+      "colours": null,
+      "source": "LotR Appendix B, The Second Age (ends with the overthrow of Sauron, SA 3441)"
     },
     {
       "id": "third-age",
@@ -40,17 +44,19 @@
       "abbreviation": "FoA",
       "startYear": 1,
       "endYear": null,
-      "terrain": "fourth-age.png",
-      "source": "LotR Appendix B, 'Later Events Concerning the Members of the Fellowship of the Ring'"
-    },
+      "timelineEndYear": 120,
+      "terrain": "third-age-generated.png",
+      "colours": "third-age-generated-colours.png",
+      "source": "LotR Appendix B, 'Later Events Concerning the Members of the Fellowship of the Ring' (King Elessar dies FoA 120). The land is unchanged from the end of the Third Age, so it uses the Third Age map."
+    }
+  ],
+  "layers": [
     {
       "id": "valinor",
       "name": "Valinor",
-      "abbreviation": null,
-      "startYear": null,
-      "endYear": null,
-      "terrain": "valinor.png",
-      "source": "The Silmarillion, 'Akallabêth'; Tolkien Gateway: Valinor"
+      "until": "SA 3319",
+      "terrain": null,
+      "source": "The Silmarillion, 'Akallabêth' (Valinor removed from the circles of the world at the Downfall of Númenor); LotR Appendix B (SA 3319); Tolkien Gateway: Valinor"
     }
   ]
 }

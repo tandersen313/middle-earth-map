@@ -29,6 +29,9 @@
       <div id="legend-rows"></div>
     </div>
 
+    <!-- Shown when an Age has no map of its own yet (src/main.js). -->
+    <div id="terrain-notice" class="hidden"></div>
+
     <!-- Timeline slider, bottom-centre. Set up by src/timeline.js. -->
     <div id="timeline">
       <div class="timeline-heading">
@@ -38,6 +41,8 @@
         <span id="timeline-count"></span>
       </div>
       <input id="timeline-slider" type="range" aria-label="Year" />
+      <!-- One block per Age, as wide as the Age is long (src/timeline.js). -->
+      <div id="timeline-ages"></div>
       <div class="timeline-ends">
         <span id="timeline-start"></span>
         <span id="timeline-end"></span>

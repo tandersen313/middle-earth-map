@@ -133,6 +133,13 @@ export async function createTerrain(heightUrl, colourUrl = null) {
     // Height (in world units) of the ground at a map position. Used later to
     // stand markers and journey paths on top of the land.
     getHeightAt: (mapX, mapY) => sampleField(heightField, mapX, mapY)[0] * MAX_HEIGHT,
+    // Free the graphics memory when this terrain is swapped for another Age's.
+    dispose: () => {
+      for (const mesh of [land, water]) {
+        mesh.geometry.dispose();
+        mesh.material.dispose();
+      }
+    },
   };
 }
 
