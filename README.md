@@ -1,0 +1,89 @@
+# Middle-earth 3D Map
+
+A personal 3D map of Tolkien's world, built with Three.js and Vite.
+
+## Running it
+
+```bash
+npm install          # first time only: downloads the libraries
+npm run dev          # starts the local server; open the link it prints
+```
+
+Stop the server with `Ctrl+C`.
+
+## Height maps
+
+The terrain comes from a greyscale image in `public/terrain/`:
+
+- **Black = lowest, white = highest.** Anything darker than about 10% grey is sea.
+- Keep a **5:4 shape** (e.g. 640×512, 2000×1600). The image is stretched over a
+  2000 × 1600 mile map, so any resolution works.
+- Save as PNG, named `third-age.png` (for now).
+
+`npm run heightmap` creates a random placeholder for testing. It won't overwrite
+an existing file unless you add `-- --force`.
+
+## Map coordinates
+
+Places are positioned in **miles**: `x` = miles east of the west edge,
+`y` = miles south of the north edge.
+
+## Editing places (`public/data/places.json`)
+
+Each place has:
+
+| Field | Meaning |
+|---|---|
+| `id` | Short unique name, lowercase with dashes (used by journeys later) |
+| `name` | Name shown on the map |
+| `x`, `y` | Position in miles (see above) |
+| `era` | Which age it belongs to |
+| `startYear`, `endYear` | Third Age years; `null` = before the Third Age / still there after it |
+| `description` | Short description in your own words |
+| `source` | Where the facts can be checked (book + chapter, or wiki page) |
+
+Save the file and the browser reloads. If you make a typo (e.g. a missing comma),
+the page shows an error message telling you to check the file.
+
+## Editing journeys (`public/data/journeys.json`)
+
+Each journey has `id`, `character`, `title`, `colour` (e.g. `"#e8572a"`), `source`
+and a list of `stops`. Each stop has:
+
+| Field | Meaning |
+|---|---|
+| `placeId` **or** `name` + `x` + `y` | A place from places.json, or a one-off position in miles |
+| `date` | `"year-month-day"` in Third Age years, e.g. `"3018-09-23"` |
+| `note` | What happened there, in your own words |
+| `source` | Optional; otherwise the journey's `source` is shown |
+
+The path is drawn in a straight line from stop to stop, so add extra stops
+where the route bends.
+
+## Timeline and eras (`public/data/eras.json`)
+
+The slider at the bottom runs through the Third Age (TA 1–3021). Places show
+only between their `startYear` and `endYear`; journeys show from the year of
+their first stop. Click the slider and use the arrow keys to step one year at
+a time, or Shift+arrow to jump 100 years.
+
+`eras.json` lists each age with its `startYear`, `endYear` and the `terrain`
+height map file it uses. `CURRENT_ERA` and `START_YEAR` at the top of
+`src/main.js` choose which era is shown and where the slider starts.
+
+## Project layout
+
+| Path | What it does |
+|---|---|
+| `index.html` | The web page |
+| `src/main.js` | Starting point: wires everything together |
+| `src/scene.js` | Camera, lights, mouse controls, render loop |
+| `src/terrain.js` | Turns the height map into 3D land and sea |
+| `src/markers.js` | Place pins and labels |
+| `src/journeys.js` | Journey paths, stop balls, the Journeys key |
+| `src/clicks.js` | Works out what 3D object you clicked |
+| `src/infoPanel.js` | The info panel on the right |
+| `src/timeline.js` | The year slider; decides what exists in a given year |
+| `public/terrain/` | Height map images |
+| `public/data/` | JSON data files (places, journeys, eras) |
+| `scripts/` | Helper scripts (placeholder height map) |

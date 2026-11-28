@@ -1,0 +1,54 @@
+{
+  "_notes": [
+    "Years count from 1 within each age (TA 3018 = year 3018 of the Third Age). endYear null = no fixed end.",
+    "terrain = height map in public/terrain/ to load for that era. Only third-age.png exists so far; the others are for later milestones.",
+    "Valinor isn't an age: it's the land in the far west, reachable by ordinary ships until it was removed from the world at the downfall of Númenor (SA 3319). It's listed here so it can get its own terrain layer later."
+  ],
+  "eras": [
+    {
+      "id": "first-age",
+      "name": "First Age",
+      "abbreviation": "FA",
+      "startYear": 1,
+      "endYear": 590,
+      "terrain": "first-age.png",
+      "source": "Tolkien Gateway: First Age; The Silmarillion, 'Of the Voyage of Eärendil and the War of Wrath'"
+    },
+    {
+      "id": "second-age",
+      "name": "Second Age",
+      "abbreviation": "SA",
+      "startYear": 1,
+      "endYear": 3441,
+      "terrain": "second-age.png",
+      "source": "LotR Appendix B, The Second Age"
+    },
+    {
+      "id": "third-age",
+      "name": "Third Age",
+      "abbreviation": "TA",
+      "startYear": 1,
+      "endYear": 3021,
+      "terrain": "third-age.png",
+      "source": "LotR Appendix B, The Third Age (begins with Sauron's overthrow, ends when the Three Rings pass over the Sea in 3021)"
+    },
+    {
+      "id": "fourth-age",
+      "name": "Fourth Age",
+      "abbreviation": "FoA",
+      "startYear": 1,
+      "endYear": null,
+      "terrain": "fourth-age.png",
+      "source": "LotR Appendix B, 'Later Events Concerning the Members of the Fellowship of the Ring'"
+    },
+    {
+      "id": "valinor",
+      "name": "Valinor",
+      "abbreviation": null,
+      "startYear": null,
+      "endYear": null,
+      "terrain": "valinor.png",
+      "source": "The Silmarillion, 'Akallabêth'; Tolkien Gateway: Valinor"
+    }
+  ]
+}

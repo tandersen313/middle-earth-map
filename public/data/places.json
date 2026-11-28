@@ -1,0 +1,120 @@
+{
+  "_notes": [
+    "x = miles east of the map's west edge, y = miles south of the north edge (map is 2000 x 1600 miles).",
+    "Positions are rough estimates from distances in the Atlas of Middle-earth; adjust them to match your own height map.",
+    "startYear / endYear are Third Age years. null for startYear = already there before the Third Age began; null for endYear = still there at the end of it.",
+    "Descriptions are original wording. 'source' says where the facts can be checked."
+  ],
+  "places": [
+    {
+      "id": "hobbiton",
+      "name": "Hobbiton",
+      "x": 520,
+      "y": 470,
+      "era": "Third Age",
+      "startYear": 1601,
+      "endYear": null,
+      "description": "A sleepy farming village in the middle of the Shire, set around a hill with a well-kept hole dug into its side: Bag End, home of Bilbo and later Frodo Baggins. Its people care far more about gardens, meals and gossip than about the wider world. The year shown is when hobbits first settled the Shire.",
+      "source": "LotR Prologue, 'Concerning Hobbits'; Appendix B (TA 1601, founding of the Shire); Tolkien Gateway: Hobbiton"
+    },
+    {
+      "id": "bree",
+      "name": "Bree",
+      "x": 660,
+      "y": 470,
+      "era": "Third Age",
+      "startYear": null,
+      "endYear": null,
+      "description": "An old village of Men and hobbits living side by side, built where two ancient roads cross. Its inn, the Prancing Pony, collects travellers and rumours from every direction. Frodo first meets the ranger Strider here.",
+      "source": "FotR Book I, ch. 9 'At the Sign of the Prancing Pony'; Tolkien Gateway: Bree"
+    },
+    {
+      "id": "weathertop",
+      "name": "Weathertop",
+      "x": 760,
+      "y": 455,
+      "era": "Third Age",
+      "startYear": null,
+      "endYear": null,
+      "description": "A bald hill rising alone above the wild lands east of Bree. A great watchtower, Amon Sûl, once stood on its crown, but it was burned in TA 1409 during the wars with Angmar and only a ring of broken stones is left. Frodo is stabbed by the Witch-king on its summit.",
+      "source": "FotR Book I, ch. 11 'A Knife in the Dark'; Appendix B (TA 1409); Tolkien Gateway: Weathertop"
+    },
+    {
+      "id": "rivendell",
+      "name": "Rivendell",
+      "x": 960,
+      "y": 440,
+      "era": "Third Age",
+      "startYear": null,
+      "endYear": null,
+      "description": "Elrond's hidden house, tucked into a steep wooded valley in the foothills of the Misty Mountains. It was founded in the Second Age as a refuge and is known for its peace, its music and its old learning. The Fellowship of the Ring is formed here.",
+      "source": "FotR Book II, ch. 1 'Many Meetings' and ch. 2 'The Council of Elrond'; Appendix B (SA 1697); Tolkien Gateway: Rivendell"
+    },
+    {
+      "id": "moria",
+      "name": "Moria",
+      "x": 955,
+      "y": 700,
+      "era": "Third Age",
+      "startYear": null,
+      "endYear": null,
+      "description": "Khazad-dûm, a vast Dwarf city of halls, mines and stairways carved right through the Misty Mountains. The Dwarves dug too deep for mithril, woke a Balrog and fled around TA 1981, leaving the mines dark and overrun with Orcs. Gandalf falls on its bridge.",
+      "source": "FotR Book II, ch. 4 'A Journey in the Dark' and ch. 5 'The Bridge of Khazad-dûm'; Appendix A III; Appendix B (TA 1980–1981)"
+    },
+    {
+      "id": "lothlorien",
+      "name": "Lothlórien",
+      "x": 1040,
+      "y": 740,
+      "era": "Third Age",
+      "startYear": null,
+      "endYear": null,
+      "description": "A forest of enormous silver-barked mallorn trees east of the Misty Mountains, ruled by Galadriel and Celeborn. Its Elves live on platforms high in the branches, and time there seems to move differently. The Fellowship rests here after Moria.",
+      "source": "FotR Book II, ch. 6 'Lothlórien' and ch. 7 'The Mirror of Galadriel'; Tolkien Gateway: Lothlórien"
+    },
+    {
+      "id": "edoras",
+      "name": "Edoras",
+      "x": 1000,
+      "y": 1060,
+      "era": "Third Age",
+      "startYear": 2569,
+      "endYear": null,
+      "description": "The royal town of Rohan, on a green hill at the foot of the White Mountains, ringed by a wall and a dyke. At the top stands Meduseld, the king's great hall with its golden roof, which can be seen glinting from far across the plains.",
+      "source": "TTT Book III, ch. 6 'The King of the Golden Hall'; Appendix A II; Appendix B (TA 2569, Meduseld completed)"
+    },
+    {
+      "id": "helms-deep",
+      "name": "Helm's Deep",
+      "x": 945,
+      "y": 1020,
+      "era": "Third Age",
+      "startYear": 2759,
+      "endYear": null,
+      "description": "A deep gorge in the northern White Mountains, guarded by the Hornburg fortress and a long wall across its mouth. The fortress is older, built by Gondor, but the valley took its name from King Helm Hammerhand, who held out there in the Long Winter of 2758–59. Rohan's great battle against Saruman's army is fought here.",
+      "source": "TTT Book III, ch. 7 'Helm's Deep'; Appendix A II (Helm Hammerhand); Appendix B (TA 2758–2759)"
+    },
+    {
+      "id": "minas-tirith",
+      "name": "Minas Tirith",
+      "x": 1270,
+      "y": 1110,
+      "era": "Third Age",
+      "startYear": null,
+      "endYear": null,
+      "description": "The white city of Gondor, built in seven walled rings stacked up the side of Mount Mindolluin, with the citadel and its tall tower at the top. It began as Minas Anor in the Second Age and was renamed Minas Tirith, the 'Tower of Guard', in TA 2002 after its sister city fell to the enemy.",
+      "source": "RotK Book V, ch. 1 'Minas Tirith'; Appendix A I (iv); Appendix B (TA 2002); Tolkien Gateway: Minas Tirith"
+    },
+    {
+      "id": "mount-doom",
+      "name": "Mount Doom",
+      "x": 1420,
+      "y": 1090,
+      "era": "Third Age",
+      "startYear": null,
+      "endYear": null,
+      "description": "Orodruin, the volcano standing alone on the ash plain of Gorgoroth in Mordor. Sauron forged the One Ring in its fires, and only those same fires can destroy it. Frodo and Sam reach the Cracks of Doom on 25 March 3019.",
+      "source": "RotK Book VI, ch. 3 'Mount Doom'; Appendix B (TA 3019); Tolkien Gateway: Mount Doom"
+    }
+  ]
+}

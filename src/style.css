@@ -1,0 +1,211 @@
+/* Page layout. The 3D scene fills the whole window; the little text boxes
+   float on top of it. */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden; /* no scrollbars – the mouse wheel is for zooming */
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #0d1520;
+}
+
+#app {
+  position: fixed;
+  inset: 0; /* stretch to all four edges of the window */
+}
+
+#status {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #f0e6d0;
+  max-width: 480px;
+}
+
+#status.hidden {
+  display: none;
+}
+
+#status.error {
+  background: rgba(120, 20, 20, 0.85);
+}
+
+#help {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #f0e6d0;
+  font-size: 13px;
+  pointer-events: none; /* clicks pass straight through to the map */
+}
+
+/* --- Place labels (created in src/markers.js) ------------------------------ */
+.place-label {
+  pointer-events: auto; /* the label layer ignores clicks; labels re-enable them */
+  cursor: pointer;
+  padding: 2px 8px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  background: rgba(20, 15, 10, 0.7);
+  color: #f6ecd2;
+  font-size: 13px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.place-label:hover {
+  background: rgba(60, 40, 15, 0.9);
+}
+
+.place-label.selected {
+  background: #c8302a;
+  color: white;
+}
+
+/* --- Info panel ---------------------------------------------------------------- */
+#info-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 320px;
+  max-height: calc(100% - 32px);
+  overflow-y: auto; /* scroll inside the panel if a description is long */
+  box-sizing: border-box;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: rgba(250, 244, 228, 0.96); /* parchment colour */
+  color: #2b2218;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+#info-panel.hidden {
+  display: none;
+}
+
+#info-panel h2 {
+  margin: 0 24px 4px 0;
+  font-size: 22px;
+}
+
+#info-panel .years {
+  margin: 0 0 12px;
+  color: #7a5a2a;
+  font-style: italic;
+}
+
+#info-panel .source {
+  margin-bottom: 0;
+  padding-top: 10px;
+  border-top: 1px solid #d8c9a6;
+  font-size: 12px;
+  color: #5c4e3c;
+}
+
+#info-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: #5c4e3c;
+}
+
+/* Extra sections in the info panel (e.g. journey stops at a place) */
+#info-extra h3 {
+  margin: 14px 0 4px;
+  font-size: 14px;
+  color: #7a5a2a;
+}
+
+#info-extra ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+/* --- Journeys legend (bottom-right) ------------------------------------------ */
+#legend {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(250, 244, 228, 0.92);
+  color: #2b2218;
+  font-size: 13px;
+}
+
+#legend h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* --- Timeline slider (bottom-centre) ------------------------------------------- */
+#timeline {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 420px)); /* leave room for the Journeys key */
+  min-width: 260px;
+  box-sizing: border-box;
+  padding: 8px 16px 6px;
+  border-radius: 10px;
+  background: rgba(250, 244, 228, 0.92);
+  color: #2b2218;
+}
+
+.timeline-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+}
+
+#timeline-year {
+  font-size: 20px;
+}
+
+#timeline-slider {
+  width: 100%;
+  margin: 4px 0 0;
+  accent-color: #7a5a2a; /* colours the slider handle */
+  cursor: pointer;
+}
+
+.timeline-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #7a5a2a;
+}
+
+/* A journey that hasn't started yet in the timeline's year */
+.legend-row.not-yet {
+  opacity: 0.45;
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Middle-earth 3D Map</title>
+  </head>
+  <body>
+    <!-- The 3D scene is drawn inside this box (see src/scene.js). -->
+    <div id="app"></div>
+
+    <!-- Shown while the terrain loads; also used to show error messages. -->
+    <div id="status">Loading terrain…</div>
+
+    <!-- Info panel: filled in by src/markers.js when you click a place.
+         Starts hidden; the "hidden" class is removed to show it. -->
+    <aside id="info-panel" class="hidden">
+      <button id="info-close" title="Close">×</button>
+      <h2 id="info-name"></h2>
+      <p id="info-years" class="years"></p>
+      <p id="info-description"></p>
+      <div id="info-extra"></div>
+      <p class="source"><strong>Source:</strong> <span id="info-source"></span></p>
+    </aside>
+
+    <!-- Journeys key, bottom-right. Rows are added by src/journeys.js. -->
+    <div id="legend">
+      <h3>Journeys</h3>
+      <div id="legend-rows"></div>
+    </div>
+
+    <!-- Timeline slider, bottom-centre. Set up by src/timeline.js. -->
+    <div id="timeline">
+      <div class="timeline-heading">
+        <span id="timeline-era"></span>
+        <strong id="timeline-year"></strong>
+        <span id="timeline-count"></span>
+      </div>
+      <input id="timeline-slider" type="range" aria-label="Year" />
+      <div class="timeline-ends">
+        <span id="timeline-start"></span>
+        <span id="timeline-end"></span>
+      </div>
+    </div>
+
+    <!-- Small reminder of the mouse controls, top-left corner. -->
+    <div id="help">
+      Left-drag: spin &nbsp;·&nbsp; Right-drag: pan &nbsp;·&nbsp; Scroll: zoom &nbsp;·&nbsp; Click a place or journey stop to read about it
+    </div>
+
+    <!-- Vite loads our JavaScript from here. "type=module" lets us use import. -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
