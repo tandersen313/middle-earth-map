@@ -133,12 +133,15 @@ function heightAt(x, y) {
   const wy = y + (noise(x / 45 + 50, y / 45) - 0.5) * 24;
   const rough = 0.5 + 0.7 * ridgedNoise(x / 18, y / 18); // jagged peaks
   const alongRange = 0.75 + 0.5 * noise(x / 60 + 100, y / 60); // some stretches higher than others
+  // Ranges swell and narrow along their length rather than being an even wall.
+  const widthVariation = 0.7 + 0.6 * noise(x / 80 + 700, y / 80);
   let mountains = 0;
   for (const range of features.ranges) {
     const d = distanceToLine(wx, wy, range.points);
     if (d > range.width * 7) continue; // too far away to matter – skip for speed
-    const crest = Math.exp(-((d / range.width) ** 2)); // 1 on the line, fading out
-    const foothills = 0.25 * Math.exp(-((d / (range.width * 2.5)) ** 2)); // broad lower skirt
+    const width = range.width * widthVariation;
+    const crest = Math.exp(-((d / width) ** 2)); // 1 on the line, fading out
+    const foothills = 0.25 * Math.exp(-((d / (width * 2.5)) ** 2)); // broad lower skirt
     const value = range.height * (crest * rough * alongRange + foothills * (0.6 + 0.4 * rough));
     mountains = Math.max(mountains, value);
   }
@@ -159,12 +162,13 @@ function heightAt(x, y) {
   }
 
   // 5b. Rivers: a water channel `width` miles either side of the line. Over
-  //     the next 18 miles the land blends back up to its normal height, which
-  //     makes a valley (or a gorge, where the river cuts through hills).
+  //     the next (width × 4) miles the land blends back up to its normal
+  //     height, making a valley – or a gorge, where the river cuts through
+  //     hills. Bigger rivers get wider valleys.
   for (const river of features.rivers) {
     const d = distanceToLine(x, y, river.points);
     const channel = SEA_LEVEL - 0.015;
-    h = channel + (h - channel) * smoothstep(river.width, river.width + 18, d);
+    h = channel + (h - channel) * smoothstep(river.width, river.width * 5, d);
   }
 
   return h;

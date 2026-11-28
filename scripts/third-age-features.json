@@ -3,7 +3,7 @@
     "The big landscape features the Third Age height map is generated from. Run 'npm run heightmap' after editing.",
     "All positions are in miles on the 2000 x 1600 mile map: x = east of the west edge, y = south of the north edge.",
     "Positions are rough estimates from distances and directions described in The Lord of the Rings, Unfinished Tales and The Atlas of Middle-earth (e.g. Rivendell lies in the western foothills of the Misty Mountains; Minas Tirith is at the eastern end of the White Mountains, a few miles west of the Anduin). Nothing is traced from any published map.",
-    "Heights are 0..1 (1 = pure white = tallest). 'width' is roughly how far in miles the mountains spread either side of the line.",
+    "Heights are 0..1 (1 = pure white = tallest). 'width' is roughly how far in miles the mountains spread either side of the line; for rivers it's the half-width of the water channel in miles (exaggerated so rivers show up at this scale).",
     "coastline: the outline of the land, in order. Points outside the 0..2000 / 0..1600 frame just close the shape off-map.",
     "regions: ground colours for the colour map. Each is either a shape ('points') or an oval ('x', 'y', 'radiusX', 'radiusY'). 'edge' = how many miles the colour fades over at the border. Later regions are painted on top of earlier ones."
   ],
@@ -15,6 +15,9 @@
     { "name": "Harad (southern desert)", "colour": "#c8b27a", "edge": 90, "points": [[1290, 1470], [2100, 1360], [2100, 1700], [1290, 1700]], "source": "LotR Appendix A; Atlas of Middle-earth" },
     { "name": "Rhûn (eastern steppe)", "colour": "#9c9a60", "edge": 90, "points": [[1600, 480], [2100, 430], [2100, 960], [1820, 950], [1600, 800]], "source": "LotR Appendix A" },
     { "name": "The Shire", "colour": "#74a84a", "edge": 30, "x": 515, "y": 470, "radiusX": 60, "radiusY": 45, "source": "LotR Prologue – fertile farmland" },
+    { "name": "Chetwood", "colour": "#3a5a30", "edge": 10, "x": 690, "y": 452, "radiusX": 22, "radiusY": 14, "source": "FotR Book I ch. 9–11 – woods north-east of Bree" },
+    { "name": "Trollshaws", "colour": "#3a5a30", "edge": 12, "x": 885, "y": 425, "radiusX": 30, "radiusY": 22, "source": "FotR Book I ch. 12; The Hobbit ch. 2 – wooded hills between the Hoarwell and the Bruinen" },
+    { "name": "Drúadan Forest", "colour": "#3a5a30", "edge": 10, "x": 1215, "y": 1100, "radiusX": 20, "radiusY": 13, "source": "RotK Book V ch. 5 – forest in Anórien, west of Minas Tirith" },
     { "name": "Old Forest", "colour": "#2f4f2a", "edge": 10, "x": 598, "y": 486, "radiusX": 16, "radiusY": 13, "source": "FotR Book I ch. 6" },
     { "name": "Rohan (the Riddermark)", "colour": "#a3ac5c", "edge": 50, "points": [[960, 1000], [1180, 975], [1235, 1075], [1000, 1100], [935, 1075]], "source": "TTT Book III ch. 2 – wide grasslands" },
     { "name": "Brown Lands", "colour": "#8a7350", "edge": 40, "points": [[1120, 800], [1300, 790], [1320, 890], [1210, 895]], "source": "FotR Book II ch. 9 – withered, treeless land" },
@@ -37,9 +40,9 @@
       [1180, 1395], [1120, 1370], [1050, 1345], [980, 1325], [935, 1305],
       [905, 1325], [880, 1295], [800, 1272], [720, 1266], [660, 1282],
       [600, 1305], [578, 1275], [598, 1200], [588, 1130], [555, 1070],
-      [510, 1010], [470, 950], [420, 870], [360, 790], [300, 720],
-      [245, 660], [222, 585], [240, 525],
-      [300, 500], [345, 470], [375, 458], [340, 445], [290, 438], [225, 425],
+      [510, 1010], [470, 950], [440, 900], [478, 872], [448, 860], [420, 862], [360, 790], [300, 720],
+      [245, 660], [222, 585], [235, 540],
+      [290, 515], [340, 485], [378, 462], [345, 440], [290, 425], [225, 410],
       [180, 400], [168, 320], [162, 220], [190, 130], [250, 70],
       [340, 45], [400, 95], [500, 125], [600, 110], [660, 55], [720, 30],
       [800, -100]
@@ -50,7 +53,7 @@
     {
       "name": "Misty Mountains (Hithaeglir)",
       "height": 0.75,
-      "width": 26,
+      "width": 30,
       "source": "LotR (FotR Book II ch. 3); Atlas of Middle-earth – runs ~900 miles from Mount Gundabad to Methedras",
       "points": [[1060, 130], [1040, 230], [1020, 330], [1003, 430], [993, 520], [985, 620], [980, 710], [966, 820], [945, 920], [925, 990]]
     },
@@ -70,17 +73,17 @@
     },
     {
       "name": "Blue Mountains (Ered Luin), north",
-      "height": 0.6,
-      "width": 22,
+      "height": 0.62,
+      "width": 30,
       "source": "LotR Prologue and Appendix A; split in two by the Gulf of Lune",
-      "points": [[225, 140], [255, 250], [285, 350], [305, 420]]
+      "points": [[215, 95], [235, 180], [260, 260], [285, 340], [300, 405]]
     },
     {
       "name": "Blue Mountains (Ered Luin), south",
-      "height": 0.55,
-      "width": 22,
+      "height": 0.58,
+      "width": 28,
       "source": "LotR Prologue and Appendix A",
-      "points": [[315, 515], [330, 600], [325, 690]]
+      "points": [[325, 530], [338, 600], [335, 680], [318, 740]]
     },
     {
       "name": "White Mountains (Ered Nimrais)",
@@ -116,6 +119,27 @@
       "width": 9,
       "source": "FotR Book I ch. 11 – a line of hills running north from Weathertop",
       "points": [[745, 360], [752, 468]]
+    },
+    {
+      "name": "Mountains of Angmar",
+      "height": 0.45,
+      "width": 20,
+      "source": "LotR Appendix A I (iii)–(iv) – the Witch-king's realm, at the northern end of the Misty Mountains, around Carn Dûm",
+      "points": [[870, 110], [950, 122], [1035, 138]]
+    },
+    {
+      "name": "Ettenmoors (Ettenmoor hills)",
+      "height": 0.24,
+      "width": 16,
+      "source": "FotR Book I ch. 12 – troll-fells north of Rivendell, where the Hoarwell rises",
+      "points": [[875, 270], [910, 330], [940, 385]]
+    },
+    {
+      "name": "North Downs",
+      "height": 0.17,
+      "width": 13,
+      "source": "LotR Appendix A I (iii) – hills east of Lake Evendim, site of Fornost",
+      "points": [[580, 300], [622, 365]]
     }
   ],
 
@@ -124,7 +148,8 @@
     { "name": "Mount Doom (Orodruin)", "x": 1420, "y": 1095, "radius": 13, "height": 0.42, "source": "RotK Book VI ch. 3" },
     { "name": "Plateau of Gorgoroth", "x": 1470, "y": 1090, "radius": 80, "height": 0.08, "source": "RotK Book VI ch. 2" },
     { "name": "Emyn Muil", "x": 1200, "y": 915, "radius": 38, "height": 0.16, "source": "TTT Book IV ch. 1" },
-    { "name": "Barrow-downs", "x": 628, "y": 482, "radius": 15, "height": 0.08, "source": "FotR Book I ch. 8" }
+    { "name": "Barrow-downs", "x": 628, "y": 482, "radius": 15, "height": 0.08, "source": "FotR Book I ch. 8" },
+    { "name": "The Lonely Mountain (Erebor)", "x": 1505, "y": 255, "radius": 24, "height": 0.5, "source": "The Hobbit; LotR Appendix A III – a lone peak east of northern Mirkwood, west of the Iron Hills" }
   ],
 
   "rivers": [
@@ -133,10 +158,35 @@
       "width": 3,
       "source": "LotR (FotR Book II ch. 9); Appendix A – rises near the Grey Mountains, flows south past Lórien, the Emyn Muil and Osgiliath to the Bay of Belfalas",
       "points": [[1120, 165], [1095, 260], [1085, 360], [1080, 450], [1085, 560], [1090, 650], [1100, 760], [1120, 830], [1160, 870], [1180, 910], [1178, 955], [1210, 1000], [1250, 1050], [1288, 1100], [1295, 1125], [1300, 1200], [1290, 1280], [1250, 1360], [1215, 1418]]
+    },
+    {
+      "name": "Brandywine (Baranduin)",
+      "width": 1.5,
+      "source": "LotR Prologue; FotR Book I ch. 5 – flows from Lake Evendim down the east side of the Shire to the sea",
+      "points": [[548, 305], [568, 380], [577, 440], [578, 478], [570, 540], [535, 620], [470, 680], [400, 730], [335, 768]]
+    },
+    {
+      "name": "Bruinen (Loudwater)",
+      "width": 1.5,
+      "source": "FotR Book I ch. 12 and Book II ch. 1 – runs past Rivendell, crossed at the Ford of Bruinen, joins the Hoarwell",
+      "points": [[978, 445], [955, 466], [928, 459], [885, 480], [845, 540], [805, 600]]
+    },
+    {
+      "name": "Hoarwell (Mitheithel) and Greyflood (Gwathló)",
+      "width": 1.5,
+      "source": "FotR Book I ch. 12 (the Last Bridge); Unfinished Tales – the Hoarwell and Bruinen join to form the Greyflood, which reaches the sea past Tharbad",
+      "points": [[860, 300], [845, 380], [838, 465], [820, 540], [805, 600], [760, 650], [720, 685], [650, 730], [580, 790], [520, 830], [478, 868]]
+    },
+    {
+      "name": "Isen",
+      "width": 1.5,
+      "source": "TTT Book III ch. 8; Unfinished Tales 'The Battles of the Fords of Isen' – from Isengard south through the Gap of Rohan, then west to the sea",
+      "points": [[930, 1012], [920, 1048], [885, 1075], [800, 1065], [700, 1045], [600, 1025], [512, 1010]]
     }
   ],
 
   "lakes": [
+    { "name": "Lake Evendim (Nenuial)", "x": 543, "y": 290, "radiusX": 22, "radiusY": 13, "source": "LotR Appendix A I (iii); source of the Brandywine" },
     { "name": "Sea of Rhûn", "x": 1810, "y": 700, "radiusX": 95, "radiusY": 70, "source": "LotR Appendix A" },
     { "name": "Sea of Nurnen", "x": 1640, "y": 1185, "radiusX": 55, "radiusY": 35, "source": "RotK Book VI ch. 2" }
   ]

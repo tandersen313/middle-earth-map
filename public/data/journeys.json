@@ -4,6 +4,7 @@
     "Dates are Third Age year-month-day, as given in Appendix B (The Tale of Years). Appendix B gives Shire Reckoning dates using our month names.",
     "Stop positions without a placeId are rough estimates placed to match the generated height map (scripts/third-age-features.json). Move them if you change the terrain.",
     "Notes are original wording. A stop's own 'source' is used if present, otherwise the journey's 'source'.",
+    "A stop's optional 'via' list gives points the route passes through on the way TO that stop (e.g. down a river or over a pass) without being stops themselves.",
     "Between two stops the traveller is animated at a steady pace. For a long stay somewhere, add a second stop at the same place dated when they left, so they wait there instead of creeping onward."
   ],
   "journeys": [
@@ -70,9 +71,10 @@
         },
         {
           "placeId": "moria",
+          "via": [[940, 560], [945, 650], [972, 688], [958, 700]],
           "date": "3019-01-13",
           "note": "Turned back from Caradhras by snow, the Company reaches the West-gate at nightfall. Two days later Gandalf falls at the Bridge of Khazad-dûm.",
-          "source": "Appendix B (3019, Jan 13 and 15); FotR Book II, ch. 4–5"
+          "source": "Appendix B (3019, Jan 13 and 15); FotR Book II, ch. 4–5. Route via the failed attempt on Caradhras: Appendix B (3019, Jan 11–12); FotR Book II, ch. 3"
         },
         {
           "placeId": "lothlorien",
@@ -88,11 +90,12 @@
         },
         {
           "name": "Parth Galen",
+          "via": [[1098, 768], [1118, 830], [1158, 870], [1177, 905]],
           "x": 1168,
           "y": 948,
           "date": "3019-02-26",
           "note": "The Fellowship breaks apart above the falls of Rauros. Frodo slips away across the river with only Sam.",
-          "source": "Appendix B (3019, Feb 26); FotR Book II, ch. 10 'The Breaking of the Fellowship'"
+          "source": "Appendix B (3019, Feb 26); FotR Book II, ch. 10 'The Breaking of the Fellowship'. Route by boat down the Anduin: FotR Book II, ch. 9 'The Great River'"
         },
         {
           "name": "Dead Marshes",
@@ -112,11 +115,12 @@
         },
         {
           "name": "Henneth Annûn",
+          "via": [[1328, 1005], [1318, 1035]],
           "x": 1315,
           "y": 1068,
           "date": "3019-03-07",
           "note": "Captured by Faramir's rangers in Ithilien and taken to their hidden refuge behind a waterfall.",
-          "source": "Appendix B (3019, Mar 7); TTT Book IV, ch. 5 'The Window on the West'"
+          "source": "Appendix B (3019, Mar 7); TTT Book IV, ch. 5 'The Window on the West'. Route south through Ithilien: TTT Book IV, ch. 4 'Of Herbs and Stewed Rabbit'"
         },
         {
           "name": "The Cross-roads",
@@ -136,9 +140,10 @@
         },
         {
           "placeId": "mount-doom",
+          "via": [[1368, 1100], [1380, 1050], [1398, 1012], [1412, 1045]],
           "date": "3019-03-25",
           "note": "Reaches the Cracks of Doom but cannot let the Ring go. Gollum seizes it and falls into the fire, and the Ring is destroyed.",
-          "source": "Appendix B (3019, Mar 25); RotK Book VI, ch. 3 'Mount Doom'"
+          "source": "Appendix B (3019, Mar 25); RotK Book VI, ch. 3 'Mount Doom'. Route north along the Morgai to the Isenmouthe, then to the mountain: Appendix B (3019, Mar 15–22); RotK Book VI, ch. 2 'The Land of Shadow'"
         }
       ]
     }

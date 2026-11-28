@@ -13,6 +13,8 @@ A personal 3D map of Tolkien's world, built with Three.js and Vite.
 > map artwork is reproduced. Facts are checked against the sources named in
 > each data entry.
 
+See [ROADMAP.md](ROADMAP.md) for what's planned next.
+
 ## Running it
 
 ```bash
@@ -87,9 +89,9 @@ and a list of `stops`. Each stop has:
 | `date` | `"year-month-day"` in Third Age years, e.g. `"3018-09-23"` |
 | `note` | What happened there, in your own words |
 | `source` | Optional; otherwise the journey's `source` is shown |
+| `via` | Optional list of `[x, y]` points the route passes through on the way **to** this stop (a river, a pass) without being stops themselves |
 
-The path is drawn in a straight line from stop to stop, so add extra stops
-where the route bends.
+Without `via`, the path goes in a straight line from stop to stop.
 
 ## Timeline and eras (`public/data/eras.json`)
 

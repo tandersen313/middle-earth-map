@@ -33,8 +33,8 @@ export const MAX_HEIGHT = 60;
 export const SEA_LEVEL = 0.1;
 
 // How many grid squares the land is cut into. More = smoother but slower.
-const GRID_X = 400;
-const GRID_Y = 320;
+const GRID_X = 800;
+const GRID_Y = 640;
 
 // Colour bands from low to high. Each entry: [height fraction 0..1, colour].
 // Colours in between two bands are blended smoothly.

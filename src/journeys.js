@@ -72,22 +72,33 @@ export function createJourneys({ journeys, places, terrain, scene, camera, click
     // `points` holds every sampled point along the whole route, in order.
     // `stopPointIndex[i]` remembers which of those points is stop i, so we can
     // later work out how far along the route the traveller is on any date.
+    //
+    // A stop can have "via": [[x, y], …] – points the route passes through on
+    // the way TO that stop (a mountain pass, a river…) without being stops.
+    // Because points are spaced evenly by distance, the traveller still moves
+    // at a steady pace along the bendy route.
     const points = []; // THREE.Vector3s
     const stopPointIndex = [];
+    const addPoint = (x, y) => points.push(mapToWorld(x, y, surfaceHeight(x, y) + LIFT));
     for (let i = 0; i < stops.length - 1; i++) {
-      const a = stops[i], b = stops[i + 1];
       stopPointIndex.push(points.length);
-      const pieces = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / SAMPLE_EVERY));
-      // Don't repeat the end point of one leg as the start of the next.
-      const last = i === stops.length - 2 ? pieces : pieces - 1;
-      for (let s = 0; s <= last; s++) {
-        const t = s / pieces; // 0 at the start of the leg, 1 at the end
-        const x = a.x + (b.x - a.x) * t;
-        const y = a.y + (b.y - a.y) * t;
-        points.push(mapToWorld(x, y, surfaceHeight(x, y) + LIFT));
+      const via = (stops[i + 1].via ?? []).map(([x, y]) => ({ x, y }));
+      const corners = [stops[i], ...via, stops[i + 1]];
+      for (let c = 0; c < corners.length - 1; c++) {
+        const a = corners[c], b = corners[c + 1];
+        const pieces = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / SAMPLE_EVERY));
+        // Add the start of each piece but not the end – the end is the start
+        // of the next piece (or leg), so it would otherwise appear twice.
+        for (let s = 0; s < pieces; s++) {
+          const t = s / pieces; // 0 at a, nearly 1 at b
+          addPoint(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
+        }
       }
     }
-    stopPointIndex.push(points.length - 1); // the final stop is the last point
+    // Finally the last stop itself, which ends the route.
+    const lastStop = stops[stops.length - 1];
+    addPoint(lastStop.x, lastStop.y);
+    stopPointIndex.push(points.length - 1);
 
     // Line2 draws lines thicker than 1 pixel (ordinary WebGL lines can't).
     // It draws the line as separate segments (point 0→1, 1→2, …), and we can

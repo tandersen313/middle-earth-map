@@ -1,0 +1,88 @@
+# Roadmap
+
+What's planned next for the Middle-earth 3D Map. Lore notes below are starting
+points to check against the sources while building each item, not settled facts.
+
+## Done
+
+- **Beta (milestone 1):** 3D terrain from a height map, 10 clickable Third Age
+  places, Frodo's journey with dated stops, Third Age timeline slider.
+- Generated Third Age terrain from feature positions (coastline, mountains,
+  the Anduin), with region colours (Mordor, Mirkwood, Rohan, Lórien, …).
+- Journey animation: paths draw themselves as the timeline plays.
+- More rivers (Brandywine, Bruinen, Hoarwell/Greyflood, Isen) and route
+  waypoints (`via`) for journeys.
+
+## Next
+
+### 1. The First and Second Ages
+
+Expand the map beyond the Third Age, including the events of *The Silmarillion*,
+with a terrain for each age.
+
+- **First Age:** Beleriand before it sank, west of the Blue Mountains (Ered
+  Luin). It was drowned in the War of Wrath at the end of the First Age.
+  *(The Silmarillion, 'Of Beleriand and its Realms' and 'Of the Voyage of
+  Eärendil and the War of Wrath')*
+- **Second Age:** Beleriand gone except for Lindon, and the island of Númenor
+  raised in the sea between Middle-earth and Valinor. *(The Silmarillion,
+  'Akallabêth'; LotR Appendix B, The Second Age; Unfinished Tales, 'A
+  Description of the Island of Númenor')*
+- Each age gets its own features file, height map and colour map, listed in
+  `eras.json`.
+- Places and journeys get era-aware dates (e.g. `FA 456`, `SA 3319`).
+
+### 2. One timeline across all the ages
+
+One map, where the timeline slider runs continuously from the First Age to the
+Fourth, swapping terrain at the big changes.
+
+- At the **Downfall of Númenor (SA 3319)**, the flat world bends into a round
+  globe, like Google Earth, and **Valinor is removed** from the map.
+  *(The Silmarillion, 'Akallabêth'; LotR Appendix B, SA 3319)*
+- An animated transition from the flat map to the globe when the slider passes
+  that year.
+- Likely needs a way to map our flat 2000 × 1600 mile coordinates onto a
+  sphere, so places and journeys still line up after the change.
+
+### 3. Valinor
+
+Add Valinor (Aman) as its own land in the far west, across the sea.
+
+- Shown in the First and Second Ages, removed at the Downfall of Númenor.
+- Features to place: the Pelóri mountains, Taniquetil, the Calacirya, Tirion,
+  Alqualondë, Valmar. *(The Silmarillion, 'Of Valinor and the Two Trees', 'Of
+  Eldamar and the Princes of the Eldalië')*
+- Needs a wider map frame (or a separate western panel) to fit Belegaer, the
+  Great Sea, between Middle-earth and Aman.
+
+### 4. More character journeys
+
+Starting with:
+
+- **Galadriel**, across the ages: leaving Valinor with the Noldor, crossing the
+  Helcaraxë, Doriath, Eregion and Lórien, sailing West at the end of the Third
+  Age. *(The Silmarillion; Unfinished Tales, 'The History of Galadriel and
+  Celeborn'; LotR Appendix B, TA 3021)*
+- **Fingolfin**: leading his host across the Helcaraxë (the Grinding Ice) to
+  Middle-earth, and his last ride to Angband. *(The Silmarillion, 'Of the Flight
+  of the Noldor', 'Of the Return of the Noldor', 'Of the Ruin of Beleriand')*
+
+Journeys that cross ages will need the era-aware dates from item 1.
+
+### 5. Accuracy
+
+Keep everything as accurate to the lore as possible, with a source note for each
+fact.
+
+- Every place, stop, terrain feature, region and era entry keeps a `source`
+  field (book and chapter, or wiki page).
+- Where sources disagree or Tolkien changed his mind (common for Galadriel and
+  for First Age dates), pick one version and say which in the source note.
+- Descriptions stay in original wording. No text from the books, and none of
+  Tolkien's map artwork.
+
+## Later
+
+- Package the app in a container and run it on the Kubernetes home lab as a
+  portfolio piece.
