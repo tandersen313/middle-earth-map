@@ -46,12 +46,14 @@ const START_VIEW = { x: 1000, y: 800 };
 // outside it, the button also moves the timeline to `showAt`, so you don't
 // fly to Beleriand and find only sea.
 const VIEWS = [
-  { label: 'Whole world', x: -400, y: 350, distance: 4800 },
+  { label: 'Whole world', x: -1050, y: 350, distance: 7600 },
   { label: 'Middle-earth', x: 1000, y: 800, distance: 1900 },
   { label: 'Beleriand', x: -900, y: 300, distance: 1700,
     existed: { from: 'FA 1', until: 'SA 1' }, showAt: 'FA 400' },
   { label: 'Númenor', x: -2400, y: 1000, distance: 800,
     existed: { from: 'SA 1', until: 'SA 3320' }, showAt: 'SA 2000' },
+  { label: 'Valinor', x: -3500, y: 400, distance: 1400,
+    existed: { from: 'FA 1', until: 'SA 3320' }, showAt: 'FA 400' },
 ];
 
 const statusBox = document.getElementById('status');

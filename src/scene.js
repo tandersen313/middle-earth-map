@@ -27,8 +27,8 @@ export function createScene(container) {
   // --- 1. Scene -------------------------------------------------------------
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(SKY_COLOUR);
-  // Fog: things more than 3000 units away start to fade, gone by 9000.
-  scene.fog = new THREE.Fog(SKY_COLOUR, 3000, 9000);
+  // Fog: things more than 5000 units away start to fade, gone by 14000.
+  scene.fog = new THREE.Fog(SKY_COLOUR, 5000, 14000);
 
   // --- 2. Camera --------------------------------------------------------------
   // 1 unit in our world = 1 mile on the map.
@@ -89,7 +89,7 @@ export function createScene(container) {
   controls.enableDamping = true; // gentle "glide" after you let go
   controls.dampingFactor = 0.08;
   controls.minDistance = 40; // can't zoom closer than 40 miles
-  controls.maxDistance = 6000; // or further than 6000 miles (enough to see the whole world)
+  controls.maxDistance = 8000; // or further than 8000 miles (enough to see the whole world)
   // Stop the camera from tipping below the horizon and looking up through
   // the ground (PI/2 would be exactly level with the ground).
   controls.maxPolarAngle = Math.PI / 2.15;

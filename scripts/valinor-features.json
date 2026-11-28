@@ -1,0 +1,313 @@
+{
+  "_notes": [
+    "Valinor (Aman), the land of the Valar in the far west. Included by the First and Second Age maps; removed from the world at the Downfall of Númenor (SA 3319), so the Third Age map doesn't include it.",
+    "Positions are in miles (x east, y south) like every other file, and are approximate – see each entry's source.",
+    "The Helcaraxë ice that joins Araman to Middle-earth is drawn in the First Age file."
+  ],
+  "lands": [
+    {
+      "name": "Aman",
+      "points": [
+        [
+          -4300,
+          -1000
+        ],
+        [
+          -3200,
+          -1000
+        ],
+        [
+          -3230,
+          -600
+        ],
+        [
+          -3260,
+          -300
+        ],
+        [
+          -3250,
+          0
+        ],
+        [
+          -3230,
+          200
+        ],
+        [
+          -3260,
+          280
+        ],
+        [
+          -3330,
+          320
+        ],
+        [
+          -3385,
+          370
+        ],
+        [
+          -3400,
+          400
+        ],
+        [
+          -3385,
+          430
+        ],
+        [
+          -3330,
+          480
+        ],
+        [
+          -3260,
+          520
+        ],
+        [
+          -3230,
+          600
+        ],
+        [
+          -3240,
+          900
+        ],
+        [
+          -3260,
+          1200
+        ],
+        [
+          -3280,
+          1500
+        ],
+        [
+          -3300,
+          1700
+        ],
+        [
+          -4300,
+          1700
+        ]
+      ],
+      "source": "The Silmarillion, 'Of the Beginning of Days', 'Of Valinor and the Two Trees', 'Of Eldamar and the Princes of the Eldalië'. Position approximate: the books give the layout (Pelóri along the east coast, the Calacirya with Túna and Tirion, the Bay of Eldamar with Tol Eressëa, Valmar on the plain beyond) but not distances."
+    },
+    {
+      "name": "Tol Eressëa",
+      "points": [
+        [
+          -3152,
+          400
+        ],
+        [
+          -3156,
+          438
+        ],
+        [
+          -3166,
+          465
+        ],
+        [
+          -3180,
+          475
+        ],
+        [
+          -3194,
+          465
+        ],
+        [
+          -3204,
+          438
+        ],
+        [
+          -3208,
+          400
+        ],
+        [
+          -3204,
+          362
+        ],
+        [
+          -3194,
+          335
+        ],
+        [
+          -3180,
+          325
+        ],
+        [
+          -3166,
+          335
+        ],
+        [
+          -3156,
+          362
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Eldamar and the Princes of the Eldalië' – the Lonely Isle, anchored in the Bay of Eldamar. Position approximate: the books give the layout (Pelóri along the east coast, the Calacirya with Túna and Tirion, the Bay of Eldamar with Tol Eressëa, Valmar on the plain beyond) but not distances."
+    }
+  ],
+  "ranges": [
+    {
+      "name": "Pelóri, north of the Calacirya",
+      "height": 1.0,
+      "width": 30,
+      "points": [
+        [
+          -3290,
+          -750
+        ],
+        [
+          -3310,
+          -400
+        ],
+        [
+          -3320,
+          -50
+        ],
+        [
+          -3330,
+          200
+        ],
+        [
+          -3345,
+          345
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Valinor and the Two Trees' – the highest mountains on earth, raised along Aman's eastern coast. Position approximate: the books give the layout (Pelóri along the east coast, the Calacirya with Túna and Tirion, the Bay of Eldamar with Tol Eressëa, Valmar on the plain beyond) but not distances."
+    },
+    {
+      "name": "Pelóri, south of the Calacirya",
+      "height": 1.0,
+      "width": 30,
+      "points": [
+        [
+          -3345,
+          455
+        ],
+        [
+          -3320,
+          650
+        ],
+        [
+          -3320,
+          1000
+        ],
+        [
+          -3330,
+          1350
+        ],
+        [
+          -3340,
+          1650
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Valinor and the Two Trees'. Position approximate: the books give the layout (Pelóri along the east coast, the Calacirya with Túna and Tirion, the Bay of Eldamar with Tol Eressëa, Valmar on the plain beyond) but not distances."
+    }
+  ],
+  "hills": [
+    {
+      "name": "Taniquetil",
+      "x": -3335,
+      "y": 240,
+      "radius": 32,
+      "height": 0.6,
+      "source": "The Silmarillion, 'Of Valinor and the Two Trees' – the highest of the Pelóri, home of Manwë and Varda. Position approximate: the books give the layout (Pelóri along the east coast, the Calacirya with Túna and Tirion, the Bay of Eldamar with Tol Eressëa, Valmar on the plain beyond) but not distances."
+    },
+    {
+      "name": "Túna",
+      "x": -3385,
+      "y": 400,
+      "radius": 12,
+      "height": 0.22,
+      "source": "The Silmarillion, 'Of Eldamar and the Princes of the Eldalië' – the green hill in the Calacirya where Tirion was built. Position approximate: the books give the layout (Pelóri along the east coast, the Calacirya with Túna and Tirion, the Bay of Eldamar with Tol Eressëa, Valmar on the plain beyond) but not distances."
+    },
+    {
+      "name": "Ezellohar (green mound of the Two Trees)",
+      "x": -3620,
+      "y": 380,
+      "radius": 10,
+      "height": 0.08,
+      "source": "The Silmarillion, 'Of Valinor and the Two Trees' – outside the western gate of Valmar. Position approximate: the books give the layout (Pelóri along the east coast, the Calacirya with Túna and Tirion, the Bay of Eldamar with Tol Eressëa, Valmar on the plain beyond) but not distances."
+    }
+  ],
+  "regions": [
+    {
+      "name": "Valinor (the plain of the Valar)",
+      "colour": "#a8c060",
+      "edge": 60,
+      "points": [
+        [
+          -4300,
+          -300
+        ],
+        [
+          -3360,
+          -300
+        ],
+        [
+          -3360,
+          1300
+        ],
+        [
+          -4300,
+          1300
+        ]
+      ],
+      "source": "The Silmarillion, 'Of Valinor and the Two Trees'. Position approximate: the books give the layout (Pelóri along the east coast, the Calacirya with Túna and Tirion, the Bay of Eldamar with Tol Eressëa, Valmar on the plain beyond) but not distances."
+    },
+    {
+      "name": "Eldamar (coast and Calacirya)",
+      "colour": "#8fc070",
+      "edge": 30,
+      "x": -3300,
+      "y": 400,
+      "radiusX": 90,
+      "radiusY": 110,
+      "source": "The Silmarillion, 'Of Eldamar and the Princes of the Eldalië'. Position approximate: the books give the layout (Pelóri along the east coast, the Calacirya with Túna and Tirion, the Bay of Eldamar with Tol Eressëa, Valmar on the plain beyond) but not distances."
+    },
+    {
+      "name": "Araman (cold northern wastes)",
+      "colour": "#c3c9c2",
+      "edge": 80,
+      "points": [
+        [
+          -4300,
+          -1000
+        ],
+        [
+          -3100,
+          -1000
+        ],
+        [
+          -3100,
+          -350
+        ],
+        [
+          -4300,
+          -350
+        ]
+      ],
+      "source": "The Silmarillion, 'Of the Flight of the Noldor' – barren coastlands between the Pelóri and the sea. Position approximate: the books give the layout (Pelóri along the east coast, the Calacirya with Túna and Tirion, the Bay of Eldamar with Tol Eressëa, Valmar on the plain beyond) but not distances."
+    },
+    {
+      "name": "Avathar (dark southern shore)",
+      "colour": "#3a3a42",
+      "edge": 80,
+      "points": [
+        [
+          -3500,
+          1250
+        ],
+        [
+          -3150,
+          1250
+        ],
+        [
+          -3150,
+          1700
+        ],
+        [
+          -3500,
+          1700
+        ]
+      ],
+      "source": "The Silmarillion, 'Of the Darkening of Valinor' – shadowy land where Ungoliant dwelt. Position approximate: the books give the layout (Pelóri along the east coast, the Calacirya with Túna and Tirion, the Bay of Eldamar with Tol Eressëa, Valmar on the plain beyond) but not distances."
+    }
+  ]
+}

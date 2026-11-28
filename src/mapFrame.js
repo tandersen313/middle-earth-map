@@ -6,18 +6,18 @@
 //
 // Coordinates: x = miles east, y = miles south.
 //   x = 0 is the old west edge of the Third Age map (just west of Lindon).
-//   Negative x is further west: Beleriand (First Age), the Great Sea and
-//   Númenor, and later Valinor. Negative y is further north: Angband, the
+//   Negative x is further west: Beleriand (First Age), the Great Sea,
+//   Númenor, and Valinor in the far west. Negative y is further north: Angband, the
 //   Iron Mountains and the Helcaraxë. That way every place added before the
 //   map was widened keeps its original x and y.
 // ---------------------------------------------------------------------------
 
-export const MAP_MIN_X = -2800; // west edge
+export const MAP_MIN_X = -4100; // west edge (Valinor)
 export const MAP_MAX_X = 2000; // east edge
 export const MAP_MIN_Y = -900; // north edge
 export const MAP_MAX_Y = 1600; // south edge
 
-export const MAP_WIDTH = MAP_MAX_X - MAP_MIN_X; // 4800 miles
+export const MAP_WIDTH = MAP_MAX_X - MAP_MIN_X; // 6100 miles
 export const MAP_HEIGHT = MAP_MAX_Y - MAP_MIN_Y; // 2500 miles
 
 // The middle of the map. The 3D scene is centred here.

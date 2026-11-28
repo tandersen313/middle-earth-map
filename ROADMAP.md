@@ -25,6 +25,12 @@ points to check against the sources while building each item, not settled facts.
   Helcaraxë; the world frame grew north (to y −900) and Númenor moved west
   beyond Beleriand's old coast. First Age places: Angband, Menegroth,
   Nargothrond, Gondolin, Brithombar, Eglarest, Himring.
+- **Easier navigation:** drag to move, zoom to cursor, arrow keys, "Go to"
+  buttons and a clickable Age strip.
+- **Valinor:** Aman in the far west (the Pelóri, Taniquetil, the Calacirya and
+  Túna, the Bay of Eldamar and Tol Eressëa, the plain of Valinor, Araman and
+  Avathar), joined to Beleriand by the Helcaraxë, shown until the Downfall of
+  Númenor (SA 3319). Places: Taniquetil, Tirion, Alqualondë, Valmar, Avallónë.
 
 ## Next
 

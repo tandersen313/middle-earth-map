@@ -1,14 +1,14 @@
 {
   "_notes": [
-    "First Age features: everything from third-age-features.json (Middle-earth east of the Blue Mountains), plus Beleriand, which sank at the end of the First Age.",
-    "'replace': ['lands'] – the First Age uses its own land outline instead of the Third Age one: there was no Gulf of Lune yet, and Beleriand joined Middle-earth along the Blue Mountains.",
+    "First Age features: everything from third-age-features.json (Middle-earth east of the Blue Mountains) and valinor-features.json, plus Beleriand, which sank at the end of the First Age.",
+    "'remove': the First Age drops the Third Age 'Middle-earth' outline and uses its own instead: there was no Gulf of Lune yet, and Beleriand joined Middle-earth along the Blue Mountains.",
     "Positions are in miles (x east, y south), same as every other file. They were estimated from the relative layout of the published First Age and Third Age maps and converted to this map's scale – approximate, not traced.",
     "Beleriand's southern coast isn't described in the books. Here the land continues unbroken south of the Blue Mountains, from Taur-im-Duinath across to Cape Andrast, to the edge of the map (as in the combined published maps); only the Bay of Belfalas and the open sea further west are water.",
-    "The Helcaraxë (the Grinding Ice) is drawn as an ice-covered land strip in the far north-west, leading off the map towards Araman."
+    "The Helcaraxë (the Grinding Ice) is drawn as an ice-covered land strip in the far north, joining Araman in Aman to the north of Beleriand."
   ],
-  "extends": "third-age-features.json",
-  "replace": [
-    "lands"
+  "extends": [
+    "third-age-features.json",
+    "valinor-features.json"
   ],
   "lands": [
     {
@@ -227,11 +227,11 @@
           -650
         ],
         [
-          -2900,
+          -3300,
           -700
         ],
         [
-          -2900,
+          -3300,
           -1000
         ]
       ],
@@ -1021,7 +1021,7 @@
       "edge": 80,
       "points": [
         [
-          -2900,
+          -3300,
           -1000
         ],
         [
@@ -1033,7 +1033,7 @@
           -600
         ],
         [
-          -2900,
+          -3300,
           -650
         ]
       ],
@@ -1149,5 +1149,10 @@
       "radiusY": 542,
       "source": "The Silmarillion, 'Of Beleriand and its Realms'. Position approximate: estimated from the relative layout of Beleriand and Middle-earth in the published maps, converted to this map's miles."
     }
-  ]
+  ],
+  "remove": {
+    "lands": [
+      "Middle-earth"
+    ]
+  }
 }

@@ -23,7 +23,7 @@ import {
 
 // The map's size and edges live in mapFrame.js. The height map image is
 // stretched to fit, so it can be any resolution – just keep the same shape
-// (4800 × 2500 miles, i.e. 48:25).
+// (6100 × 2500 miles, i.e. 61:25).
 export { SEA_LEVEL };
 
 // How tall pure white is, in our world units (miles).

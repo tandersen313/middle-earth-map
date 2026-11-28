@@ -236,6 +236,56 @@
       "end": "FA 472",
       "description": "A tall, bare hill in the east of Beleriand, crowned by the fortress of Maedhros, eldest son of Fëanor. From it he guarded the northern plain against Angband for centuries, until his people were broken in the Battle of Unnumbered Tears.",
       "source": "The Silmarillion, 'Of Beleriand and its Realms', 'Of the Fifth Battle'; Tolkien Gateway: Himring (lost after FA 472). The fortress's exact founding year isn't given; shown from the first sunrise. Position approximate (estimated from the published First Age maps)."
+    },
+    {
+      "id": "taniquetil",
+      "name": "Taniquetil",
+      "x": -3335,
+      "y": 240,
+      "start": null,
+      "end": "SA 3319",
+      "description": "The highest mountain in the world, rising from the Pelóri above the Bay of Eldamar. On its snowy summit stood the halls of Manwë and Varda, from which Manwë could look out over all the lands of the earth.",
+      "source": "The Silmarillion, 'Of the Valar' and 'Of Valinor and the Two Trees'; 'Akallabêth' (Aman removed from the world at the Downfall, SA 3319). Position approximate (the books give Valinor's layout, not distances)."
+    },
+    {
+      "id": "tirion",
+      "name": "Tirion",
+      "x": -3385,
+      "y": 400,
+      "start": null,
+      "end": "SA 3319",
+      "description": "The white city of the Noldor and Vanyar, built on the green hill of Túna inside the Calacirya, the only pass through the mountains. From its tower of Ingwë a silver lamp shone out over the sea, and from here Fëanor led the Noldor in their rebellion.",
+      "source": "The Silmarillion, 'Of Eldamar and the Princes of the Eldalië', 'Of the Flight of the Noldor'; 'Akallabêth'. Position approximate (the books give Valinor's layout, not distances)."
+    },
+    {
+      "id": "alqualonde",
+      "name": "Alqualondë",
+      "x": -3290,
+      "y": 285,
+      "start": null,
+      "end": "SA 3319",
+      "description": "The Haven of the Swans, city of the Teleri on the shore of Eldamar, with a harbour gate arched from the living rock and ships shaped like swans. It was where the first Kinslaying took place, when the Noldor seized the Teleri's ships.",
+      "source": "The Silmarillion, 'Of Eldamar and the Princes of the Eldalië', 'Of the Flight of the Noldor'; 'Akallabêth'. Position approximate (the books give Valinor's layout, not distances)."
+    },
+    {
+      "id": "valmar",
+      "name": "Valmar",
+      "x": -3600,
+      "y": 400,
+      "start": null,
+      "end": "SA 3319",
+      "description": "The city of the Valar on the plain of Valinor, a city of many bells. Outside its western gate stood the green mound of Ezellohar, where the Two Trees lit Valinor until Morgoth and Ungoliant destroyed them.",
+      "source": "The Silmarillion, 'Of Valinor and the Two Trees', 'Of the Darkening of Valinor'; 'Akallabêth'. Position approximate (the books give Valinor's layout, not distances)."
+    },
+    {
+      "id": "avallone",
+      "name": "Avallónë",
+      "x": -3165,
+      "y": 380,
+      "start": null,
+      "end": "SA 3319",
+      "description": "The haven of the Elves on the east coast of Tol Eressëa, the nearest of the Undying Lands to Middle-earth. On clear days the Númenóreans could sometimes see its white tower far off from the heights of their island.",
+      "source": "The Silmarillion, 'Akallabêth'; Tolkien Gateway: Avallónë. Position approximate (the books give Valinor's layout, not distances)."
     }
   ]
 }

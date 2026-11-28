@@ -5,7 +5,7 @@
     "endYear null = the Age has no fixed end; timelineEndYear says how far the slider goes into it.",
     "The First Age here counts the Years of the Sun, from the first sunrise (FA 1). Events before that (the Years of the Trees) aren't on the timeline yet.",
     "maps = which height map (terrain) and colour map (colours) in public/terrain/ to show, and from which date. Each map is shown from its 'from' date until the next map's. terrain null = no map made yet; the Third Age map is shown instead, with a notice.",
-    "layers = lands that aren't Ages, shown only for part of the timeline (used in a later step)."
+    "layers = lands that aren't Ages and only exist for part of the timeline. Their features are drawn into the maps for the periods they existed."
   ],
   "eras": [
     {
@@ -73,8 +73,8 @@
       "id": "valinor",
       "name": "Valinor",
       "until": "SA 3319",
-      "terrain": null,
-      "source": "The Silmarillion, 'Akallabêth' (Valinor removed from the circles of the world at the Downfall of Númenor); LotR Appendix B (SA 3319); Tolkien Gateway: Valinor"
+      "source": "The Silmarillion, 'Akallabêth' (Valinor removed from the circles of the world at the Downfall of Númenor); LotR Appendix B (SA 3319); Tolkien Gateway: Valinor",
+      "features": "scripts/valinor-features.json (included in the First and Second Age maps; not in the Third Age map)"
     }
   ]
 }

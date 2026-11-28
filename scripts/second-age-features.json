@@ -1,11 +1,14 @@
 {
   "_notes": [
-    "Second Age features: everything from third-age-features.json, plus Númenor.",
+    "Second Age features: everything from third-age-features.json and valinor-features.json, plus Númenor.",
     "Same rules as the Third Age file: positions in miles (x east, y south), heights 0..1, sources on every entry.",
     "Númenor's SHAPE follows Unfinished Tales: a central region about 250 miles across with five promontories about 100 miles long, like a five-pointed star. Its POSITION is approximate – no exact distance from Middle-earth is given. It's placed in the Great Sea west of where Beleriand had been (Beleriand sank at the end of the First Age), about 500 miles beyond its old western coast, at roughly the latitude of Gondor.",
     "Outline points were generated from that description (centre, promontory directions and lengths), not traced from any map."
   ],
-  "extends": "third-age-features.json",
+  "extends": [
+    "third-age-features.json",
+    "valinor-features.json"
+  ],
   "lands": [
     {
       "name": "Númenor (Andor, the Land of Gift)",

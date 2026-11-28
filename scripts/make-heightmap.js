@@ -11,14 +11,15 @@
 //   third-age-features.json  -> third-age-generated.png (+ -colours.png)
 //   second-age-features.json -> second-age-generated.png (+ -colours.png)
 //   first-age-features.json  -> first-age-generated.png (+ -colours.png)
-// A features file can say "extends": "another-file.json" to start from that
-// file's features and only list what's different (the Second Age file
-// extends the Third Age one and adds Númenor). "replace": ["lands"] means
-// "use my own list instead of adding to the other file's" (the First Age
-// replaces the coastline, because Beleriand hadn't yet sunk).
+// A features file can say "extends": "another-file.json" (or a list of
+// files) to start from those files' features and only list what's
+// different. The Second Age file extends the Third Age and Valinor files and
+// adds Númenor. "remove": { "lands": ["Middle-earth"] } drops named entries
+// from the files it extends (the First Age swaps in its own coastline,
+// because Beleriand hadn't yet sunk).
 //
-// Each map covers the whole world frame in src/mapFrame.js (4800 × 2500
-// miles) at 2 miles per pixel = 2400 × 1250 pixels.
+// Each map covers the whole world frame in src/mapFrame.js (6100 × 2500
+// miles) at 2 miles per pixel = 3050 × 1250 pixels.
 //   …-generated.png          Height map. Greyscale: black = deep sea, white = highest peaks.
 //   …-generated-colours.png  Colour map: the ground colour of the land (grass,
 //                            forest, ash, sand…). The 3D terrain uses it for lowland
@@ -53,15 +54,24 @@ const SEED = 7;
 
 // Read a features file. If it "extends" another, start with that file's
 // features and add this file's on top (lists are joined together).
+const LIST_KEYS = ['lands', 'ranges', 'hills', 'rivers', 'lakes', 'regions'];
+
 function loadFeatures(fileName) {
   const own = JSON.parse(fs.readFileSync(path.resolve('scripts', fileName), 'utf8'));
   if (!own.extends) return own;
-  const base = loadFeatures(own.extends);
-  const merged = { ...base, ...own };
-  for (const key of ['lands', 'ranges', 'hills', 'rivers', 'lakes', 'regions']) {
-    const replaced = (own.replace ?? []).includes(key);
-    merged[key] = replaced ? own[key] ?? [] : [...(base[key] ?? []), ...(own[key] ?? [])];
+
+  // Start from the extended file(s), joined together in order.
+  const parents = [own.extends].flat().map(loadFeatures);
+  const base = Object.assign({}, ...parents);
+  for (const key of LIST_KEYS) base[key] = parents.flatMap((p) => p[key] ?? []);
+
+  // Drop any entries this file asks to remove (by name)…
+  for (const [key, names] of Object.entries(own.remove ?? {})) {
+    base[key] = base[key].filter((item) => !names.includes(item.name));
   }
+  // …then add this file's own entries.
+  const merged = { ...base, ...own };
+  for (const key of LIST_KEYS) merged[key] = [...base[key], ...(own[key] ?? [])];
   return merged;
 }
 
