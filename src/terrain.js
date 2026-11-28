@@ -11,30 +11,32 @@
 //      lowland, partly on hills and mountainsides, not at all on snow.
 //   5. Add a flat, slightly see-through blue sheet at sea level for the water.
 //
-// MAP COORDINATES (used by places.json later):
-//   x = miles east of the map's left (west) edge
-//   y = miles south of the map's top (north) edge
+// MAP COORDINATES (used by places.json and journeys.json):
+//   x = miles east, y = miles south – see src/mapFrame.js for the map's edges.
 // The functions mapToWorld() and getHeightAt() convert those into 3D positions.
 // ---------------------------------------------------------------------------
 
 import * as THREE from 'three';
+import {
+  MAP_MIN_X, MAP_MIN_Y, MAP_WIDTH, MAP_HEIGHT, MAP_CENTRE_X, MAP_CENTRE_Y, SEA_LEVEL,
+} from './mapFrame.js';
 
-// Size of the whole map in miles. The height map image is stretched to fit,
-// so you can draw it at any resolution – just keep the same 5:4 shape.
-export const MAP_WIDTH = 2000;
-export const MAP_HEIGHT = 1600;
+// The map's size and edges live in mapFrame.js. The height map image is
+// stretched to fit, so it can be any resolution – just keep the same shape
+// (4400 × 1600 miles, i.e. 11:4).
+export { SEA_LEVEL };
 
 // How tall pure white is, in our world units (miles).
 // Real mountains are ~3 miles high, which would look almost flat at this
 // scale, so we exaggerate heights to make the landscape readable.
 export const MAX_HEIGHT = 60;
 
-// Any brightness below this is underwater (0.10 = 10% grey).
-export const SEA_LEVEL = 0.1;
+// (Any brightness below SEA_LEVEL – 10% grey – is underwater.)
 
 // How many grid squares the land is cut into. More = smoother but slower.
-const GRID_X = 800;
-const GRID_Y = 640;
+// About 2.5 miles per square, so small rivers show up.
+const GRID_X = Math.round(MAP_WIDTH / 2.5);
+const GRID_Y = Math.round(MAP_HEIGHT / 2.5);
 
 // Colour bands from low to high. Each entry: [height fraction 0..1, colour].
 // Colours in between two bands are blended smoothly.
@@ -73,8 +75,8 @@ export async function createTerrain(heightUrl, colourUrl = null) {
 
   for (let i = 0; i < positions.count; i++) {
     // Convert this grid point's 3D position back into map miles.
-    const mapX = positions.getX(i) + MAP_WIDTH / 2;
-    const mapY = positions.getZ(i) + MAP_HEIGHT / 2;
+    const mapX = positions.getX(i) + MAP_CENTRE_X;
+    const mapY = positions.getZ(i) + MAP_CENTRE_Y;
 
     const h = sampleField(heightField, mapX, mapY)[0]; // 0..1
     positions.setY(i, h * MAX_HEIGHT); // raise the point
@@ -147,7 +149,7 @@ export async function createTerrain(heightUrl, colourUrl = null) {
 // Convert map miles (x east, y south) into a 3D position on the ground.
 // ---------------------------------------------------------------------------
 export function mapToWorld(mapX, mapY, height = 0) {
-  return new THREE.Vector3(mapX - MAP_WIDTH / 2, height, mapY - MAP_HEIGHT / 2);
+  return new THREE.Vector3(mapX - MAP_CENTRE_X, height, mapY - MAP_CENTRE_Y);
 }
 
 // ---------------------------------------------------------------------------
@@ -201,8 +203,8 @@ async function loadImageField(url, channels, description) {
 // result doesn't look like stair steps.
 function sampleField(field, mapX, mapY) {
   // Map miles -> pixel position, kept inside the image edges.
-  const px = clamp((mapX / MAP_WIDTH) * (field.width - 1), 0, field.width - 1);
-  const py = clamp((mapY / MAP_HEIGHT) * (field.height - 1), 0, field.height - 1);
+  const px = clamp(((mapX - MAP_MIN_X) / MAP_WIDTH) * (field.width - 1), 0, field.width - 1);
+  const py = clamp(((mapY - MAP_MIN_Y) / MAP_HEIGHT) * (field.height - 1), 0, field.height - 1);
 
   const x0 = Math.floor(px), y0 = Math.floor(py);
   const x1 = Math.min(x0 + 1, field.width - 1);

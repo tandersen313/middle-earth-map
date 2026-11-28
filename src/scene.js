@@ -26,8 +26,8 @@ export function createScene(container) {
   // --- 1. Scene -------------------------------------------------------------
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(SKY_COLOUR);
-  // Fog: things more than 2500 units away start to fade, gone by 6000.
-  scene.fog = new THREE.Fog(SKY_COLOUR, 2500, 6000);
+  // Fog: things more than 3000 units away start to fade, gone by 9000.
+  scene.fog = new THREE.Fog(SKY_COLOUR, 3000, 9000);
 
   // --- 2. Camera --------------------------------------------------------------
   // 1 unit in our world = 1 mile on the map.
@@ -37,7 +37,7 @@ export function createScene(container) {
     50,
     window.innerWidth / window.innerHeight,
     1,
-    10000,
+    20000,
   );
   // Start up high and to the south, looking north across the map.
   camera.position.set(0, 1300, 1400);
@@ -73,7 +73,7 @@ export function createScene(container) {
   controls.enableDamping = true; // gentle "glide" after you let go
   controls.dampingFactor = 0.08;
   controls.minDistance = 40; // can't zoom closer than 40 miles
-  controls.maxDistance = 3500; // or further than 3500 miles
+  controls.maxDistance = 5000; // or further than 5000 miles (enough to see the whole world)
   // Stop the camera from tipping below the horizon and looking up through
   // the ground (PI/2 would be exactly level with the ground).
   controls.maxPolarAngle = Math.PI / 2.15;
@@ -123,5 +123,11 @@ export function createScene(container) {
   // Stop gliding if the user grabs the map themselves.
   controls.addEventListener('start', () => (flyTarget = null));
 
-  return { scene, camera, renderer, controls, start, onFrame, flyTo };
+  // jumpTo(position): like flyTo, but instantly – used to set the starting view.
+  function jumpTo(position) {
+    camera.position.add(position.clone().sub(controls.target));
+    controls.target.copy(position);
+  }
+
+  return { scene, camera, renderer, controls, start, onFrame, flyTo, jumpTo };
 }

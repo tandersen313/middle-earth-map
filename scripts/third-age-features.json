@@ -1,10 +1,10 @@
 {
   "_notes": [
     "The big landscape features the Third Age height map is generated from. Run 'npm run heightmap' after editing.",
-    "All positions are in miles on the 2000 x 1600 mile map: x = east of the west edge, y = south of the north edge.",
+    "All positions are in miles: x = east, y = south. x = 0 is just west of Lindon; the whole world map runs from x -2400 to 2000 and y 0 to 1600 (see src/mapFrame.js).",
     "Positions are rough estimates from distances and directions described in The Lord of the Rings, Unfinished Tales and The Atlas of Middle-earth (e.g. Rivendell lies in the western foothills of the Misty Mountains; Minas Tirith is at the eastern end of the White Mountains, a few miles west of the Anduin). Nothing is traced from any published map.",
     "Heights are 0..1 (1 = pure white = tallest). 'width' is roughly how far in miles the mountains spread either side of the line; for rivers it's the half-width of the water channel in miles (exaggerated so rivers show up at this scale).",
-    "coastline: the outline of the land, in order. Points outside the 0..2000 / 0..1600 frame just close the shape off-map.",
+    "lands: the outline of each land mass, in order around its coast. Points outside the map frame just close a shape off-map.",
     "regions: ground colours for the colour map. Each is either a shape ('points') or an oval ('x', 'y', 'radiusX', 'radiusY'). 'edge' = how many miles the colour fades over at the border. Later regions are painted on top of earlier ones."
   ],
 
@@ -32,7 +32,9 @@
     { "name": "Gorgoroth", "colour": "#3d3430", "edge": 30, "x": 1445, "y": 1080, "radiusX": 85, "radiusY": 60, "source": "RotK Book VI ch. 2–3 – the ash plain around Mount Doom" }
   ],
 
-  "coastline": {
+  "lands": [
+    {
+    "name": "Middle-earth",
     "source": "Atlas of Middle-earth, 'The Third Age' regional maps; LotR Appendix A (Lindon, Gulf of Lune, Bay of Belfalas)",
     "points": [
       [2100, -100], [2100, 1700], [1390, 1700],
@@ -47,7 +49,8 @@
       [340, 45], [400, 95], [500, 125], [600, 110], [660, 55], [720, 30],
       [800, -100]
     ]
-  },
+   }
+  ],
 
   "ranges": [
     {

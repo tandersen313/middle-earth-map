@@ -14,7 +14,11 @@ points to check against the sources while building each item, not settled facts.
   waypoints (`via`) for journeys.
 - **Multi-Age groundwork:** dates name their Age (`FA`, `SA`, `TA`, `FoA`), one
   timeline slider runs through all the Ages, and each Age's terrain is swapped
-  in when the slider crosses into it (First and Second Age maps still to make).
+  in when the slider crosses into it.
+- **Second Age map:** the world widened westward into one big map (x −2400 to
+  2000 miles), with Númenor in the Great Sea from SA 1 until its Downfall in
+  SA 3319, plus Second Age places (Grey Havens, Ost-in-Edhil, Armenelos,
+  Rómenna, Andúnië, the Meneltarma).
 
 ## Next
 

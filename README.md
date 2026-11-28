@@ -29,13 +29,20 @@ Stop the server with `Ctrl+C`.
 The terrain comes from a greyscale image in `public/terrain/`:
 
 - **Black = lowest, white = highest.** Anything darker than about 10% grey is sea.
-- Keep a **5:4 shape** (e.g. 640×512, 2000×1600). The image is stretched over a
-  2000 × 1600 mile map, so any resolution works.
+- Keep an **11:4 shape** (e.g. 2200×800). The image is stretched over the whole
+  4400 × 1600 mile world (see Map coordinates), so any resolution works.
 
-The current Third Age map, `third-age-generated.png`, is **generated** from the
-feature list in `scripts/third-age-features.json`: coastline, mountain ranges,
-hills, the Anduin and lakes, all as rough positions in miles. To reshape the land,
-edit that file and run:
+The maps are **generated** from feature lists in `scripts/`: land outlines,
+mountain ranges, hills, rivers and lakes, all as rough positions in miles.
+
+| Features file | Map it makes | Shown |
+|---|---|---|
+| `third-age-features.json` | `third-age-generated.png` | From SA 3320 (after the Downfall of Númenor) |
+| `second-age-features.json` | `second-age-generated.png` | SA 1 – SA 3319 |
+
+The Second Age file **extends** the Third Age one: it starts from all the Third
+Age features and only adds what's different (Númenor). To reshape the land,
+edit a features file and run:
 
 ```bash
 npm run heightmap
@@ -43,23 +50,27 @@ npm run heightmap
 
 ### Colour map
 
-The same command also writes `third-age-generated-colours.png`, a **colour map**
+The same command also writes a `…-generated-colours.png` for each map, a **colour map**
 giving the ground colour of the land: ash for Mordor, dark green for Mirkwood,
 gold for Lórien, and so on. The regions are in the `regions` list in the
 features file. The 3D terrain uses the colour map fully on lowland, partly on
 mountainsides, and not at all on snowy peaks or beaches. You can also paint
-your own colour map in GIMP (same 5:4 shape) and name it in `eras.json` under
+your own colour map in GIMP (same 11:4 shape) and name it in `eras.json` under
 `"colours"`.
 
 **To use a height map you draw yourself**, save it as `public/terrain/third-age.png`
-and change the Third Age's `"terrain"` in `public/data/eras.json` to
-`"third-age.png"`. The generator only ever writes `third-age-generated.png`, so
+and change the Third Age map's `"terrain"` in `public/data/eras.json` (the
+`maps` list) to `"third-age.png"`. The generator only ever writes `third-age-generated.png`, so
 it can't overwrite your drawing.
 
 ## Map coordinates
 
-Places are positioned in **miles**: `x` = miles east of the west edge,
-`y` = miles south of the north edge.
+Places are positioned in **miles**: `x` = miles east, `y` = miles south.
+
+The world map runs from **x −2400 to 2000** and **y 0 to 1600**
+(`src/mapFrame.js`). `x = 0` is just west of Lindon, so Middle-earth is at
+positive x, and the Great Sea and Númenor are at negative x. Later, Beleriand and
+Valinor will go there too.
 
 ## Editing places (`public/data/places.json`)
 
@@ -115,12 +126,14 @@ Between two stops a traveller moves at a steady pace, so for a long stay add a
 second stop at the same place dated when they left (as with Rivendell and
 Lórien in Frodo's journey).
 
-`eras.json` lists each Age, in order, with its `startYear`, `endYear` and the
-`terrain` and `colours` map files it uses. When the slider crosses into a
-different Age, that Age's map is swapped in and the pins and paths are re-seated
-on the new land. An Age with `"terrain": null` has no map yet: it shows the
-Third Age land, with a notice saying so. `START_DATE` at the top of
-`src/main.js` sets where the slider starts.
+`eras.json` lists each Age, in order, with its `startYear` and `endYear`, and a
+**`maps`** list saying which map to show **from** which date: no map yet from
+FA 1, the Second Age map with Númenor from SA 1, and the Third Age map from
+SA 3320, after the Downfall. When the slider crosses one of those dates the map
+is swapped in, and the pins and paths are re-seated on the new land. A map with
+`"terrain": null` hasn't been made yet: the Third Age land is shown instead, with
+a notice saying so. `START_DATE` at the top of `src/main.js` sets where the
+slider starts.
 
 `eras.json` also has a `layers` list for lands that aren't Ages but only exist
 for part of the timeline. Valinor is there, removed at SA 3319, ready for a
@@ -139,6 +152,7 @@ later step.
 | `src/clicks.js` | Works out what 3D object you clicked |
 | `src/infoPanel.js` | The info panel on the right |
 | `src/timeline.js` | The time slider and Play button; decides what exists when |
+| `src/mapFrame.js` | The size and edges of the world map, shared by the app and the generator |
 | `src/dates.js` | Converts dates like `TA 3018-09-23` to timeline positions and back |
 | `public/terrain/` | Height map images |
 | `public/data/` | JSON data files (places, journeys, eras) |

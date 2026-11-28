@@ -106,6 +106,66 @@
       "end": null,
       "description": "Orodruin, the volcano standing alone on the ash plain of Gorgoroth in Mordor. Sauron forged the One Ring in its fires, and only those same fires can destroy it. Frodo and Sam reach the Cracks of Doom on 25 March 3019.",
       "source": "RotK Book VI, ch. 3 'Mount Doom'; Appendix B (TA 3019); Tolkien Gateway: Mount Doom"
+    },
+    {
+      "id": "grey-havens",
+      "name": "Grey Havens",
+      "x": 385,
+      "y": 462,
+      "start": "SA 1",
+      "end": null,
+      "description": "Mithlond, the harbour of the Elves at the head of the Gulf of Lune, kept by Círdan the Shipwright. From here the Elves who are weary of Middle-earth set sail into the West, and at the end of the Third Age the Ring-bearers leave from its quays.",
+      "source": "LotR Appendix B (SA 1, foundation of the Grey Havens and Lindon); RotK Book VI, ch. 9 'The Grey Havens'; Tolkien Gateway: Grey Havens"
+    },
+    {
+      "id": "ost-in-edhil",
+      "name": "Ost-in-Edhil",
+      "x": 900,
+      "y": 705,
+      "start": "SA 750",
+      "end": "SA 1697",
+      "description": "The city of the Elven-smiths of Eregion, close to the West-gate of Moria and friendly with the Dwarves there. Its smiths, led by Celebrimbor, forged the Rings of Power with Sauron's deceitful help, and the city was destroyed when Sauron made war on the Elves.",
+      "source": "LotR Appendix B (c. SA 750 Eregion founded; SA 1697 Eregion laid waste); The Silmarillion, 'Of the Rings of Power and the Third Age'; Unfinished Tales, 'The History of Galadriel and Celeborn'"
+    },
+    {
+      "id": "meneltarma",
+      "name": "Meneltarma",
+      "x": -560,
+      "y": 1000,
+      "start": "SA 1",
+      "end": "SA 3319",
+      "description": "The tall mountain at the heart of Númenor, the Pillar of Heaven. Its summit was a holy place, open to the sky with no building on it, where the Kings gave thanks to Eru. It was swallowed by the sea with the rest of the island.",
+      "source": "Unfinished Tales, 'A Description of the Island of Númenor'; The Silmarillion, 'Akallabêth'; LotR Appendix B (SA 3319)"
+    },
+    {
+      "id": "armenelos",
+      "name": "Armenelos",
+      "x": -521,
+      "y": 993,
+      "start": "SA 32",
+      "end": "SA 3319",
+      "description": "The royal city of Númenor, in the central lands near the Meneltarma, where the King's house and court stood. In the island's last years Sauron, brought there as a prisoner, came to rule it in all but name.",
+      "source": "Unfinished Tales, 'A Description of the Island of Númenor'; The Silmarillion, 'Akallabêth'; LotR Appendix B (SA 32 the Edain reach Númenor; SA 3319 Downfall). City's founding date isn't given; shown from the Edain's arrival"
+    },
+    {
+      "id": "romenna",
+      "name": "Rómenna",
+      "x": -459,
+      "y": 1027,
+      "start": "SA 32",
+      "end": "SA 3319",
+      "description": "The great harbour on Númenor's east coast, facing Middle-earth, from which the Númenórean mariners sailed east. The Faithful who escaped the Downfall gathered their ships near here.",
+      "source": "Unfinished Tales, 'A Description of the Island of Númenor' and 'Aldarion and Erendis'; The Silmarillion, 'Akallabêth'. Founding date isn't given; shown from the Edain's arrival (SA 32)"
+    },
+    {
+      "id": "andunie",
+      "name": "Andúnië",
+      "x": -696,
+      "y": 937,
+      "start": "SA 32",
+      "end": "SA 3319",
+      "description": "A harbour town on a bay in the north-west of Númenor, looking towards the Undying Lands. Its Lords, kin of the Kings, stayed loyal to the Elves; Elendil, who escaped the Downfall, came from this line.",
+      "source": "Unfinished Tales, 'A Description of the Island of Númenor'; The Silmarillion, 'Akallabêth'. Founding date isn't given; shown from the Edain's arrival (SA 32)"
     }
   ]
 }

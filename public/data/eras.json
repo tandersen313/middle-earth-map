@@ -4,7 +4,7 @@
     "Years count from 1 within each Age (TA 3018 = year 3018 of the Third Age). Dates elsewhere are written with the abbreviation, e.g. \"SA 1697\" or \"TA 3018-09-23\".",
     "endYear null = the Age has no fixed end; timelineEndYear says how far the slider goes into it.",
     "The First Age here counts the Years of the Sun, from the first sunrise (FA 1). Events before that (the Years of the Trees) aren't on the timeline yet.",
-    "terrain / colours = height map and optional colour map in public/terrain/ for that Age. null = no map made yet; the Third Age map is shown instead, with a notice.",
+    "maps = which height map (terrain) and colour map (colours) in public/terrain/ to show, and from which date. Each map is shown from its 'from' date until the next map's. terrain null = no map made yet; the Third Age map is shown instead, with a notice.",
     "layers = lands that aren't Ages, shown only for part of the timeline (used in a later step)."
   ],
   "eras": [
@@ -14,8 +14,6 @@
       "abbreviation": "FA",
       "startYear": 1,
       "endYear": 590,
-      "terrain": null,
-      "colours": null,
       "source": "The Silmarillion, 'Of the Voyage of Eärendil and the War of Wrath'; Tolkien Gateway: First Age (Years of the Sun, ending FA 590)"
     },
     {
@@ -24,8 +22,6 @@
       "abbreviation": "SA",
       "startYear": 1,
       "endYear": 3441,
-      "terrain": null,
-      "colours": null,
       "source": "LotR Appendix B, The Second Age (ends with the overthrow of Sauron, SA 3441)"
     },
     {
@@ -34,8 +30,6 @@
       "abbreviation": "TA",
       "startYear": 1,
       "endYear": 3021,
-      "terrain": "third-age-generated.png",
-      "colours": "third-age-generated-colours.png",
       "source": "LotR Appendix B, The Third Age (begins with Sauron's overthrow, ends when the Three Rings pass over the Sea in 3021)"
     },
     {
@@ -45,9 +39,33 @@
       "startYear": 1,
       "endYear": null,
       "timelineEndYear": 120,
+      "source": "LotR Appendix B, 'Later Events Concerning the Members of the Fellowship of the Ring' (King Elessar dies FoA 120)"
+    }
+  ],
+  "maps": [
+    {
+      "id": "first-age",
+      "name": "the First Age",
+      "from": "FA 1",
+      "terrain": null,
+      "colours": null,
+      "source": "Not made yet: Beleriand before the War of Wrath (see ROADMAP.md)"
+    },
+    {
+      "id": "second-age",
+      "name": "the Second Age",
+      "from": "SA 1",
+      "terrain": "second-age-generated.png",
+      "colours": "second-age-generated-colours.png",
+      "source": "LotR Appendix B, SA 1 and 32 (Grey Havens founded; the Edain reach Númenor); The Silmarillion, 'Akallabêth'. Generated from scripts/second-age-features.json"
+    },
+    {
+      "id": "third-age",
+      "name": "the Third Age",
+      "from": "SA 3320",
       "terrain": "third-age-generated.png",
       "colours": "third-age-generated-colours.png",
-      "source": "LotR Appendix B, 'Later Events Concerning the Members of the Fellowship of the Ring' (King Elessar dies FoA 120). The land is unchanged from the end of the Third Age, so it uses the Third Age map."
+      "source": "Númenor drowned at its Downfall in SA 3319 (LotR Appendix B; 'Akallabêth'); the island stays on the map until the end of that year, matching the Númenor places. The coasts of Middle-earth also changed then; that isn't modelled, so the Third Age map is used from the Downfall onward. Generated from scripts/third-age-features.json"
     }
   ],
   "layers": [

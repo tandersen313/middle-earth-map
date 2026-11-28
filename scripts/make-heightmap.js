@@ -1,46 +1,67 @@
 // ---------------------------------------------------------------------------
 // make-heightmap.js
 //
-// Builds a rough Third Age Middle-earth height map AND colour map from the
-// feature list in scripts/third-age-features.json (coastline, mountain
-// ranges, hills, the Anduin, lakes, coloured regions). Edit that file and
-// run this again to reshape or recolour the land.
+// Builds a rough height map AND colour map for each Age from its feature
+// list (land outlines, mountain ranges, hills, rivers, lakes, coloured
+// regions). Edit a features file and run this again to reshape the land.
 //
 // Run it with:   npm run heightmap
 //
-// Output (both 1000 × 800 pixels = 2 miles per pixel):
-//   public/terrain/third-age-generated.png
-//     Height map. Greyscale: black = deep sea, white = highest peaks.
-//   public/terrain/third-age-generated-colours.png
-//     Colour map: the ground colour of the land (grass, forest, ash, sand…).
-//     The 3D terrain uses it for lowland and hills; peaks stay rock and snow.
+// Feature files (in scripts/) and what they produce (in public/terrain/):
+//   third-age-features.json  -> third-age-generated.png (+ -colours.png)
+//   second-age-features.json -> second-age-generated.png (+ -colours.png)
+// A features file can say "extends": "another-file.json" to start from that
+// file's features and only list what's different (the Second Age file
+// extends the Third Age one and adds Númenor).
+//
+// Each map covers the whole world frame in src/mapFrame.js (4400 × 1600
+// miles) at 2 miles per pixel = 2200 × 800 pixels.
+//   …-generated.png          Height map. Greyscale: black = deep sea, white = highest peaks.
+//   …-generated-colours.png  Colour map: the ground colour of the land (grass,
+//                            forest, ash, sand…). The 3D terrain uses it for lowland
+//                            and hills; peaks stay rock and snow.
 // It always overwrites its own output files, but never touches third-age.png
 // (the name to use for a height map you draw yourself).
 //
 // For every pixel we work out the height step by step:
-//   1. Sea or land? (is the point inside the coastline shape?)
+//   1. Sea or land? (is the point inside any land outline?)
 //   2. Land gets gentle rolling lowland, sloping down to sea level at the coast.
 //   3. Mountain ranges add a ridge that's highest along their line.
 //   4. Hills add a rounded bump (or a cone, for Mount Doom).
-//   5. Lakes and the river are carved down to just below sea level.
+//   5. Lakes and rivers are carved down to just below sea level.
 // ---------------------------------------------------------------------------
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { PNG } from 'pngjs';
+import { MAP_MIN_X, MAP_MIN_Y, MAP_WIDTH, MAP_HEIGHT, SEA_LEVEL } from '../src/mapFrame.js';
 
-const FEATURES_FILE = path.resolve('scripts/third-age-features.json');
-const OUTPUT = path.resolve('public/terrain/third-age-generated.png');
-const COLOUR_OUTPUT = path.resolve('public/terrain/third-age-generated-colours.png');
+// Which feature files to build, and the file name each one's maps get.
+const MAPS = [
+  { features: 'third-age-features.json', output: 'third-age-generated' },
+  { features: 'second-age-features.json', output: 'second-age-generated' },
+];
 
-const MAP_WIDTH = 2000; // miles – must match src/terrain.js
-const MAP_HEIGHT = 1600;
-const WIDTH = 1000; // pixels
-const HEIGHT = 800;
-const SEA_LEVEL = 0.1; // must match src/terrain.js
+const MILES_PER_PIXEL = 2;
+const WIDTH = MAP_WIDTH / MILES_PER_PIXEL; // 2200 pixels
+const HEIGHT = MAP_HEIGHT / MILES_PER_PIXEL; // 800 pixels
 const SEED = 7;
 
-const features = JSON.parse(fs.readFileSync(FEATURES_FILE, 'utf8'));
+// Read a features file. If it "extends" another, start with that file's
+// features and add this file's on top (lists are joined together).
+function loadFeatures(fileName) {
+  const own = JSON.parse(fs.readFileSync(path.resolve('scripts', fileName), 'utf8'));
+  if (!own.extends) return own;
+  const base = loadFeatures(own.extends);
+  const merged = { ...base, ...own };
+  for (const key of ['lands', 'ranges', 'hills', 'rivers', 'lakes', 'regions']) {
+    merged[key] = [...(base[key] ?? []), ...(own[key] ?? [])];
+  }
+  return merged;
+}
+
+// The features currently being drawn (set by buildMap() for each file).
+let features, lands, defaultColour, regions;
 
 // --- Noise helpers (same idea as before: repeatable random bumpiness) ----------
 
@@ -104,17 +125,19 @@ function insideShape(x, y, points) {
   return inside;
 }
 
-// The coastline as a closed loop (last point joins back to the first).
-const coast = features.coastline.points;
-const coastLoop = [...coast, coast[0]];
-
 // --- The height of one spot on the map ---------------------------------------------
 
 function heightAt(x, y) {
-  const coastDistance = distanceToLine(x, y, coastLoop);
+  // Distance to the nearest coast of any land, and whether we're on land.
+  let coastDistance = Infinity;
+  let onLand = false;
+  for (const land of lands) {
+    coastDistance = Math.min(coastDistance, distanceToLine(x, y, land.loop));
+    if (insideShape(x, y, land.points)) onLand = true;
+  }
 
   // 1. Sea: gets deeper the further from the shore, down to about 60 miles out.
-  if (!insideShape(x, y, coast)) {
+  if (!onLand) {
     const depth = Math.min(coastDistance / 60, 1);
     return SEA_LEVEL - 0.015 - depth * 0.07 + (noise(x / 50, y / 50) - 0.5) * 0.01;
   }
@@ -178,8 +201,6 @@ function heightAt(x, y) {
 
 // "#6f9a4c" -> [111, 154, 76]
 const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-const defaultColour = hexToRgb(features.defaultLandColour);
-const regions = features.regions.map((r) => ({ ...r, rgb: hexToRgb(r.colour) }));
 
 // How far (miles) a point is INSIDE a region: positive inside, negative
 // outside, 0 on the border.
@@ -210,32 +231,44 @@ function colourAt(x, y) {
   return rgb;
 }
 
-// --- Draw every pixel of both images ---------------------------------------------------
+// --- Draw every pixel of both images, for each Age ------------------------------------
 
-console.log('Generating height map and colour map… (takes a few seconds)');
-const heightPng = new PNG({ width: WIDTH, height: HEIGHT });
-const colourPng = new PNG({ width: WIDTH, height: HEIGHT });
-for (let py = 0; py < HEIGHT; py++) {
-  for (let px = 0; px < WIDTH; px++) {
-    // The middle of this pixel, in map miles.
-    const x = ((px + 0.5) / WIDTH) * MAP_WIDTH;
-    const y = ((py + 0.5) / HEIGHT) * MAP_HEIGHT;
-    const i = (py * WIDTH + px) * 4; // each pixel = 4 numbers: red, green, blue, alpha
+function buildMap({ features: fileName, output }) {
+  features = loadFeatures(fileName);
+  // Each land outline as a closed loop (last point joins back to the first).
+  lands = features.lands.map((land) => ({ ...land, loop: [...land.points, land.points[0]] }));
+  defaultColour = hexToRgb(features.defaultLandColour);
+  regions = features.regions.map((r) => ({ ...r, rgb: hexToRgb(r.colour) }));
 
-    const grey = Math.round(Math.min(1, Math.max(0, heightAt(x, y))) * 255);
-    heightPng.data[i] = heightPng.data[i + 1] = heightPng.data[i + 2] = grey;
-    heightPng.data[i + 3] = 255;
+  console.log(`Generating ${output} from ${fileName}… (takes a few seconds)`);
+  const heightPng = new PNG({ width: WIDTH, height: HEIGHT });
+  const colourPng = new PNG({ width: WIDTH, height: HEIGHT });
+  for (let py = 0; py < HEIGHT; py++) {
+    for (let px = 0; px < WIDTH; px++) {
+      // The middle of this pixel, in map miles.
+      const x = MAP_MIN_X + (px + 0.5) * MILES_PER_PIXEL;
+      const y = MAP_MIN_Y + (py + 0.5) * MILES_PER_PIXEL;
+      const i = (py * WIDTH + px) * 4; // each pixel = 4 numbers: red, green, blue, alpha
 
-    const [r, g, b] = colourAt(x, y);
-    colourPng.data[i] = Math.round(Math.min(255, r));
-    colourPng.data[i + 1] = Math.round(Math.min(255, g));
-    colourPng.data[i + 2] = Math.round(Math.min(255, b));
-    colourPng.data[i + 3] = 255;
+      const grey = Math.round(Math.min(1, Math.max(0, heightAt(x, y))) * 255);
+      heightPng.data[i] = heightPng.data[i + 1] = heightPng.data[i + 2] = grey;
+      heightPng.data[i + 3] = 255;
+
+      const [r, g, b] = colourAt(x, y);
+      colourPng.data[i] = Math.round(Math.min(255, r));
+      colourPng.data[i + 1] = Math.round(Math.min(255, g));
+      colourPng.data[i + 2] = Math.round(Math.min(255, b));
+      colourPng.data[i + 3] = 255;
+    }
   }
+
+  const heightFile = path.resolve('public/terrain', `${output}.png`);
+  const colourFile = path.resolve('public/terrain', `${output}-colours.png`);
+  fs.mkdirSync(path.dirname(heightFile), { recursive: true }); // create the folder if missing
+  fs.writeFileSync(heightFile, PNG.sync.write(heightPng));
+  fs.writeFileSync(colourFile, PNG.sync.write(colourPng));
+  console.log(`  wrote ${heightFile}`);
+  console.log(`  wrote ${colourFile}`);
 }
 
-fs.mkdirSync(path.dirname(OUTPUT), { recursive: true }); // create the folder if missing
-fs.writeFileSync(OUTPUT, PNG.sync.write(heightPng));
-fs.writeFileSync(COLOUR_OUTPUT, PNG.sync.write(colourPng));
-console.log(`Wrote ${OUTPUT}`);
-console.log(`Wrote ${COLOUR_OUTPUT}`);
+for (const map of MAPS) buildMap(map);

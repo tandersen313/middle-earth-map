@@ -9,18 +9,20 @@
 //   5. set up the timeline slider (timeline.js), which runs through every Age
 //   6. start drawing
 //
-// When the timeline crosses into a different Age, showTerrainFor() swaps in
-// that Age's map, and the pins and paths are re-seated on the new land.
+// eras.json lists which map to show from which date (e.g. the Second Age map
+// with Númenor from SA 1, then the Third Age map from the Downfall in
+// SA 3319). When the timeline crosses one of those dates, showTerrainFor()
+// swaps the map in, and the pins and paths are re-seated on the new land.
 // ---------------------------------------------------------------------------
 
 import './style.css';
 import { createScene } from './scene.js';
 import { createClickHandler } from './clicks.js';
-import { createTerrain } from './terrain.js';
+import { createTerrain, mapToWorld } from './terrain.js';
 import { createMarkers } from './markers.js';
 import { createJourneys } from './journeys.js';
 import { createTimeline } from './timeline.js';
-import { setEras, eraAt, parseDate } from './dates.js';
+import { setEras, parseDate } from './dates.js';
 
 // Files in the public/ folder are served from the site root, so
 // public/data/places.json is available at /data/places.json.
@@ -32,50 +34,52 @@ const JOURNEYS_FILE = '/data/journeys.json';
 // the whole of Frodo's journey are visible.
 const START_DATE = 'TA 3019-07-01';
 
-// The Age whose map is shown for Ages that don't have their own map yet.
-const FALLBACK_ERA = 'third-age';
+// The map shown for periods that don't have a map of their own yet.
+const FALLBACK_MAP = 'third-age';
+
+// Where the camera starts looking: the middle of Middle-earth (map miles).
+const START_VIEW = { x: 1000, y: 800 };
 
 const statusBox = document.getElementById('status');
 const noticeBox = document.getElementById('terrain-notice');
 
 async function init() {
-  const { scene, camera, renderer, start, onFrame, flyTo } = createScene(
+  const { scene, camera, renderer, start, onFrame, flyTo, jumpTo } = createScene(
     document.getElementById('app'),
   );
+  jumpTo(mapToWorld(START_VIEW.x, START_VIEW.y));
   const clicks = createClickHandler(renderer, camera);
 
-  const { eras } = await loadJson(ERAS_FILE);
+  const { eras, maps } = await loadJson(ERAS_FILE);
   const { places } = await loadJson(PLACES_FILE);
   const { journeys } = await loadJson(JOURNEYS_FILE);
 
   // Lay the Ages end to end on the timeline (see dates.js).
   const ages = setEras(eras);
-  const fallback = ages.find((a) => a.id === FALLBACK_ERA);
   const startTime = parseDate(START_DATE);
 
-  // --- Terrain for each Age -------------------------------------------------------
-  // Which map files to use for an Age: its own, or the fallback's if it
-  // doesn't have one yet.
-  const mapFilesFor = (age) =>
-    age.terrain
-      ? { terrain: age.terrain, colours: age.colours }
-      : { terrain: fallback.terrain, colours: fallback.colours };
+  // --- Which map to show when ------------------------------------------------------
+  // Each map is shown from its "from" date until the next map's.
+  const timedMaps = maps.map((m) => ({ ...m, fromTime: parseDate(m.from) }));
+  const fallback = timedMaps.find((m) => m.id === FALLBACK_MAP);
+  const mapAt = (time) => timedMaps.filter((m) => m.fromTime <= time).pop() ?? timedMaps[0];
+  // The files to load for a map: its own, or the fallback's if it has none yet.
+  const mapFilesFor = (map) => (map.terrain ? map : fallback);
 
-  let terrain = await loadTerrain(mapFilesFor(eraAt(startTime)));
-  let terrainKey = terrainKeyFor(mapFilesFor(eraAt(startTime)));
+  let terrain = await loadTerrain(mapFilesFor(mapAt(startTime)));
+  let terrainKey = terrainKeyFor(mapFilesFor(mapAt(startTime)));
   scene.add(terrain.group);
 
-  // Called whenever time changes. Usually the Age hasn't changed and this
-  // does nothing; when it has, it loads the new Age's map (if different)
-  // and swaps it in.
+  // Called whenever time changes. Usually the map hasn't changed and this
+  // does nothing; when it has, it loads the new map and swaps it in.
   async function showTerrainFor(time) {
-    const age = eraAt(time);
+    const map = mapAt(time);
 
     // Tell the viewer when they're looking at a borrowed map.
-    noticeBox.classList.toggle('hidden', Boolean(age.terrain));
-    noticeBox.textContent = `No ${age.name} map yet – showing the ${fallback.name} land`;
+    noticeBox.classList.toggle('hidden', Boolean(map.terrain));
+    noticeBox.textContent = `No map of ${map.name} yet – showing ${fallback.name} land`;
 
-    const files = mapFilesFor(age);
+    const files = mapFilesFor(map);
     const key = terrainKeyFor(files);
     if (key === terrainKey) return; // same map as now – nothing to do
     terrainKey = key; // claim it now, so moving the slider again doesn't start a second load
