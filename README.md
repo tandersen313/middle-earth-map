@@ -39,6 +39,16 @@ edit that file and run:
 npm run heightmap
 ```
 
+### Colour map
+
+The same command also writes `third-age-generated-colours.png`, a **colour map**
+giving the ground colour of the land: ash for Mordor, dark green for Mirkwood,
+gold for Lórien, and so on. The regions are in the `regions` list in the
+features file. The 3D terrain uses the colour map fully on lowland, partly on
+mountainsides, and not at all on snowy peaks or beaches. You can also paint
+your own colour map in GIMP (same 5:4 shape) and name it in `eras.json` under
+`"colours"`.
+
 **To use a height map you draw yourself**, save it as `public/terrain/third-age.png`
 and change the Third Age's `"terrain"` in `public/data/eras.json` to
 `"third-age.png"`. The generator only ever writes `third-age-generated.png`, so

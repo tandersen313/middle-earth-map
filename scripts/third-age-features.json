@@ -4,7 +4,29 @@
     "All positions are in miles on the 2000 x 1600 mile map: x = east of the west edge, y = south of the north edge.",
     "Positions are rough estimates from distances and directions described in The Lord of the Rings, Unfinished Tales and The Atlas of Middle-earth (e.g. Rivendell lies in the western foothills of the Misty Mountains; Minas Tirith is at the eastern end of the White Mountains, a few miles west of the Anduin). Nothing is traced from any published map.",
     "Heights are 0..1 (1 = pure white = tallest). 'width' is roughly how far in miles the mountains spread either side of the line.",
-    "coastline: the outline of the land, in order. Points outside the 0..2000 / 0..1600 frame just close the shape off-map."
+    "coastline: the outline of the land, in order. Points outside the 0..2000 / 0..1600 frame just close the shape off-map.",
+    "regions: ground colours for the colour map. Each is either a shape ('points') or an oval ('x', 'y', 'radiusX', 'radiusY'). 'edge' = how many miles the colour fades over at the border. Later regions are painted on top of earlier ones."
+  ],
+
+  "defaultLandColour": "#6f9a4c",
+
+  "regions": [
+    { "name": "Forodwaith (northern waste)", "colour": "#bfc6bd", "edge": 70, "points": [[-100, -100], [2100, -100], [2100, 100], [1000, 85], [-100, 140]], "source": "LotR Appendix A I (iii) – cold northern lands" },
+    { "name": "Harad (southern desert)", "colour": "#c8b27a", "edge": 90, "points": [[1290, 1470], [2100, 1360], [2100, 1700], [1290, 1700]], "source": "LotR Appendix A; Atlas of Middle-earth" },
+    { "name": "Rhûn (eastern steppe)", "colour": "#9c9a60", "edge": 90, "points": [[1600, 480], [2100, 430], [2100, 960], [1820, 950], [1600, 800]], "source": "LotR Appendix A" },
+    { "name": "The Shire", "colour": "#74a84a", "edge": 30, "x": 515, "y": 470, "radiusX": 60, "radiusY": 45, "source": "LotR Prologue – fertile farmland" },
+    { "name": "Old Forest", "colour": "#2f4f2a", "edge": 10, "x": 598, "y": 486, "radiusX": 16, "radiusY": 13, "source": "FotR Book I ch. 6" },
+    { "name": "Rohan (the Riddermark)", "colour": "#a3ac5c", "edge": 50, "points": [[960, 1000], [1180, 975], [1235, 1075], [1000, 1100], [935, 1075]], "source": "TTT Book III ch. 2 – wide grasslands" },
+    { "name": "Brown Lands", "colour": "#8a7350", "edge": 40, "points": [[1120, 800], [1300, 790], [1320, 890], [1210, 895]], "source": "FotR Book II ch. 9 – withered, treeless land" },
+    { "name": "Dagorlad (Battle Plain)", "colour": "#8a7d62", "edge": 30, "x": 1320, "y": 948, "radiusX": 42, "radiusY": 25, "source": "TTT Book IV ch. 2" },
+    { "name": "Dead Marshes", "colour": "#5d6340", "edge": 15, "x": 1268, "y": 970, "radiusX": 30, "radiusY": 18, "source": "TTT Book IV ch. 2" },
+    { "name": "Mirkwood", "colour": "#2b4524", "edge": 25, "points": [[1160, 215], [1250, 195], [1360, 205], [1405, 260], [1395, 380], [1430, 470], [1415, 580], [1435, 690], [1330, 708], [1230, 695], [1190, 620], [1205, 520], [1170, 430], [1182, 320]], "source": "The Hobbit; LotR Appendix A" },
+    { "name": "Fangorn Forest", "colour": "#2f4f2a", "edge": 15, "x": 980, "y": 940, "radiusX": 42, "radiusY": 36, "source": "TTT Book III ch. 4" },
+    { "name": "Lothlórien", "colour": "#bfa640", "edge": 12, "x": 1065, "y": 765, "radiusX": 30, "radiusY": 24, "source": "FotR Book II ch. 6 – golden mallorn trees" },
+    { "name": "Ithilien", "colour": "#4f8a3a", "edge": 20, "points": [[1300, 1025], [1335, 1025], [1335, 1250], [1305, 1250]], "source": "TTT Book IV ch. 4 – green, wooded land" },
+    { "name": "Mordor", "colour": "#5a4a3e", "edge": 25, "points": [[1350, 985], [1795, 985], [1765, 1245], [1360, 1258]], "source": "RotK Book VI ch. 2" },
+    { "name": "Nurn (southern Mordor)", "colour": "#6e6a46", "edge": 40, "x": 1640, "y": 1185, "radiusX": 140, "radiusY": 50, "source": "RotK Book VI ch. 2 – slave-farmed fields" },
+    { "name": "Gorgoroth", "colour": "#3d3430", "edge": 30, "x": 1445, "y": 1080, "radiusX": 85, "radiusY": 60, "source": "RotK Book VI ch. 2–3 – the ash plain around Mount Doom" }
   ],
 
   "coastline": {

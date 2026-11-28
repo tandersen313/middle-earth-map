@@ -6,6 +6,9 @@
 //   2. Make a flat sheet the size of the map, cut into a fine grid of points.
 //   3. Push each grid point upward by the brightness at that spot in the image.
 //   4. Colour each point by its height (sea floor, sand, grass, rock, snow).
+//      If there's a colour map (a second image giving the ground colour –
+//      ash for Mordor, dark green for Mirkwood…), blend that in: fully on
+//      lowland, partly on hills and mountainsides, not at all on snow.
 //   5. Add a flat, slightly see-through blue sheet at sea level for the water.
 //
 // MAP COORDINATES (used by places.json later):
@@ -48,11 +51,13 @@ const COLOUR_BANDS = [
 ];
 
 // ---------------------------------------------------------------------------
-// Main function: build the terrain from an image file.
+// Main function: build the terrain from a height map image, plus an optional
+// colour map image (same 5:4 shape; any resolution).
 // Returns an object with the 3D group to add to the scene, plus helpers.
 // ---------------------------------------------------------------------------
-export async function createTerrain(imageUrl) {
-  const heightField = await loadHeightField(imageUrl);
+export async function createTerrain(heightUrl, colourUrl = null) {
+  const heightField = await loadImageField(heightUrl, 1, 'height map');
+  const colourField = colourUrl ? await loadImageField(colourUrl, 3, 'colour map') : null;
 
   // A flat sheet MAP_WIDTH × MAP_HEIGHT miles, divided into a grid.
   const geometry = new THREE.PlaneGeometry(MAP_WIDTH, MAP_HEIGHT, GRID_X, GRID_Y);
@@ -63,16 +68,32 @@ export async function createTerrain(imageUrl) {
   const positions = geometry.attributes.position; // every grid point's x, y, z
   const colours = new Float32Array(positions.count * 3); // r, g, b per point
   const colour = new THREE.Color();
+  const ground = new THREE.Color();
+  const { smoothstep } = THREE.MathUtils; // 0 below min, 1 above max, smooth between
 
   for (let i = 0; i < positions.count; i++) {
     // Convert this grid point's 3D position back into map miles.
     const mapX = positions.getX(i) + MAP_WIDTH / 2;
     const mapY = positions.getZ(i) + MAP_HEIGHT / 2;
 
-    const h = sampleHeight(heightField, mapX, mapY); // 0..1
+    const h = sampleField(heightField, mapX, mapY)[0]; // 0..1
     positions.setY(i, h * MAX_HEIGHT); // raise the point
 
     colourForHeight(h, colour);
+
+    // Blend in the colour map on land.
+    if (colourField && h > SEA_LEVEL) {
+      const [r, g, b] = sampleField(colourField, mapX, mapY);
+      // Image colours are "sRGB"; telling Three.js so keeps them looking the
+      // same in 3D as they do in an image viewer.
+      ground.setRGB(r, g, b, THREE.SRGBColorSpace);
+      const amount =
+        smoothstep(h, SEA_LEVEL + 0.005, SEA_LEVEL + 0.03) * // let the beach stay sandy
+        (1 - 0.75 * smoothstep(h, 0.35, 0.6)) * // mostly rock colour up high…
+        (1 - smoothstep(h, 0.7, 0.8)); // …and pure snow on the peaks
+      colour.lerp(ground, amount);
+    }
+
     colours[i * 3] = colour.r;
     colours[i * 3 + 1] = colour.g;
     colours[i * 3 + 2] = colour.b;
@@ -111,7 +132,7 @@ export async function createTerrain(imageUrl) {
     land, // used later for detecting mouse clicks on the ground
     // Height (in world units) of the ground at a map position. Used later to
     // stand markers and journey paths on top of the land.
-    getHeightAt: (mapX, mapY) => sampleHeight(heightField, mapX, mapY) * MAX_HEIGHT,
+    getHeightAt: (mapX, mapY) => sampleField(heightField, mapX, mapY)[0] * MAX_HEIGHT,
   };
 }
 
@@ -126,17 +147,19 @@ export function mapToWorld(mapX, mapY, height = 0) {
 // Helpers
 // ---------------------------------------------------------------------------
 
-// Load the image and read every pixel's brightness into a list of numbers.
+// Load an image and read its pixels into a list of numbers (0..1).
+//   channels = 1: one brightness value per pixel (for height maps)
+//   channels = 3: red, green, blue per pixel (for colour maps)
 // Browsers can't read pixels from an image directly, so we draw it onto an
 // invisible <canvas> first and read the pixels back from that.
-async function loadHeightField(url) {
+async function loadImageField(url, channels, description) {
   const img = new Image();
   img.src = url;
   try {
     await img.decode(); // wait until the image has fully loaded
   } catch {
     throw new Error(
-      `Could not load the height map "${url}". Check the file exists in public/terrain/ ` +
+      `Could not load the ${description} "${url}". Check the file exists in public/terrain/ ` +
         `and that public/data/eras.json names it correctly (run "npm run heightmap" to regenerate it).`,
     );
   }
@@ -148,19 +171,28 @@ async function loadHeightField(url) {
   ctx.drawImage(img, 0, 0);
   const pixels = ctx.getImageData(0, 0, img.width, img.height).data; // r,g,b,a,r,g,b,a…
 
-  // Keep one brightness value (0..1) per pixel. For a greyscale image red,
-  // green and blue are equal, so we just average them in case they aren't.
-  const values = new Float32Array(img.width * img.height);
-  for (let i = 0; i < values.length; i++) {
-    values[i] = (pixels[i * 4] + pixels[i * 4 + 1] + pixels[i * 4 + 2]) / (3 * 255);
+  const count = img.width * img.height;
+  const values = new Float32Array(count * channels);
+  for (let i = 0; i < count; i++) {
+    const [r, g, b] = [pixels[i * 4], pixels[i * 4 + 1], pixels[i * 4 + 2]];
+    if (channels === 1) {
+      // Brightness. For a greyscale image red, green and blue are equal, so
+      // we just average them in case they aren't.
+      values[i] = (r + g + b) / (3 * 255);
+    } else {
+      values[i * 3] = r / 255;
+      values[i * 3 + 1] = g / 255;
+      values[i * 3 + 2] = b / 255;
+    }
   }
-  return { values, width: img.width, height: img.height };
+  return { values, channels, width: img.width, height: img.height };
 }
 
-// Brightness (0..1) at a map position in miles. If the position falls
+// The value(s) of an image field at a map position in miles: [brightness]
+// for a height map, [r, g, b] for a colour map. If the position falls
 // between pixels, blend the four nearest pixels ("bilinear sampling") so the
-// ground doesn't look like stair steps.
-function sampleHeight(field, mapX, mapY) {
+// result doesn't look like stair steps.
+function sampleField(field, mapX, mapY) {
   // Map miles -> pixel position, kept inside the image edges.
   const px = clamp((mapX / MAP_WIDTH) * (field.width - 1), 0, field.width - 1);
   const py = clamp((mapY / MAP_HEIGHT) * (field.height - 1), 0, field.height - 1);
@@ -170,10 +202,14 @@ function sampleHeight(field, mapX, mapY) {
   const y1 = Math.min(y0 + 1, field.height - 1);
   const fx = px - x0, fy = py - y0;
 
-  const at = (x, y) => field.values[y * field.width + x];
-  const top = at(x0, y0) * (1 - fx) + at(x1, y0) * fx;
-  const bottom = at(x0, y1) * (1 - fx) + at(x1, y1) * fx;
-  return top * (1 - fy) + bottom * fy;
+  const result = [];
+  for (let c = 0; c < field.channels; c++) {
+    const at = (x, y) => field.values[(y * field.width + x) * field.channels + c];
+    const top = at(x0, y0) * (1 - fx) + at(x1, y0) * fx;
+    const bottom = at(x0, y1) * (1 - fx) + at(x1, y1) * fx;
+    result.push(top * (1 - fy) + bottom * fy);
+  }
+  return result;
 }
 
 // Pick a colour for a height by blending between the two nearest bands.

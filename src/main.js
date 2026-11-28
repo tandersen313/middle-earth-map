@@ -46,8 +46,11 @@ async function init() {
   const era = eras.find((e) => e.id === CURRENT_ERA);
   if (!era) throw new Error(`eras.json has no era with id "${CURRENT_ERA}".`);
 
-  // eras.json says which height map belongs to this era.
-  const terrain = await createTerrain(`/terrain/${era.terrain}`);
+  // eras.json says which height map (and optional colour map) belongs to this era.
+  const terrain = await createTerrain(
+    `/terrain/${era.terrain}`,
+    era.colours ? `/terrain/${era.colours}` : null,
+  );
   scene.add(terrain.group);
 
   // Journeys first, so the markers can ask which journeys stop at each place.

@@ -1,17 +1,21 @@
 // ---------------------------------------------------------------------------
 // make-heightmap.js
 //
-// Builds a rough Third Age Middle-earth height map from the feature list in
-// scripts/third-age-features.json (coastline, mountain ranges, hills, the
-// Anduin, lakes). Edit that file and run this again to reshape the land.
+// Builds a rough Third Age Middle-earth height map AND colour map from the
+// feature list in scripts/third-age-features.json (coastline, mountain
+// ranges, hills, the Anduin, lakes, coloured regions). Edit that file and
+// run this again to reshape or recolour the land.
 //
 // Run it with:   npm run heightmap
 //
-// Output: public/terrain/third-age-generated.png
-//   • Greyscale: black = deep sea, white = highest peaks.
-//   • 1000 × 800 pixels = 2 miles per pixel over the 2000 × 1600 mile map.
-//   • It always overwrites its own output file, but never touches
-//     third-age.png (the name to use for a height map you draw yourself).
+// Output (both 1000 × 800 pixels = 2 miles per pixel):
+//   public/terrain/third-age-generated.png
+//     Height map. Greyscale: black = deep sea, white = highest peaks.
+//   public/terrain/third-age-generated-colours.png
+//     Colour map: the ground colour of the land (grass, forest, ash, sand…).
+//     The 3D terrain uses it for lowland and hills; peaks stay rock and snow.
+// It always overwrites its own output files, but never touches third-age.png
+// (the name to use for a height map you draw yourself).
 //
 // For every pixel we work out the height step by step:
 //   1. Sea or land? (is the point inside the coastline shape?)
@@ -27,6 +31,7 @@ import { PNG } from 'pngjs';
 
 const FEATURES_FILE = path.resolve('scripts/third-age-features.json');
 const OUTPUT = path.resolve('public/terrain/third-age-generated.png');
+const COLOUR_OUTPUT = path.resolve('public/terrain/third-age-generated-colours.png');
 
 const MAP_WIDTH = 2000; // miles – must match src/terrain.js
 const MAP_HEIGHT = 1600;
@@ -165,22 +170,68 @@ function heightAt(x, y) {
   return h;
 }
 
-// --- Draw every pixel ----------------------------------------------------------------
+// --- The ground colour of one spot on the map ----------------------------------------
 
-console.log('Generating height map… (takes a few seconds)');
-const png = new PNG({ width: WIDTH, height: HEIGHT });
+// "#6f9a4c" -> [111, 154, 76]
+const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const defaultColour = hexToRgb(features.defaultLandColour);
+const regions = features.regions.map((r) => ({ ...r, rgb: hexToRgb(r.colour) }));
+
+// How far (miles) a point is INSIDE a region: positive inside, negative
+// outside, 0 on the border.
+function insideDistance(x, y, region) {
+  if (region.points) {
+    const d = distanceToLine(x, y, [...region.points, region.points[0]]);
+    return insideShape(x, y, region.points) ? d : -d;
+  }
+  // Oval: e < 1 inside. (1 - e) × size is a good-enough distance estimate.
+  const e = Math.hypot((x - region.x) / region.radiusX, (y - region.y) / region.radiusY);
+  return (1 - e) * Math.min(region.radiusX, region.radiusY);
+}
+
+function colourAt(x, y) {
+  // Start with the default grass, slightly varied so it isn't flat paint.
+  const shade = 0.9 + 0.2 * fractalNoise(x / 60 + 300, y / 60, 3);
+  let rgb = defaultColour.map((c) => c * shade);
+
+  // Wobble the borders a little so regions don't look cut out with scissors.
+  const wobble = (noise(x / 30 + 500, y / 30) - 0.5) * 20;
+
+  // Paint each region on top, fading in across its `edge` width.
+  for (const region of regions) {
+    const d = insideDistance(x, y, region) + wobble;
+    const amount = smoothstep(-region.edge / 2, region.edge / 2, d); // 0 outside .. 1 inside
+    if (amount > 0) rgb = rgb.map((c, i) => c + (region.rgb[i] * shade - c) * amount);
+  }
+  return rgb;
+}
+
+// --- Draw every pixel of both images ---------------------------------------------------
+
+console.log('Generating height map and colour map… (takes a few seconds)');
+const heightPng = new PNG({ width: WIDTH, height: HEIGHT });
+const colourPng = new PNG({ width: WIDTH, height: HEIGHT });
 for (let py = 0; py < HEIGHT; py++) {
   for (let px = 0; px < WIDTH; px++) {
     // The middle of this pixel, in map miles.
     const x = ((px + 0.5) / WIDTH) * MAP_WIDTH;
     const y = ((py + 0.5) / HEIGHT) * MAP_HEIGHT;
+    const i = (py * WIDTH + px) * 4; // each pixel = 4 numbers: red, green, blue, alpha
+
     const grey = Math.round(Math.min(1, Math.max(0, heightAt(x, y))) * 255);
-    const i = (py * WIDTH + px) * 4;
-    png.data[i] = png.data[i + 1] = png.data[i + 2] = grey;
-    png.data[i + 3] = 255;
+    heightPng.data[i] = heightPng.data[i + 1] = heightPng.data[i + 2] = grey;
+    heightPng.data[i + 3] = 255;
+
+    const [r, g, b] = colourAt(x, y);
+    colourPng.data[i] = Math.round(Math.min(255, r));
+    colourPng.data[i + 1] = Math.round(Math.min(255, g));
+    colourPng.data[i + 2] = Math.round(Math.min(255, b));
+    colourPng.data[i + 3] = 255;
   }
 }
 
 fs.mkdirSync(path.dirname(OUTPUT), { recursive: true }); // create the folder if missing
-fs.writeFileSync(OUTPUT, PNG.sync.write(png));
+fs.writeFileSync(OUTPUT, PNG.sync.write(heightPng));
+fs.writeFileSync(COLOUR_OUTPUT, PNG.sync.write(colourPng));
 console.log(`Wrote ${OUTPUT}`);
+console.log(`Wrote ${COLOUR_OUTPUT}`);
