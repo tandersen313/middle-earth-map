@@ -11,6 +11,9 @@
 //      lowland, partly on hills and mountainsides, not at all on snow.
 //   5. Add a flat, slightly see-through blue sheet at sea level for the water.
 //
+// Both the land and the sea use bendMaterial() from globe.js, so they curve
+// into a globe after the Downfall of Númenor.
+//
 // MAP COORDINATES (used by places.json and journeys.json):
 //   x = miles east, y = miles south – see src/mapFrame.js for the map's edges.
 // The functions mapToWorld() and getHeightAt() convert those into 3D positions.
@@ -20,6 +23,7 @@ import * as THREE from 'three';
 import {
   MAP_MIN_X, MAP_MIN_Y, MAP_WIDTH, MAP_HEIGHT, MAP_CENTRE_X, MAP_CENTRE_Y, SEA_LEVEL,
 } from './mapFrame.js';
+import { bendMaterial } from './globe.js';
 
 // The map's size and edges live in mapFrame.js. The height map image is
 // stretched to fit, so it can be any resolution – just keep the same shape
@@ -107,24 +111,28 @@ export async function createTerrain(heightUrl, colourUrl = null) {
   // We moved the points, so they must be recalculated for shading to work.
   geometry.computeVertexNormals();
 
-  const land = new THREE.Mesh(
-    geometry,
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }),
-  );
+  const landMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
+  bendMaterial(landMaterial);
+  const land = new THREE.Mesh(geometry, landMaterial);
+  // Three.js skips drawing things it thinks are off-screen, judging by their
+  // flat shape. Once bent, that guess is wrong, so always draw the land.
+  land.frustumCulled = false;
 
-  // The sea: a flat blue sheet at sea level, a little see-through so the
-  // shallows show the sandy colour underneath.
-  const water = new THREE.Mesh(
-    new THREE.PlaneGeometry(MAP_WIDTH * 1.5, MAP_HEIGHT * 1.5),
-    new THREE.MeshStandardMaterial({
-      color: 0x2f5f8a,
-      transparent: true,
-      opacity: 0.8,
-      roughness: 0.3,
-    }),
-  );
-  water.rotateX(-Math.PI / 2);
-  water.position.y = SEA_LEVEL * MAX_HEIGHT;
+  // The sea: a blue sheet at sea level, a little see-through so the shallows
+  // show the sandy colour underneath. It's cut into a grid (rather than one
+  // big rectangle) so it can curve when the world becomes round.
+  const waterGeometry = new THREE.PlaneGeometry(MAP_WIDTH * 1.5, MAP_HEIGHT * 1.5, 300, 120);
+  waterGeometry.rotateX(-Math.PI / 2);
+  waterGeometry.translate(0, SEA_LEVEL * MAX_HEIGHT, 0); // lift to sea level (bending needs the real height)
+  const waterMaterial = new THREE.MeshStandardMaterial({
+    color: 0x2f5f8a,
+    transparent: true,
+    opacity: 0.8,
+    roughness: 0.6, // not too shiny, so the sun doesn't glare off the sea
+  });
+  bendMaterial(waterMaterial);
+  const water = new THREE.Mesh(waterGeometry, waterMaterial);
+  water.frustumCulled = false;
 
   // Group them so the rest of the app can treat the terrain as one object.
   const group = new THREE.Group();

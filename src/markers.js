@@ -9,6 +9,9 @@
 // camera over to that place. Clicking empty ground closes the panel.
 //
 // setTime(time) shows only the places that exist at that time (timeline).
+// When the world bends into a globe (globe.js), every pin moves onto the
+// globe and stands straight up from its surface; pins on the far side of the
+// globe are hidden.
 // setTerrain(terrain) stands the pins on a new terrain when the Age changes.
 //
 // Pins keep roughly the same size on screen however far you zoom, by being
@@ -21,6 +24,7 @@ import { mapToWorld } from './terrain.js';
 import { showInfo, hideInfo } from './infoPanel.js';
 import { existsAt } from './timeline.js';
 import { parseDate } from './dates.js';
+import { bendPoint, upAt, facesCamera, onBendChange } from './globe.js';
 
 // Pin size relative to camera distance. Bigger number = bigger pins.
 const PIN_SCALE = 0.025;
@@ -36,6 +40,8 @@ stalkGeometry.translate(0, 0.5, 0); // move so the bottom sits at y = 0
 const headGeometry = new THREE.SphereGeometry(0.16, 16, 12);
 const stalkMaterial = new THREE.MeshStandardMaterial({ color: STALK_COLOUR });
 
+const UP = new THREE.Vector3(0, 1, 0); // "up" on the flat map
+
 // getExtraInfo(placeId) is optional: it returns extra panel sections for a
 // place (main.js uses it to list journey stops that happen there).
 export function createMarkers({ places, terrain, scene, camera, clicks, onFrame, flyTo, getExtraInfo }) {
@@ -50,8 +56,10 @@ export function createMarkers({ places, terrain, scene, camera, clicks, onFrame,
     const groundHeight = terrain.getHeightAt(place.x, place.y);
 
     // The pin is a "group" so stalk, head and label move and scale together.
+    // `flat` is where the pin stands on the flat map; bendPin() works out where
+    // it is now (the same place while flat, moved onto the globe when round).
     const pin = new THREE.Group();
-    pin.position.copy(mapToWorld(place.x, place.y, groundHeight));
+    const flat = mapToWorld(place.x, place.y, groundHeight);
 
     const stalk = new THREE.Mesh(stalkGeometry, stalkMaterial);
     // Each head gets its own material so we can recolour just the selected one.
@@ -70,7 +78,8 @@ export function createMarkers({ places, terrain, scene, camera, clicks, onFrame,
 
     scene.add(pin);
 
-    const marker = { place, pin, head, labelDiv, startTime, endTime };
+    const marker = { place, pin, head, labelDiv, startTime, endTime, flat, exists: true };
+    bendPin(marker);
     labelDiv.addEventListener('click', () => select(marker)); // clicking the label
     clicks.register(pin, () => select(marker)); // clicking the 3D pin
     markers.push(marker);
@@ -106,9 +115,23 @@ export function createMarkers({ places, terrain, scene, camera, clicks, onFrame,
     flyTo(marker.pin.position);
   }
 
-  // --- Every frame: resize pins to stay the same size on screen -----------------------
+  // --- Putting a pin where it belongs for the current bend -------------------------------
+  function bendPin(marker) {
+    marker.pin.position.copy(bendPoint(marker.flat));
+    // Tilt the pin so it stands straight out from the ground (on the globe,
+    // "up" is away from the globe's centre).
+    marker.pin.quaternion.setFromUnitVectors(UP, upAt(marker.flat));
+  }
+  onBendChange(() => markers.forEach(bendPin));
+
+  // --- Every frame -----------------------------------------------------------------------
   onFrame(() => {
-    for (const { pin } of markers) {
+    for (const marker of markers) {
+      const { pin } = marker;
+      // Show the pin if the place exists now AND (on the globe) it's on the
+      // side facing us.
+      pin.visible = marker.exists && facesCamera(pin.position, camera);
+      // Resize it to stay the same size on screen.
       pin.scale.setScalar(camera.position.distanceTo(pin.position) * PIN_SCALE);
     }
   });
@@ -119,18 +142,20 @@ export function createMarkers({ places, terrain, scene, camera, clicks, onFrame,
   function setTime(time) {
     let shown = 0;
     for (const marker of markers) {
-      marker.pin.visible = existsAt(marker, time);
-      if (marker.pin.visible) shown++;
+      marker.exists = existsAt(marker, time);
+      marker.pin.visible = marker.exists; // updated again every frame (see above)
+      if (marker.exists) shown++;
     }
     // If the place whose info is open just vanished, close the panel too.
-    if (selected && !selected.pin.visible) hideInfo();
+    if (selected && !selected.exists) hideInfo();
     return shown;
   }
 
   // --- New terrain (a different Age): stand every pin on the new ground -----------
   function setTerrain(newTerrain) {
-    for (const { place, pin } of markers) {
-      pin.position.y = newTerrain.getHeightAt(place.x, place.y);
+    for (const marker of markers) {
+      marker.flat.y = newTerrain.getHeightAt(marker.place.x, marker.place.y);
+      bendPin(marker);
     }
   }
 

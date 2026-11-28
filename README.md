@@ -26,6 +26,12 @@ Stop the server with `Ctrl+C`.
 
 ## Moving around the map
 
+Before the Downfall of Númenor (SA 3319) the world is **flat**. From SA 3320
+onward it's a **globe**: when the timeline passes that date the map bends into a
+round world, and back again if you go earlier. See "The round world" below.
+
+On the flat map:
+
 | Do this | To |
 |---|---|
 | Drag | Move around the map |
@@ -35,8 +41,28 @@ Stop the server with `Ctrl+C`.
 | **Go to** buttons (top-left) | Fly to the whole world, Middle-earth, Beleriand, Númenor or Valinor. Beleriand, Númenor and Valinor also move the timeline to a time when they existed |
 | Click an Age in the strip under the slider | Jump the timeline into that Age |
 
+On the globe, **drag** or use the **arrow keys** to spin it, and **scroll** to zoom.
+North stays at the top. The Go to buttons and clicking a place swing the globe
+round to it.
+
 Control settings are in `src/scene.js`. The Go to list is `VIEWS` at the top of
 `src/main.js`.
+
+## The round world
+
+At the Downfall of Númenor the world was "made round" (*The Silmarillion*,
+"Akallabêth"). `src/globe.js` wraps the flat map onto a ball: one mile across the
+map equals one mile along the ball's surface, and the middle of Middle-earth
+touches the top of the ball, so Middle-earth itself hardly changes shape.
+
+- **Size and place:** Tolkien described Middle-earth as our own Earth long ago,
+  with Hobbiton at about Oxford's latitude (*Letters*, nos. 165, 211, 294). So
+  the ball is Earth-sized (radius 3,959 miles) with Middle-earth centred at about
+  47°N.
+- **What gets bent:** the land and sea (on the graphics card), and the pins,
+  journey paths and travellers. An ocean sphere fills in the rest of the globe.
+- **When:** `"roundWorld"` in `eras.json` (from SA 3320, the same moment the
+  post-Downfall map appears).
 
 ## Height maps
 
@@ -172,6 +198,7 @@ Age maps and is gone from SA 3320, after the Downfall of Númenor.
 | `src/clicks.js` | Works out what 3D object you clicked |
 | `src/infoPanel.js` | The info panel on the right |
 | `src/timeline.js` | The time slider and Play button; decides what exists when |
+| `src/globe.js` | Bends the flat world into a globe after the Downfall of Númenor |
 | `src/mapFrame.js` | The size and edges of the world map, shared by the app and the generator |
 | `src/dates.js` | Converts dates like `TA 3018-09-23` to timeline positions and back |
 | `public/terrain/` | Height map images |

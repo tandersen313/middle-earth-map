@@ -19,7 +19,8 @@
 //   • after it ends: the whole path and every stop
 //
 // setTerrain(terrain) re-lays every path over a new terrain when the Age
-// changes.
+// changes. When the world bends into a globe (globe.js), every path, stop
+// and traveller moves onto the globe with it.
 // ---------------------------------------------------------------------------
 
 import * as THREE from 'three';
@@ -30,6 +31,7 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { mapToWorld, MAX_HEIGHT, SEA_LEVEL } from './terrain.js';
 import { showInfo } from './infoPanel.js';
 import { parseDate, formatDate, formatYear } from './dates.js';
+import { bendPoint, onBendChange, facesCamera } from './globe.js';
 
 const LINE_WIDTH = 4; // in screen pixels
 const SAMPLE_EVERY = 4; // miles between height samples along the path
@@ -119,6 +121,7 @@ export function createJourneys({ journeys, places, terrain, scene, camera, click
     nameLabel.position.y = 0.9; // just above the ball (in ball-sized units)
     nameLabel.center.set(0.5, 1);
     traveller.add(nameLabel);
+    traveller.userData.label = nameLabel; // hidden on the far side of the globe
     group.add(traveller);
     scaledBalls.push({ ball: traveller, scale: TRAVELLER_SCALE });
 
@@ -179,22 +182,35 @@ export function createJourneys({ journeys, places, terrain, scene, camera, click
     addPoint(lastStop.x, lastStop.y);
     stopPointIndex.push(points.length - 1);
 
-    // Give the line its new shape. Line2 draws the line as separate segments
-    // (point 0→1, 1→2, …), and we can tell it to draw only the first N of
-    // them – that's how the path "grows" (see update()).
+    // These are positions on the FLAT map; drawRoute() bends them onto the
+    // globe when the world is round.
+    layer.points = points;
+    layer.stopPointIndex = stopPointIndex;
+    layer.flatStops = stops.map((stop) => mapToWorld(stop.x, stop.y, surfaceHeight(stop.x, stop.y) + LIFT));
+    drawRoute(layer);
+  }
+
+  // Give the line and stop balls their shape for the current bend.
+  function drawRoute(layer) {
+    // Line2 draws the line as separate segments (point 0→1, 1→2, …), and we
+    // can tell it to draw only the first N of them – that's how the path
+    // "grows" (see update()).
     const geometry = new LineGeometry();
-    geometry.setPositions(points.flatMap((p) => [p.x, p.y, p.z]));
+    geometry.setPositions(layer.points.flatMap((p) => bendPoint(p).toArray()));
     layer.line.geometry.dispose(); // free the old shape's memory
     layer.line.geometry = geometry;
     layer.geometry = geometry;
-    layer.points = points;
-    layer.stopPointIndex = stopPointIndex;
-
     // Stand each stop ball on the ground.
-    stops.forEach((stop, i) => {
-      layer.stopBalls[i].position.copy(mapToWorld(stop.x, stop.y, surfaceHeight(stop.x, stop.y) + LIFT));
-    });
+    layer.flatStops.forEach((flat, i) => layer.stopBalls[i].position.copy(bendPoint(flat)));
   }
+
+  // While the world bends (or unbends), redraw every journey to match.
+  onBendChange(() => {
+    for (const layer of layers) {
+      drawRoute(layer);
+      update(layer);
+    }
+  });
 
   // Called by main.js when the Age changes and a different terrain is shown.
   function setTerrain(newTerrain) {
@@ -230,7 +246,8 @@ export function createJourneys({ journeys, places, terrain, scene, camera, click
     if (!finished) {
       const i = Math.floor(progress);
       const next = Math.min(i + 1, layer.points.length - 1);
-      layer.traveller.position.lerpVectors(layer.points[i], layer.points[next], progress - i);
+      const flat = new THREE.Vector3().lerpVectors(layer.points[i], layer.points[next], progress - i);
+      layer.traveller.position.copy(bendPoint(flat));
     }
   }
 
@@ -261,6 +278,10 @@ export function createJourneys({ journeys, places, terrain, scene, camera, click
     // Keep stop balls and travellers the same size on screen as you zoom.
     for (const { ball, scale } of scaledBalls) {
       ball.scale.setScalar(camera.position.distanceTo(ball.position) * scale);
+    }
+    // Hide travellers' name labels when they're round the back of the globe.
+    for (const { traveller } of layers) {
+      traveller.userData.label.visible = facesCamera(traveller.position, camera);
     }
   });
 

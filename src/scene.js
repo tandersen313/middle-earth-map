@@ -19,9 +19,21 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { MAP_MIN_X, MAP_MAX_X, MAP_MIN_Y, MAP_MAX_Y, MAP_CENTRE_X, MAP_CENTRE_Y } from './mapFrame.js';
+import { GLOBE_CENTRE, GLOBE_RADIUS, GLOBE_NORTH, setBend } from './globe.js';
 
 // Sky colour, also used for the distance haze so far-off land fades into it.
 const SKY_COLOUR = 0x9ec5e8;
+// Background once the world is round: dark space around the globe.
+const SPACE_COLOUR = 0x0b1220;
+// How long the world takes to bend into a globe (or back), in seconds.
+const BEND_SECONDS = 2.5;
+// Where the camera looks when the world goes back to flat: the middle of Middle-earth.
+const FLAT_HOME = new THREE.Vector3(1000 - MAP_CENTRE_X, 0, 800 - MAP_CENTRE_Y);
+const FLAT_CAMERA_OFFSET = new THREE.Vector3(0, 1300, 1400);
+// How high above the globe the camera goes when the world becomes round.
+const GLOBE_VIEW_ALTITUDE = 7600;
+// How high above Middle-earth the camera starts if the app opens on the globe.
+const GLOBE_START_ALTITUDE = 2600;
 
 export function createScene(container) {
   // --- 1. Scene -------------------------------------------------------------
@@ -38,7 +50,7 @@ export function createScene(container) {
     50,
     window.innerWidth / window.innerHeight,
     1,
-    20000,
+    60000, // far enough to see the whole globe
   );
   // Start up high and to the south, looking north across the map.
   camera.position.set(0, 1300, 1400);
@@ -113,6 +125,100 @@ export function createScene(container) {
     t.z = clampedZ;
   }
 
+  // --- Flat map or round globe -----------------------------------------------------
+  // On the flat map the camera looks at a point on the ground and you drag to
+  // move around. On the globe the camera looks at the globe's centre, and
+  // dragging spins the globe (like Google Earth).
+  let round = false;
+  // Which way is "up" for the camera: straight up on the flat map, the
+  // globe's north pole on the globe (so north stays at the top of the
+  // screen). OrbitControls works out its turning from the camera's "up" once,
+  // when it's created, and keeps it in two internal values – so they're
+  // updated here too.
+  function setCameraUp(up) {
+    camera.up.copy(up);
+    controls._quat.setFromUnitVectors(camera.up, new THREE.Vector3(0, 1, 0));
+    controls._quatInverse.copy(controls._quat).invert();
+  }
+
+  function useFlatControls() {
+    setCameraUp(new THREE.Vector3(0, 1, 0));
+    controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
+    controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
+    controls.enablePan = true;
+    controls.zoomToCursor = true;
+    controls.minPolarAngle = 0;
+    controls.maxPolarAngle = Math.PI / 2.15;
+    controls.minDistance = 40;
+    controls.maxDistance = 8000;
+  }
+  function useGlobeControls() {
+    setCameraUp(GLOBE_NORTH);
+    controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
+    controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
+    controls.enablePan = false; // the globe stays in the middle
+    controls.zoomToCursor = false;
+    controls.minPolarAngle = 0.01; // can look at the poles but not flip over
+    controls.maxPolarAngle = Math.PI - 0.01;
+    controls.minDistance = GLOBE_RADIUS + 40; // can't zoom into the ground
+    controls.maxDistance = GLOBE_RADIUS * 4;
+  }
+
+  // setRound(true) bends the world into a globe over a couple of seconds;
+  // setRound(false) flattens it again. { instant: true } skips the animation
+  // (used when the app first opens, so it starts already round).
+  let bendProgress = 0; // 0..1, how far through the bending we are
+  function setRound(on, { instant = false } = {}) {
+    if (instant) {
+      bendProgress = on ? 1 : 0;
+      setBend(bendProgress);
+      scene.background = new THREE.Color(on ? SPACE_COLOUR : SKY_COLOUR);
+      if (on) {
+        round = true;
+        useGlobeControls();
+        controls.target.copy(GLOBE_CENTRE);
+        // Straight above the middle of Middle-earth, looking down.
+        camera.position.copy(GLOBE_CENTRE).add(new THREE.Vector3(0, GLOBE_RADIUS + GLOBE_START_ALTITUDE, 0));
+        scene.fog = null;
+      }
+      return;
+    }
+    if (on === round) return;
+    round = on;
+    flyTarget = null;
+    if (round) {
+      // Look at the globe's centre from where the camera is now, then back
+      // away so the whole globe comes into view as it bends.
+      useGlobeControls();
+      controls.target.copy(GLOBE_CENTRE);
+      flyTo(GLOBE_CENTRE.clone().add(camera.position.clone().sub(GLOBE_CENTRE).setLength(GLOBE_RADIUS)), GLOBE_VIEW_ALTITUDE);
+      scene.fog = null; // no haze in space
+    } else {
+      // Back to the flat map, looking at the middle of Middle-earth.
+      useFlatControls();
+      controls.target.copy(FLAT_HOME);
+      camera.position.copy(FLAT_HOME).add(FLAT_CAMERA_OFFSET);
+      scene.fog = new THREE.Fog(SKY_COLOUR, 5000, 14000);
+    }
+  }
+
+  // Each frame, move the bend a little towards flat or round.
+  const sky = new THREE.Color(SKY_COLOUR);
+  const space = new THREE.Color(SPACE_COLOUR);
+  let lastTime = performance.now();
+  function animateBend() {
+    const now = performance.now();
+    const seconds = Math.min(0.1, (now - lastTime) / 1000);
+    lastTime = now;
+    const goal = round ? 1 : 0;
+    if (bendProgress === goal) return;
+    const step = seconds / BEND_SECONDS;
+    bendProgress = goal > bendProgress ? Math.min(goal, bendProgress + step) : Math.max(goal, bendProgress - step);
+    const eased = THREE.MathUtils.smoothstep(bendProgress, 0, 1); // start and finish gently
+    setBend(eased);
+    scene.background = sky.clone().lerp(space, eased);
+  }
+
   // --- Arrow keys / WASD move the map ---------------------------------------------
   // Each frame a key is held, slide the view a little in that direction,
   // relative to the way the camera is facing. The step grows with zoom, so
@@ -135,6 +241,16 @@ export function createScene(container) {
 
   function panWithKeys() {
     if (keysDown.size === 0) return;
+    if (round) {
+      // On the globe, the keys spin it instead.
+      for (const code of keysDown) {
+        const [sideways, ahead] = PAN_KEYS[code];
+        controls.rotateLeft(sideways * 0.015);
+        controls.rotateUp(-ahead * 0.015);
+      }
+      flyTarget = null;
+      return;
+    }
     // "Forward" = the direction the camera faces, flattened onto the ground.
     const forward = controls.target.clone().sub(camera.position).setY(0).normalize();
     const right = new THREE.Vector3(-forward.z, 0, forward.x);
@@ -167,9 +283,10 @@ export function createScene(container) {
 
   function start() {
     renderer.setAnimationLoop(() => {
+      animateBend();
       panWithKeys();
       controls.update(); // needed every frame for the damping glide
-      keepOverMap();
+      if (!round) keepOverMap();
       for (const callback of frameCallbacks) callback();
       renderer.render(scene, camera);
       labelRenderer.render(scene, camera);
@@ -181,7 +298,8 @@ export function createScene(container) {
   // flyTo(position, distance) also zooms so the camera ends up that many
   // miles away (used by the "Go to" buttons).
   // Each frame we move 8% of the remaining way, which gives a smooth ease-out
-  // glide. The camera keeps its viewing angle.
+  // glide. On the flat map the camera keeps its viewing angle; on the globe
+  // it swings round the globe until the place is straight below it.
   let flyTarget = null;
   let flyDistance = null;
   function flyTo(position, distance = null) {
@@ -190,6 +308,10 @@ export function createScene(container) {
   }
   onFrame(() => {
     if (!flyTarget) return;
+    if (round) {
+      flyAroundGlobe();
+      return;
+    }
     const step = flyTarget.clone().sub(controls.target).multiplyScalar(0.08);
     controls.target.add(step);
     camera.position.add(step);
@@ -204,6 +326,20 @@ export function createScene(container) {
     }
     if (step.length() < 0.05 && zoomLeft < 1) flyTarget = null; // close enough – stop
   });
+  // On the globe: move the camera round to above flyTarget, at the
+  // requested height above the surface (or the current height).
+  function flyAroundGlobe() {
+    const fromCentre = camera.position.clone().sub(GLOBE_CENTRE);
+    const placeFromCentre = flyTarget.clone().sub(GLOBE_CENTRE);
+    const currentRadius = fromCentre.length();
+    const goalRadius = flyDistance !== null ? placeFromCentre.length() + flyDistance : currentRadius;
+    const direction = fromCentre.clone().normalize().lerp(placeFromCentre.clone().normalize(), 0.08).normalize();
+    const radius = currentRadius + (goalRadius - currentRadius) * 0.08;
+    camera.position.copy(GLOBE_CENTRE).addScaledVector(direction, radius);
+    const angleLeft = direction.angleTo(placeFromCentre);
+    if (angleLeft < 0.0005 && Math.abs(goalRadius - radius) < 1) flyTarget = null;
+  }
+
   // Stop gliding if the user grabs the map themselves.
   controls.addEventListener('start', () => (flyTarget = null));
 
@@ -213,5 +349,5 @@ export function createScene(container) {
     controls.target.copy(position);
   }
 
-  return { scene, camera, renderer, controls, start, onFrame, flyTo, jumpTo };
+  return { scene, camera, renderer, controls, start, onFrame, flyTo, jumpTo, setRound };
 }

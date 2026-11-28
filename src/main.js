@@ -18,7 +18,8 @@
 import './style.css';
 import { createScene } from './scene.js';
 import { createClickHandler } from './clicks.js';
-import { createTerrain, mapToWorld } from './terrain.js';
+import { createTerrain, mapToWorld, MAX_HEIGHT, SEA_LEVEL } from './terrain.js';
+import { createOceanSphere, bendPoint } from './globe.js';
 import { createMarkers } from './markers.js';
 import { createJourneys } from './journeys.js';
 import { createTimeline } from './timeline.js';
@@ -60,7 +61,7 @@ const statusBox = document.getElementById('status');
 const noticeBox = document.getElementById('terrain-notice');
 
 async function init() {
-  const { scene, camera, renderer, start, onFrame, flyTo, jumpTo } = createScene(
+  const { scene, camera, renderer, start, onFrame, flyTo, jumpTo, setRound } = createScene(
     document.getElementById('app'),
   );
   jumpTo(mapToWorld(START_VIEW.x, START_VIEW.y));
@@ -68,7 +69,7 @@ async function init() {
 
   const clicks = createClickHandler(renderer, camera);
 
-  const { eras, maps } = await loadJson(ERAS_FILE);
+  const { eras, maps, roundWorld } = await loadJson(ERAS_FILE);
   const { places } = await loadJson(PLACES_FILE);
   const { journeys } = await loadJson(JOURNEYS_FILE);
 
@@ -83,6 +84,12 @@ async function init() {
   const mapAt = (time) => timedMaps.filter((m) => m.fromTime <= time).pop() ?? timedMaps[0];
   // The files to load for a map: its own, or the fallback's if it has none yet.
   const mapFilesFor = (map) => (map.terrain ? map : fallback);
+
+  // The world is a globe from the Downfall of Númenor onward (see globe.js).
+  const roundFrom = parseDate(roundWorld.from);
+  let isRound = false;
+  let roundSet = false; // has the world's shape been set yet?
+  scene.add(createOceanSphere(SEA_LEVEL * MAX_HEIGHT));
 
   let terrain = await loadTerrain(mapFilesFor(mapAt(startTime)));
   let terrainKey = terrainKeyFor(mapFilesFor(mapAt(startTime)));
@@ -152,6 +159,11 @@ async function init() {
     startAt: startTime,
     slowSpans: journeyLayer.spans,
     onChange: (time) => {
+      isRound = time >= roundFrom;
+      // Bend or flatten the world if the time just crossed the Downfall. The
+      // very first time (when the app opens) it happens instantly.
+      setRound(isRound, { instant: !roundSet });
+      roundSet = true;
       const shown = markerLayer.setTime(time);
       journeyLayer.setTime(time);
       countBox.textContent = `${shown} of ${places.length} places`;
@@ -171,7 +183,8 @@ async function init() {
         const there = now >= parseDate(view.existed.from) && now < parseDate(view.existed.until);
         if (!there) timeline.jumpTo(parseDate(view.showAt));
       }
-      flyTo(mapToWorld(view.x, view.y), view.distance);
+      // Aim at where the place will be once any bending has finished.
+      flyTo(bendPoint(mapToWorld(view.x, view.y), isRound ? 1 : 0), view.distance);
     });
     document.getElementById('goto').append(button);
   }

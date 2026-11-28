@@ -31,6 +31,10 @@ points to check against the sources while building each item, not settled facts.
   Túna, the Bay of Eldamar and Tol Eressëa, the plain of Valinor, Araman and
   Avathar), joined to Beleriand by the Helcaraxë, shown until the Downfall of
   Númenor (SA 3319). Places: Taniquetil, Tirion, Alqualondë, Valmar, Avallónë.
+- **The round world:** from the Downfall of Númenor the flat map bends into an
+  Earth-sized globe (with Middle-earth at about 47°N), with an ocean sphere,
+  dark space around it, north-up globe controls, and pins and journeys on the
+  curved surface. Dragging the timeline back before SA 3320 flattens it again.
 
 ## Next
 
