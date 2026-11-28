@@ -1,0 +1,121 @@
+{
+  "_notes": [
+    "The big landscape features the Third Age height map is generated from. Run 'npm run heightmap' after editing.",
+    "All positions are in miles on the 2000 x 1600 mile map: x = east of the west edge, y = south of the north edge.",
+    "Positions are rough estimates from distances and directions described in The Lord of the Rings, Unfinished Tales and The Atlas of Middle-earth (e.g. Rivendell lies in the western foothills of the Misty Mountains; Minas Tirith is at the eastern end of the White Mountains, a few miles west of the Anduin). Nothing is traced from any published map.",
+    "Heights are 0..1 (1 = pure white = tallest). 'width' is roughly how far in miles the mountains spread either side of the line.",
+    "coastline: the outline of the land, in order. Points outside the 0..2000 / 0..1600 frame just close the shape off-map."
+  ],
+
+  "coastline": {
+    "source": "Atlas of Middle-earth, 'The Third Age' regional maps; LotR Appendix A (Lindon, Gulf of Lune, Bay of Belfalas)",
+    "points": [
+      [2100, -100], [2100, 1700], [1390, 1700],
+      [1360, 1600], [1300, 1500], [1250, 1440], [1215, 1415],
+      [1180, 1395], [1120, 1370], [1050, 1345], [980, 1325], [935, 1305],
+      [905, 1325], [880, 1295], [800, 1272], [720, 1266], [660, 1282],
+      [600, 1305], [578, 1275], [598, 1200], [588, 1130], [555, 1070],
+      [510, 1010], [470, 950], [420, 870], [360, 790], [300, 720],
+      [245, 660], [222, 585], [240, 525],
+      [300, 500], [345, 470], [375, 458], [340, 445], [290, 438], [225, 425],
+      [180, 400], [168, 320], [162, 220], [190, 130], [250, 70],
+      [340, 45], [400, 95], [500, 125], [600, 110], [660, 55], [720, 30],
+      [800, -100]
+    ]
+  },
+
+  "ranges": [
+    {
+      "name": "Misty Mountains (Hithaeglir)",
+      "height": 0.75,
+      "width": 26,
+      "source": "LotR (FotR Book II ch. 3); Atlas of Middle-earth – runs ~900 miles from Mount Gundabad to Methedras",
+      "points": [[1060, 130], [1040, 230], [1020, 330], [1003, 430], [993, 520], [985, 620], [980, 710], [966, 820], [945, 920], [925, 990]]
+    },
+    {
+      "name": "Grey Mountains (Ered Mithrin)",
+      "height": 0.6,
+      "width": 22,
+      "source": "The Hobbit; LotR Appendix A III – east–west range north of Mirkwood, joining the Misty Mountains near Gundabad",
+      "points": [[1070, 140], [1180, 152], [1300, 140], [1420, 160], [1520, 150]]
+    },
+    {
+      "name": "Iron Hills",
+      "height": 0.35,
+      "width": 18,
+      "source": "The Hobbit; LotR Appendix A III",
+      "points": [[1650, 280], [1760, 268]]
+    },
+    {
+      "name": "Blue Mountains (Ered Luin), north",
+      "height": 0.6,
+      "width": 22,
+      "source": "LotR Prologue and Appendix A; split in two by the Gulf of Lune",
+      "points": [[225, 140], [255, 250], [285, 350], [305, 420]]
+    },
+    {
+      "name": "Blue Mountains (Ered Luin), south",
+      "height": 0.55,
+      "width": 22,
+      "source": "LotR Prologue and Appendix A",
+      "points": [[315, 515], [330, 600], [325, 690]]
+    },
+    {
+      "name": "White Mountains (Ered Nimrais)",
+      "height": 0.72,
+      "width": 25,
+      "source": "LotR (RotK Book V ch. 1, 3); Unfinished Tales – from Cape Andrast east to Mindolluin above Minas Tirith",
+      "points": [[600, 1262], [680, 1222], [780, 1186], [880, 1152], [960, 1128], [1040, 1121], [1120, 1125], [1200, 1124], [1235, 1121]]
+    },
+    {
+      "name": "White Mountains spur (Thrihyrne, above Helm's Deep)",
+      "height": 0.55,
+      "width": 14,
+      "source": "TTT Book III ch. 7 'Helm's Deep'",
+      "points": [[955, 1128], [942, 1060]]
+    },
+    {
+      "name": "Mountains of Shadow (Ephel Dúath)",
+      "height": 0.42,
+      "width": 17,
+      "source": "LotR (TTT Book IV ch. 3, 7–8); fence Mordor on the west and south",
+      "points": [[1347, 1005], [1340, 1060], [1340, 1130], [1346, 1200], [1362, 1258], [1450, 1275], [1550, 1270], [1650, 1265], [1760, 1240]]
+    },
+    {
+      "name": "Ash Mountains (Ered Lithui)",
+      "height": 0.4,
+      "width": 17,
+      "source": "LotR (TTT Book IV ch. 3); fence Mordor on the north, meeting the Ephel Dúath at the Morannon",
+      "points": [[1372, 980], [1460, 974], [1560, 970], [1680, 975], [1790, 990]]
+    },
+    {
+      "name": "Weather Hills",
+      "height": 0.2,
+      "width": 9,
+      "source": "FotR Book I ch. 11 – a line of hills running north from Weathertop",
+      "points": [[745, 360], [752, 468]]
+    }
+  ],
+
+  "hills": [
+    { "name": "Weathertop (Amon Sûl)", "x": 752, "y": 470, "radius": 6, "height": 0.12, "source": "FotR Book I ch. 11" },
+    { "name": "Mount Doom (Orodruin)", "x": 1420, "y": 1095, "radius": 13, "height": 0.42, "source": "RotK Book VI ch. 3" },
+    { "name": "Plateau of Gorgoroth", "x": 1470, "y": 1090, "radius": 80, "height": 0.08, "source": "RotK Book VI ch. 2" },
+    { "name": "Emyn Muil", "x": 1200, "y": 915, "radius": 38, "height": 0.16, "source": "TTT Book IV ch. 1" },
+    { "name": "Barrow-downs", "x": 628, "y": 482, "radius": 15, "height": 0.08, "source": "FotR Book I ch. 8" }
+  ],
+
+  "rivers": [
+    {
+      "name": "Anduin",
+      "width": 3,
+      "source": "LotR (FotR Book II ch. 9); Appendix A – rises near the Grey Mountains, flows south past Lórien, the Emyn Muil and Osgiliath to the Bay of Belfalas",
+      "points": [[1120, 165], [1095, 260], [1085, 360], [1080, 450], [1085, 560], [1090, 650], [1100, 760], [1120, 830], [1160, 870], [1180, 910], [1178, 955], [1210, 1000], [1250, 1050], [1288, 1100], [1295, 1125], [1300, 1200], [1290, 1280], [1250, 1360], [1215, 1418]]
+    }
+  ],
+
+  "lakes": [
+    { "name": "Sea of Rhûn", "x": 1810, "y": 700, "radiusX": 95, "radiusY": 70, "source": "LotR Appendix A" },
+    { "name": "Sea of Nurnen", "x": 1640, "y": 1185, "radiusX": 55, "radiusY": 35, "source": "RotK Book VI ch. 2" }
+  ]
+}

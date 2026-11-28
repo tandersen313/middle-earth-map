@@ -29,10 +29,20 @@ The terrain comes from a greyscale image in `public/terrain/`:
 - **Black = lowest, white = highest.** Anything darker than about 10% grey is sea.
 - Keep a **5:4 shape** (e.g. 640×512, 2000×1600). The image is stretched over a
   2000 × 1600 mile map, so any resolution works.
-- Save as PNG, named `third-age.png` (for now).
 
-`npm run heightmap` creates a random placeholder for testing. It won't overwrite
-an existing file unless you add `-- --force`.
+The current Third Age map, `third-age-generated.png`, is **generated** from the
+feature list in `scripts/third-age-features.json`: coastline, mountain ranges,
+hills, the Anduin and lakes, all as rough positions in miles. To reshape the land,
+edit that file and run:
+
+```bash
+npm run heightmap
+```
+
+**To use a height map you draw yourself**, save it as `public/terrain/third-age.png`
+and change the Third Age's `"terrain"` in `public/data/eras.json` to
+`"third-age.png"`. The generator only ever writes `third-age-generated.png`, so
+it can't overwrite your drawing.
 
 ## Map coordinates
 
@@ -97,4 +107,4 @@ height map file it uses. `CURRENT_ERA` and `START_YEAR` at the top of
 | `src/timeline.js` | The year slider; decides what exists in a given year |
 | `public/terrain/` | Height map images |
 | `public/data/` | JSON data files (places, journeys, eras) |
-| `scripts/` | Helper scripts (placeholder height map) |
+| `scripts/` | Height map generator and its feature list |

@@ -137,7 +137,7 @@ async function loadHeightField(url) {
   } catch {
     throw new Error(
       `Could not load the height map "${url}". Check the file exists in public/terrain/ ` +
-        `(run "npm run heightmap" to create the placeholder).`,
+        `and that public/data/eras.json names it correctly (run "npm run heightmap" to regenerate it).`,
     );
   }
 

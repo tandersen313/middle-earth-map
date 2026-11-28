@@ -1,7 +1,7 @@
 {
   "_notes": [
     "Years count from 1 within each age (TA 3018 = year 3018 of the Third Age). endYear null = no fixed end.",
-    "terrain = height map in public/terrain/ to load for that era. Only third-age.png exists so far; the others are for later milestones.",
+    "terrain = height map in public/terrain/ to load for that era. Only the Third Age map (third-age-generated.png) exists so far; the others are for later milestones.",
     "Valinor isn't an age: it's the land in the far west, reachable by ordinary ships until it was removed from the world at the downfall of Númenor (SA 3319). It's listed here so it can get its own terrain layer later."
   ],
   "eras": [
@@ -29,7 +29,7 @@
       "abbreviation": "TA",
       "startYear": 1,
       "endYear": 3021,
-      "terrain": "third-age.png",
+      "terrain": "third-age-generated.png",
       "source": "LotR Appendix B, The Third Age (begins with Sauron's overthrow, ends when the Three Rings pass over the Sea in 3021)"
     },
     {
