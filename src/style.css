@@ -154,8 +154,35 @@ body {
 .legend-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.legend-row label {
+  display: flex;
+  align-items: center;
   gap: 6px;
   cursor: pointer;
+}
+
+/* Small round ▶ buttons (journey rows and the timeline) */
+.legend-play,
+#timeline-play {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #7a5a2a;
+  color: #faf4e4;
+  font-size: 11px;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.legend-play:hover,
+#timeline-play:hover {
+  background: #5c4320;
 }
 
 .legend-swatch {
@@ -182,9 +209,15 @@ body {
 
 .timeline-heading {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  gap: 10px;
   font-size: 13px;
+}
+
+/* The year/date sits in the middle, pushing the place count to the right */
+#timeline-year {
+  flex: 1;
+  text-align: center;
 }
 
 #timeline-year {
@@ -215,4 +248,18 @@ body {
   margin-top: 3px;
   font-size: 11px;
   opacity: 0.75;
+}
+
+/* Name label that travels with a journey's traveller marker */
+.traveller-label {
+  padding: 1px 7px;
+  margin-bottom: 2px;
+  border: 2px solid; /* colour set per journey in journeys.js */
+  border-radius: 10px;
+  background: #fffaf0;
+  color: #2b2218;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  pointer-events: none;
 }

@@ -84,9 +84,18 @@ where the route bends.
 ## Timeline and eras (`public/data/eras.json`)
 
 The slider at the bottom runs through the Third Age (TA 1–3021). Places show
-only between their `startYear` and `endYear`; journeys show from the year of
-their first stop. Click the slider and use the arrow keys to step one year at
-a time, or Shift+arrow to jump 100 years.
+only between their `startYear` and `endYear`. Click the slider and use the
+arrow keys to step one year at a time, or Shift+arrow to jump 100 years.
+
+**Playing:** the ▶ on the timeline plays through the age at about 150 years a
+second, slowing to 20 days a second whenever a journey is underway, so you can
+watch the path draw itself behind the traveller. The ▶ next to a journey in
+the Journeys key plays just that journey. Speeds are `FAST_SPEED` and
+`SLOW_SPEED` at the top of `src/timeline.js`.
+
+Between two stops a traveller moves at a steady pace, so for a long stay add a
+second stop at the same place dated when they left (as with Rivendell and
+Lórien in Frodo's journey).
 
 `eras.json` lists each age with its `startYear`, `endYear` and the `terrain`
 height map file it uses. `CURRENT_ERA` and `START_YEAR` at the top of
@@ -104,7 +113,8 @@ height map file it uses. `CURRENT_ERA` and `START_YEAR` at the top of
 | `src/journeys.js` | Journey paths, stop balls, the Journeys key |
 | `src/clicks.js` | Works out what 3D object you clicked |
 | `src/infoPanel.js` | The info panel on the right |
-| `src/timeline.js` | The year slider; decides what exists in a given year |
+| `src/timeline.js` | The time slider and Play button; decides what exists when |
+| `src/dates.js` | Converts dates like `3018-09-23` to timeline positions and back |
 | `public/terrain/` | Height map images |
 | `public/data/` | JSON data files (places, journeys, eras) |
 | `scripts/` | Height map generator and its feature list |

@@ -27,8 +27,9 @@ const JOURNEYS_FILE = '/data/journeys.json';
 // Which era to show (an id from eras.json). Only the Third Age for now.
 const CURRENT_ERA = 'third-age';
 
-// Year the slider starts at: the War of the Ring, so everything is visible.
-const START_YEAR = 3019;
+// Time the slider starts at: just after the War of the Ring (TA 3019.5 is
+// mid-3019), so all places and the whole of Frodo's journey are visible.
+const START_YEAR = 3019.5;
 
 const statusBox = document.getElementById('status');
 
@@ -50,7 +51,20 @@ async function init() {
   scene.add(terrain.group);
 
   // Journeys first, so the markers can ask which journeys stop at each place.
-  const journeyLayer = createJourneys({ journeys, places, terrain, scene, camera, clicks, onFrame, flyTo });
+  // onPlay is used by the ▶ buttons in the Journeys key; the timeline doesn't
+  // exist yet at this point, so it looks it up when the button is pressed.
+  let timeline;
+  const journeyLayer = createJourneys({
+    journeys,
+    places,
+    terrain,
+    scene,
+    camera,
+    clicks,
+    onFrame,
+    flyTo,
+    onPlay: (time, until) => timeline.playFrom(time, until),
+  });
 
   const markerLayer = createMarkers({
     places,
@@ -63,14 +77,16 @@ async function init() {
     getExtraInfo: journeyLayer.getExtraInfo,
   });
 
-  // Whenever the slider moves, tell the markers and journeys the new year.
+  // Whenever time changes, tell the markers and journeys. The timeline slows
+  // down to days-per-second during the journeys' date spans.
   const countBox = document.getElementById('timeline-count');
-  createTimeline({
+  timeline = createTimeline({
     era,
     startAt: START_YEAR,
-    onChange: (year) => {
-      const shown = markerLayer.setYear(year);
-      journeyLayer.setYear(year);
+    slowSpans: journeyLayer.spans,
+    onChange: (time) => {
+      const shown = markerLayer.setYear(time);
+      journeyLayer.setTime(time);
       countBox.textContent = `${shown} of ${places.length} places`;
     },
   });
